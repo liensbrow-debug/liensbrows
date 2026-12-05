@@ -277,7 +277,7 @@
   function applyPhotos() {
     PHOTO_SHAPES.forEach(function (k) {
       var th = $('#bdxShape [data-v="' + k + '"] .th'); if (!th) return;
-      var im = new Image(); im.alt = SHAPES[k].n + ' wenkbrauw'; im.decoding = 'async'; im.loading = 'lazy';
+      var im = new Image(); im.alt = SHAPES[k].n + ' wenkbrauw'; im.decoding = 'async';
       im.onload = function () { th.classList.add('photo'); th.appendChild(im); };
       im.src = 'images/brow-' + k + '.jpg';
     });
