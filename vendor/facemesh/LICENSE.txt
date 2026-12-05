@@ -1,0 +1,2 @@
+MediaPipe Face Mesh (@mediapipe/face_mesh) - Apache License 2.0, Copyright Google LLC.
+Self-hosted so photos are processed on the visitor's own device only.
