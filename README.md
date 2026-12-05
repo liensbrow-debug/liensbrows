@@ -38,6 +38,6 @@ Upload de inhoud van deze map naar de hosting van liensbrows.nl (bijv. Netlify, 
 
 ## Nog te controleren
 
-Instagram- en TikTok-links verwijzen nog naar het oude account (`dgbrowss`) tot de nieuwe gegevens bekend zijn.
+Instagram en TikTok staan er (nog) niet op; voeg die later toe in de contactsectie en de footer van `index.html`.
 
 Afspraken lopen via WhatsApp (06 1331 0529); er is geen online boekingssysteem gekoppeld.
