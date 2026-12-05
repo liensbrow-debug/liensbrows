@@ -431,6 +431,54 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
 }
 
 
+/* ===== BROW LAB: licht, helder, rijke kleuren ===== */
+.lab{background:linear-gradient(165deg,#fffaf6 0%,#f6e9e0 55%,#efd9cc 100%);color:var(--ink);box-shadow:0 30px 80px -40px rgba(70,48,27,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
+.lab::before{background:radial-gradient(circle,rgba(217,150,130,.38),transparent 65%)}
+.lab .eyebrow{color:var(--accent)}
+.lab .h2 em{color:#b4543f}
+.lab .lead{color:var(--muted)}
+.tab{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.55)}
+.tab:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 10px 24px -12px rgba(70,48,27,.7)}
+.glass{background:#fff;border:1px solid rgba(70,48,27,.08);box-shadow:0 24px 60px -32px rgba(70,48,27,.35);backdrop-filter:none}
+.panel h3{color:var(--ink);font-weight:400}
+.panel p{color:#5b4535;font-weight:400}
+.panel .small{color:var(--muted2)}
+.stepper button{background:#fff;border:1px solid rgba(70,48,27,.12);color:var(--ink)}
+.stepper button:hover{border-color:var(--accent)}
+.stepper button[aria-pressed="true"]{background:#fff;border-color:var(--c,var(--accent));box-shadow:0 14px 30px -18px var(--c,var(--accent)),inset 4px 0 0 var(--c,var(--accent))}
+.stepper button:nth-child(1){--c:#c8553d}.stepper button:nth-child(2){--c:#b07a2a}.stepper button:nth-child(3){--c:#3f7a68}
+.stepper .n{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#fff;font-weight:500}
+.stepper b{color:var(--ink);font-size:1rem}
+.stepper span.d{color:#5b4535;font-weight:400}
+.face .skin{fill:#f7e6d9;stroke:#c9a58c;stroke-width:2}
+.face .feat{stroke:#8a6a52;stroke-width:1.8}
+.face .iris{fill:#8a5e3c;stroke:#5b3e2a}
+.face circle[r="3.2"]{fill:#2b1a0e}
+.face .brow{stroke:#4a2f1c;stroke-width:11;opacity:1}
+.face .guide{stroke-width:2.4;stroke-dasharray:6 6;opacity:.4}
+.face .guide.on{stroke-width:3.6;opacity:1}
+#g1{stroke:#c8553d}#g2{stroke:#b07a2a}#g3{stroke:#3f7a68}
+.face .dot{fill:#fff;stroke:#3a2616;stroke-width:3}
+.face .lbl{fill:#3a2616;font-size:15px;font-weight:600;letter-spacing:.04em;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.bar-top{color:#5b4535}.bar-top b{color:var(--ink)}
+.track{background:#efe2d9}
+.fill{background:linear-gradient(90deg,#c8553d,#e0a37e)}
+.compare div{background:#fbf3ed;border-color:rgba(70,48,27,.1)}
+.compare b{color:#b4543f;font-weight:400}.compare span{color:#5b4535}
+.opt{border-color:var(--line2);color:var(--ink);background:#fff}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{background:#fbf3ed;border-color:rgba(70,48,27,.1)}
+.sw small{color:#5b4535}.sw small b{color:var(--ink)!important}
+.ticks{color:var(--muted2)}
+input[type=range]{accent-color:#b4543f}
+.heal-visual{background:linear-gradient(180deg,#f9e9dc,#f1d6c3);border-color:rgba(70,48,27,.1)}
+.shape-svg .o{fill:#f7e6d9;stroke:#c9a58c;stroke-width:2}
+.shape-svg .b{stroke:#4a2f1c;stroke-width:9}
+.shape-svg .e{stroke:#8a6a52}
+.lab .eyebrow[style]{color:var(--accent)!important}
+
 /* ===== UPGRADE ===== */
 body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),transparent 62%),radial-gradient(900px 520px at -10% 38%,rgba(163,122,88,.16),transparent 62%),var(--bg);background-attachment:fixed}
 .marquee.rev .marquee-track{animation-direction:reverse;animation-duration:46s}
@@ -451,7 +499,7 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
   .rail.insights>*{flex-basis:80%}
   .rail.steps>*{flex-basis:76%}
   .hint{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin:-8px 0 10px;text-align:right}
-  .lab .hint{color:rgba(244,236,230,.55)}
+  .lab .hint{color:var(--muted2)}
   .dock{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:95;display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:7px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 40px -16px rgba(70,48,27,.6)}
   .dock .btn{padding:.9rem .5rem;font-size:.66rem;letter-spacing:.1em}
   .wa{display:none}
