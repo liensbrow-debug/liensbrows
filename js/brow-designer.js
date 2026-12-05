@@ -271,11 +271,23 @@
     st = keep;
     var x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(tcv, 0, 0, cv.width, cv.height);
   }
+  /* Echte macrofoto's per vorm: zet bestanden in images/ als brow-natural.jpg, brow-soft.jpg, brow-high.jpg,
+     brow-straight.jpg, brow-round.jpg, brow-angled.jpg en zet de sleutels hieronder in de lijst. Alleen foto's met licentie of eigen werk. */
+  var PHOTO_SHAPES = [];
+  function applyPhotos() {
+    PHOTO_SHAPES.forEach(function (k) {
+      var th = $('#bdxShape [data-v="' + k + '"] .th'); if (!th) return;
+      var im = new Image(); im.alt = SHAPES[k].n + ' wenkbrauw'; im.decoding = 'async'; im.loading = 'lazy';
+      im.onload = function () { th.classList.add('photo'); th.appendChild(im); };
+      im.src = 'images/brow-' + k + '.jpg';
+    });
+  }
   function refreshThumbs() {
     cancelAnimationFrame(thumbT);
     thumbT = requestAnimationFrame(function () {
       if (!base) return;
       $$('.bdx-pane:not([hidden]) canvas[data-k]').forEach(function (cv) {
+        if (cv.closest('.th.photo')) return;
         var o = {}; var k = cv.dataset.k, v = cv.dataset.v;
         if (k === 'thick') o.thick = +v; else o[k] = v;
         if (k === 'color' && v === 'custom') o.custom = st.custom;
@@ -420,7 +432,7 @@
   }
 
   /* ---------- events ---------- */
-  buildTiles();
+  buildTiles(); applyPhotos();
   $('#bdxShape').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b) { st.shape = b.dataset.v; change(); } });
   $('#bdxThick').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b) { st.thick = +b.dataset.v; change(); } });
   $('#bdxColor').addEventListener('click', function (e) { var b = e.target.closest('.bdx-sw'); if (b && b.dataset.v !== 'custom') { st.color = b.dataset.v; change(); } });
