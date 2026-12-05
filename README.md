@@ -1,6 +1,6 @@
 # LiensBrow Brow Studio – website
 
-Website van **LiensBrow Brow Studio** (https://liensbrows.nl): permanente make-up, powderbrows, lip blush en beauty spots in Den Haag.
+Website van **LiensBrow Brow Studio** (https://liensbrows.nl): ombré powderbrows en brow lamination in Den Haag.
 
 Statische site, geen build-stap nodig.
 
