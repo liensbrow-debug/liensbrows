@@ -483,48 +483,77 @@ input[type=range]{accent-color:#b4543f}
 
 /* ===== BROW DESIGNER (v2, foto + canvas) ===== */
 .bdx{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(16px,2.6vw,30px);padding:clamp(12px,1.8vw,20px);border-radius:var(--r-l);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(247,238,231,.78));box-shadow:0 40px 90px -50px rgba(70,48,27,.55),inset 0 0 0 1px rgba(255,255,255,.8);align-items:start}
-.bdx-photo{position:relative;border-radius:calc(var(--r-l) - 8px);overflow:hidden;background:var(--surface2);width:100%;box-shadow:0 20px 50px -30px rgba(70,48,27,.5);touch-action:pan-y}
-.bdx-photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bdx-photo{position:sticky;top:96px;aspect-ratio:4/5;border-radius:calc(var(--r-l) - 8px);overflow:hidden;background:var(--surface2);width:100%;box-shadow:0 20px 50px -30px rgba(70,48,27,.5);touch-action:pan-y}
+.bdx-photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 38%}
+.bdx-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -90px 90px -70px rgba(70,48,27,.35)}
 #bdxVoor{will-change:clip-path}
 .bdx-lbl{position:absolute;top:14px;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink);z-index:3;pointer-events:none}
 .bdx-lbl.l{left:14px}.bdx-lbl.r{right:14px}
 .bdx-handle{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;z-index:4;cursor:ew-resize;touch-action:none;display:grid;place-items:center;outline:none}
-.bdx-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(255,255,255,.95);box-shadow:0 0 12px rgba(0,0,0,.25)}
-.bdx-handle span{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 8px 22px -6px rgba(0,0,0,.4);font-size:.9rem;font-weight:600;letter-spacing:.05em;color:var(--ink);top:28%}
+.bdx-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;margin-left:-.75px;background:rgba(255,255,255,.95);box-shadow:0 0 14px rgba(0,0,0,.3)}
+.bdx-handle span{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 0 0 1.5px #c8a97e,0 10px 26px -6px rgba(0,0,0,.45);font-size:.9rem;font-weight:500;letter-spacing:.05em;color:var(--ink);top:80%}
 .bdx-handle:focus-visible span{outline:2px solid var(--accent);outline-offset:3px}
 .bdx-load{position:absolute;inset:0;z-index:6;display:grid;place-items:center;text-align:center;padding:1rem;background:linear-gradient(110deg,#efe3da 30%,#f7efe9 50%,#efe3da 70%);background-size:200% 100%;animation:bdxSh 1.4s linear infinite;color:var(--muted);font-size:.9rem}
 .bdx-load[hidden]{display:none}
 @keyframes bdxSh{to{background-position:-200% 0}}
 .bdx-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
-.bdx-tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.bdx-head{display:grid;gap:.3rem;padding:.3rem .35rem 0}
+.bdx-head .n{font-size:.66rem;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+.bdx-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.08;margin:0;color:var(--ink)}
+.bdx-tabs{display:flex;gap:1.5rem;padding:0 .35rem;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .bdx-tabs::-webkit-scrollbar{display:none}
-.bdx-tabs button{flex:1 0 auto;padding:.75rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--ink);transition:.25s}
-.bdx-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 10px 22px -12px rgba(70,48,27,.8)}
+.bdx-tabs button{position:relative;padding:.75rem 0;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--muted2);transition:color .3s;white-space:nowrap}
+.bdx-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#c8a97e,var(--ink));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.bdx-tabs button:hover{color:var(--ink)}
+.bdx-tabs button[aria-selected="true"]{color:var(--ink)}
+.bdx-tabs button[aria-selected="true"]::after{transform:scaleX(1)}
 .bdx-pane[hidden]{display:none}
-.bdx-pane,.bdx-grid{min-width:0}
-.bdx-grid{display:grid;gap:10px}
-.bdx-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.bdx-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.bdx-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.bdx-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:84px;padding:.7rem .4rem;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.72);font-size:.8rem;text-align:center;cursor:pointer;transition:.25s}
-.bdx-tile:hover{border-color:var(--accent);background:#fff;transform:translateY(-1px)}
-.bdx-tile[aria-pressed="true"]{border:1.5px solid var(--ink);background:#fff;box-shadow:0 14px 30px -18px rgba(70,48,27,.7)}
-.bdx-tile svg{width:78%;max-width:92px;height:auto}
-.bdx-tile.thin{min-height:76px}
-.bdx-tile.thin i{display:block;width:70%;border-radius:999px;background:var(--ink)}
-.bdx-tile.col i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 0 0 1px var(--line2)}
-.bdx-tile .cust{background:conic-gradient(#c8553d,#d6a13a,#3f8a72,#4a6fa5,#a55a9e,#c8553d)}
-.bdx-tile.col input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.bdx-tile.tech{align-items:flex-start;text-align:left;padding:.85rem 1rem;gap:.2rem;min-height:78px}
-.bdx-tile.tech b{font-weight:500;font-size:.92rem}
-.bdx-tile.tech span{font-size:.76rem;color:var(--muted2);line-height:1.35}
-.bdx-sum{padding:.75rem 1rem;border-radius:var(--r-s);background:rgba(255,255,255,.6);border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.bdx-pane{min-width:0;animation:bdxIn .5s var(--ease)}
+@keyframes bdxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bdx-grid{display:grid;gap:10px;min-width:0}
+.bdx-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.bdx-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.bdx-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bdx-tile{position:relative;display:flex;flex-direction:column;gap:.55rem;padding:5px 5px .75rem;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.62);text-align:center;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .25s,background .25s}
+.bdx-tile .th{display:block;border-radius:15px;overflow:hidden;aspect-ratio:260/162;background:var(--surface2)}
+.bdx-tile .th canvas{width:100%;height:100%;display:block}
+.bdx-tile .nm{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.bdx-tile:hover{border-color:#c8a97e;background:#fff;transform:translateY(-2px)}
+.bdx-tile[aria-pressed="true"]{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink),0 22px 38px -22px rgba(70,48,27,.75)}
+.bdx-tile[aria-pressed="true"]::after{content:"\2713";position:absolute;top:11px;right:11px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#e6cfa8;font-size:.7rem;display:grid;place-items:center;animation:bdxPop .4s var(--ease)}
+@keyframes bdxPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.bdx-tile.tech{text-align:left}
+.bdx-tile.tech .nm{display:grid;gap:.2rem;padding:0 .55rem;text-transform:none;letter-spacing:0}
+.bdx-tile.tech b{font-weight:500;font-size:.86rem;color:var(--ink)}
+.bdx-tile.tech em{font-style:normal;font-size:.72rem;color:var(--muted2);line-height:1.4}
+.bdx-range{display:grid;gap:.4rem;margin-top:12px;padding:.9rem 1.1rem .7rem;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid var(--line)}
+.bdx-range .top{display:flex;justify-content:space-between;align-items:baseline;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2)}
+.bdx-range .top b{font-family:var(--serif);font-weight:400;font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.bdx-range input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;--p:50%;cursor:pointer}
+.bdx-range input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(70,48,27,.2) var(--p))}
+.bdx-range input::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(70,48,27,.2) var(--p))}
+.bdx-range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:#fff;border:2px solid #c8a97e;box-shadow:0 6px 16px -4px rgba(70,48,27,.55)}
+.bdx-range input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #c8a97e;box-shadow:0 6px 16px -4px rgba(70,48,27,.55)}
+.bdx-range input:focus-visible{outline:none}.bdx-range input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:3px}
+.bdx-range .ticks{display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.bdx-colors{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:.4rem 0 .2rem}
+.bdx-sw{position:relative;display:grid;justify-items:center;gap:.5rem;cursor:pointer;padding:.2rem 0}
+.bdx-sw i{display:block;width:clamp(48px,5vw,62px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55),transparent 42%),var(--c);box-shadow:inset 0 -6px 12px rgba(0,0,0,.22),0 0 0 3px rgba(255,255,255,.9),0 0 0 4px var(--line2),0 14px 22px -12px rgba(70,48,27,.6);transition:transform .35s var(--ease),box-shadow .3s}
+.bdx-sw .cust{--c:#6e4a2e;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.5),transparent 42%),conic-gradient(#c8553d,#d6a13a,#3f8a72,#4a6fa5,#a55a9e,#c8553d)}
+.bdx-sw:hover i{transform:translateY(-2px) scale(1.04)}
+.bdx-sw[aria-pressed="true"] i{box-shadow:inset 0 -6px 12px rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 5px var(--ink),0 16px 26px -12px rgba(70,48,27,.75);transform:scale(1.06)}
+.bdx-sw .nm{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.bdx-sw[aria-pressed="true"] .nm{color:var(--ink);font-weight:500}
+.bdx-sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.bdx-sw:focus-visible i{outline:2px solid var(--accent);outline-offset:4px}
+.bdx-sum{padding:.8rem 1.1rem;border-radius:var(--r-s);background:rgba(255,255,255,.55);border:1px solid var(--line);border-left:3px solid #c8a97e;font-size:.84rem;color:var(--muted)}
 .bdx-sum b{color:var(--ink);font-weight:500}
-.bdx-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.bdx-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem}
 .bdx-vn{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
-.bdx-vn button{padding:.55rem 1.25rem;border-radius:999px;font-size:.84rem;font-weight:500}
+.bdx-vn button{padding:.55rem 1.3rem;border-radius:999px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.3s}
 .bdx-vn button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .bdx-link{font-size:.8rem;letter-spacing:.04em;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .bdx-link:hover{color:var(--ink)}
-.bdx-up{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+.bdx-up h4{font-family:var(--serif);font-weight:400;font-size:1.2rem;margin:0;color:var(--ink)}
+.bdx-up{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;padding:1rem 1.1rem;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(244,236,230,.6));border:1px solid rgba(200,169,126,.55)}
 .bdx-consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.5;cursor:pointer;min-width:0}
 .bdx-consent input{margin-top:.2rem;accent-color:var(--ink);width:18px;height:18px;flex:none}
 .bdx-consent a{color:var(--accent);text-decoration:underline}
@@ -550,15 +579,18 @@ input[type=range]{accent-color:#b4543f}
 @media (max-width:820px){
   .bdx{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px;border-radius:var(--r-m)}
   .bdx-panel{gap:12px}
-  .bdx-tabs button{padding:.65rem .9rem;font-size:.82rem}
+  .bdx-photo{position:sticky;top:76px;z-index:6;aspect-ratio:1084/860!important}
+  .bdx-tabs{gap:1.1rem}
   .bdx-grid{gap:8px}
-  .bdx-tile{min-height:70px;font-size:.74rem;border-radius:14px;padding:.55rem .3rem}
-  .bdx-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .bdx-grid.g5 .bdx-tile{font-size:.66rem;padding:.5rem .1rem}
-  .bdx-tile.tech{min-height:68px;padding:.7rem .8rem}
-  .bdx-tile.tech span{font-size:.7rem}
+  .bdx-tile{border-radius:16px;padding:4px 4px .6rem}
+  .bdx-tile .nm{font-size:.6rem;letter-spacing:.12em}
+  .bdx-grid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bdx-grid.c2{grid-template-columns:minmax(0,1fr)}
+  .bdx-tile.tech{flex-direction:row;align-items:center;gap:.6rem;padding:4px .6rem 4px 4px}
+  .bdx-tile.tech .th{width:38%;flex:none}
+  .bdx-tile.tech .nm{padding:0}
   .bdx-cta .btn{flex:1 1 100%}
-  .bdx-handle span{top:22%}
+  .bdx-handle span{top:76%}
 }
 @media (prefers-reduced-motion:reduce){.bdx-load{animation:none}.bdx-tile:hover{transform:none}}
 
@@ -774,7 +806,7 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
       <p class="lead">Kies vorm, dikte, kleur en techniek en zie meteen hoe het staat. Tevreden? Stuur je ontwerp met &eacute;&eacute;n tik naar mij, dan bespreken we het in je intake.</p>
     </div>
     <div class="bdx rv" id="bdx">
-      <div class="bdx-photo" id="bdxPhoto" style="aspect-ratio:1084/1030">
+      <div class="bdx-photo" id="bdxPhoto">
         <canvas id="bdxNa" role="img" aria-label="Voorbeeld met jouw gekozen wenkbrauwen"></canvas>
         <canvas id="bdxVoor" aria-hidden="true"></canvas>
         <span class="bdx-lbl l">Voor</span><span class="bdx-lbl r">Na</span>
@@ -782,6 +814,7 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
         <div class="bdx-load" id="bdxLoad">Model laden&hellip;</div>
       </div>
       <div class="bdx-panel">
+        <div class="bdx-head"><span class="n" id="bdxStepN">01 / 04</span><h3 id="bdxStep">Kies je vorm</h3></div>
         <div class="bdx-tabs" role="tablist" aria-label="Onderdelen van je ontwerp">
           <button role="tab" data-tab="shape" aria-selected="true">Vorm</button>
           <button role="tab" data-tab="thick" aria-selected="false" tabindex="-1">Dikte</button>
@@ -789,9 +822,9 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
           <button role="tab" data-tab="tech" aria-selected="false" tabindex="-1">Techniek</button>
         </div>
         <div class="bdx-pane" data-pane="shape" role="tabpanel"><div class="bdx-grid g3" id="bdxShape"></div></div>
-        <div class="bdx-pane" data-pane="thick" role="tabpanel" hidden><div class="bdx-grid g5" id="bdxThick"></div></div>
-        <div class="bdx-pane" data-pane="color" role="tabpanel" hidden><div class="bdx-grid g3" id="bdxColor"></div></div>
-        <div class="bdx-pane" data-pane="tech" role="tabpanel" hidden><div class="bdx-grid g2" id="bdxTech"></div></div>
+        <div class="bdx-pane" data-pane="thick" role="tabpanel" hidden><div class="bdx-grid g5" id="bdxThick"></div><div class="bdx-range"><div class="top"><span>Dikte</span><b id="bdxThickN">Medium</b></div><input type="range" id="bdxThickR" min="1" max="5" step="1" value="3" aria-label="Dikte van de wenkbrauw"><div class="ticks"><span>Extra dun</span><span>Extra vol</span></div></div></div>
+        <div class="bdx-pane" data-pane="color" role="tabpanel" hidden><div class="bdx-grid bdx-colors" id="bdxColor"></div></div>
+        <div class="bdx-pane" data-pane="tech" role="tabpanel" hidden><div class="bdx-grid c2" id="bdxTech"></div></div>
         <div class="bdx-sum" id="bdxSum" aria-live="polite"></div>
         <div class="bdx-row">
           <div class="bdx-vn" role="group" aria-label="Voor of na"><button type="button" data-v="voor" aria-pressed="false">Voor</button><button type="button" data-v="na" aria-pressed="false">Na</button></div>
@@ -799,6 +832,7 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
           <button type="button" class="bdx-link" id="bdxSave">Bewaar ontwerp</button>
         </div>
         <div class="bdx-up">
+          <h4>Probeer het op jouw gezicht</h4>
           <label class="bdx-consent"><input type="checkbox" id="bdxConsent"> <span>Ik geef toestemming dat mijn foto op dit apparaat wordt verwerkt. De foto wordt niet verstuurd of opgeslagen en verdwijnt zodra je de pagina sluit. <a href="privacy.html#brow-designer">Meer info</a></span></label>
           <button type="button" class="btn btn-ghost bdx-upbtn" id="bdxUploadBtn" disabled aria-disabled="true"><span>Bekijk op jouw gezicht (upload foto)</span></button>
           <div class="bdx-selfie" id="bdxSelfieBar" hidden><button type="button" class="btn btn-ghost" id="bdxClear">Foto wissen en terug naar het model</button></div>

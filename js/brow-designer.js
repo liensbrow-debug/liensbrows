@@ -241,8 +241,7 @@
     var clean = eraseBrows(orig, geo);
     base = { orig: orig, clean: clean, geo: geo, W: W, H: H, source: source };
     cvVoor.width = W; cvVoor.height = H; cvVoor.getContext('2d').drawImage(orig, 0, 0);
-    photo.style.aspectRatio = W + ' / ' + H;
-    render();
+    render(); refreshThumbs();
   }
 
   /* ---------- WhatsApp ---------- */
@@ -255,43 +254,70 @@
   }
 
   /* ---------- UI: tegels ---------- */
-  function shapeIcon(key) {
-    var sh = SHAPES[key], pts = [], pts2 = [], N = 28, i, u, W = 100, H = 40, L = 86, x0 = 7, y0 = 27;
-    var T = 8;
-    for (i = 0; i <= N; i++) { u = i / N; var x = x0 + L * u, y = y0 - L * yfun(sh, u) * 1.1, t = T * prof(u); pts.push([x, y - t / 2]); pts2.unshift([x, y + t / 2]); }
-    var d = 'M' + pts.concat(pts2).map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z';
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path d="' + d + '" fill="currentColor"/></svg>';
+  /* ---------- close-up thumbnails (echt gerenderd op het gezicht) ---------- */
+  var tcv = document.createElement('canvas'), thumbT = 0;
+  function paintThumb(cv, ov) {
+    if (!base) return;
+    var g = base.geo[1], tw = Math.round(g.L * 1.5), th = Math.round(tw * .625);
+    var cx = (g.Pi.x + g.Pt.x) / 2, cy = (g.Pi.y + g.Pt.y) / 2 + g.L * .02, x0 = Math.round(cx - tw / 2), y0 = Math.round(cy - th / 2);
+    tcv.width = tw; tcv.height = th;
+    var c = tcv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, tw, th);
+    c.drawImage(base.clean, -x0, -y0);
+    var keep = st; st = Object.assign({}, st, ov);
+    if (st.tech === 'mapping' && !(ov && ov.tech)) st.tech = 'hybrid';
+    c.translate(-x0, -y0);
+    drawBrow(c, g, base.W, 1);
+    if (st.tech === 'mapping') drawGuides(c, [g], base.W);
+    st = keep;
+    var x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(tcv, 0, 0, cv.width, cv.height);
   }
+  function refreshThumbs() {
+    cancelAnimationFrame(thumbT);
+    thumbT = requestAnimationFrame(function () {
+      if (!base) return;
+      $$('.bdx-pane:not([hidden]) canvas[data-k]').forEach(function (cv) {
+        var o = {}; var k = cv.dataset.k, v = cv.dataset.v;
+        if (k === 'thick') o.thick = +v; else o[k] = v;
+        if (k === 'color' && v === 'custom') o.custom = st.custom;
+        paintThumb(cv, o);
+      });
+    });
+  }
+  function thumbHtml(k, v) { return '<span class="th"><canvas width="260" height="162" data-k="' + k + '" data-v="' + v + '" aria-hidden="true"></canvas></span>'; }
   function buildTiles() {
     var box = $('#bdxShape');
-    Object.keys(SHAPES).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile'; b.dataset.v = k; b.innerHTML = shapeIcon(k) + '<span>' + SHAPES[k].n + '</span>'; box.appendChild(b); });
+    Object.keys(SHAPES).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile'; b.dataset.v = k; b.innerHTML = thumbHtml('shape', k) + '<span class="nm">' + SHAPES[k].n + '</span>'; box.appendChild(b); });
     box = $('#bdxThick');
-    THICK.forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile thin'; b.dataset.v = i + 1; b.innerHTML = '<i style="height:' + (3 + i * 3) + 'px"></i><span>' + t.n + '</span>'; box.appendChild(b); });
+    THICK.forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile'; b.dataset.v = i + 1; b.innerHTML = thumbHtml('thick', i + 1) + '<span class="nm">' + t.n + '</span>'; box.appendChild(b); });
     box = $('#bdxColor');
     Object.keys(COLORS).forEach(function (k) {
       if (k === 'custom') {
-        var l = document.createElement('label'); l.className = 'bdx-tile col'; l.dataset.v = 'custom'; l.innerHTML = '<i class="cust"></i><span>Custom</span><input type="color" id="bdxCustom" value="' + st.custom + '" aria-label="Eigen kleur kiezen">'; box.appendChild(l);
-      } else { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile col'; b.dataset.v = k; b.innerHTML = '<i style="background:' + COLORS[k].c + '"></i><span>' + COLORS[k].n + '</span>'; box.appendChild(b); }
+        var l = document.createElement('label'); l.className = 'bdx-sw'; l.dataset.v = 'custom'; l.innerHTML = '<i class="cust"></i><span class="nm">Custom</span><input type="color" id="bdxCustom" value="' + st.custom + '" aria-label="Eigen kleur kiezen">'; box.appendChild(l);
+      } else { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-sw'; b.dataset.v = k; b.setAttribute('aria-label', COLORS[k].n); b.innerHTML = '<i style="--c:' + COLORS[k].c + '"></i><span class="nm">' + COLORS[k].n + '</span>'; box.appendChild(b); }
     });
     box = $('#bdxTech');
-    Object.keys(TECH).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile tech'; b.dataset.v = k; b.innerHTML = '<b>' + TECH[k].n + '</b><span>' + TECH[k].d + '</span>'; box.appendChild(b); });
+    Object.keys(TECH).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bdx-tile tech'; b.dataset.v = k; b.innerHTML = thumbHtml('tech', k) + '<span class="nm"><b>' + TECH[k].n + '</b><em>' + TECH[k].d + '</em></span>'; box.appendChild(b); });
   }
   function syncUI() {
     $$('#bdxShape .bdx-tile').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.shape); });
     $$('#bdxThick .bdx-tile').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.v === st.thick); });
-    $$('#bdxColor .bdx-tile').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.color); });
+    $$('#bdxColor .bdx-sw').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.color); });
     $$('#bdxTech .bdx-tile').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.tech); });
     var c = $('#bdxColor .cust'); if (c) c.style.background = st.custom;
     var ci = $('#bdxCustom'); if (ci) ci.value = st.custom;
-    $$('.bdx-icons svg').forEach(function (s) { s.style.color = curColor(); });
+    var r = $('#bdxThickR'); if (r) { r.value = st.thick; r.style.setProperty('--p', ((st.thick - 1) / 4 * 100) + '%'); $('#bdxThickN').textContent = THICK[st.thick - 1].n; }
+    var cp = $('#bdxColorN'); if (cp) cp.textContent = colorName();
   }
-  function recolorIcons() { $$('#bdxShape svg').forEach(function (s) { s.style.color = curColor(); }); }
-  function change() { syncUI(); recolorIcons(); render(); }
+  function recolorIcons() { }
+  function change() { syncUI(); render(); refreshThumbs(); }
 
   /* tabs */
   function showTab(name) {
     $$('.bdx-tabs [role=tab]').forEach(function (t) { var on = t.dataset.tab === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     $$('.bdx-pane').forEach(function (p) { p.hidden = p.dataset.pane !== name; });
+    var T = { shape: ['01 / 04', 'Kies je vorm'], thick: ['02 / 04', 'Bepaal de dikte'], color: ['03 / 04', 'Kies je kleur'], tech: ['04 / 04', 'Kies je techniek'] }[name];
+    var se = $('#bdxStepN'); if (se) { se.textContent = T[0]; $('#bdxStep').textContent = T[1]; }
+    refreshThumbs();
   }
 
   /* ---------- bewaren / opnieuw ---------- */
@@ -397,7 +423,8 @@
   buildTiles();
   $('#bdxShape').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b) { st.shape = b.dataset.v; change(); } });
   $('#bdxThick').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b) { st.thick = +b.dataset.v; change(); } });
-  $('#bdxColor').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b && b.dataset.v !== 'custom') { st.color = b.dataset.v; change(); } });
+  $('#bdxColor').addEventListener('click', function (e) { var b = e.target.closest('.bdx-sw'); if (b && b.dataset.v !== 'custom') { st.color = b.dataset.v; change(); } });
+  $('#bdxThickR').addEventListener('input', function (e) { st.thick = +e.target.value; change(); });
   $('#bdxCustom').addEventListener('input', function (e) { st.custom = e.target.value; st.color = 'custom'; change(); });
   $('#bdxTech').addEventListener('click', function (e) { var b = e.target.closest('.bdx-tile'); if (b) { st.tech = b.dataset.v; change(); } });
   $$('.bdx-tabs [role=tab]').forEach(function (t, i, all) {
