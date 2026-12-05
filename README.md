@@ -38,4 +38,6 @@ Upload de inhoud van deze map naar de hosting van liensbrows.nl (bijv. Netlify, 
 
 ## Nog te controleren
 
-Instagram-, TikTok- en Salonized-links verwijzen nog naar de oude accounts (`dgbrowss`, `dgbrowskin`) tot de nieuwe gegevens bekend zijn.
+Instagram- en TikTok-links verwijzen nog naar het oude account (`dgbrowss`) tot de nieuwe gegevens bekend zijn.
+
+Afspraken lopen via WhatsApp (06 1331 0529); er is geen online boekingssysteem gekoppeld.
