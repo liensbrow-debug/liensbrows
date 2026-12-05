@@ -318,11 +318,14 @@ input[type=range]{width:100%;accent-color:var(--blush);height:30px}
 .ins.dark p{color:rgba(244,236,230,.78)}.ins.dark .big{color:var(--blush)}.ins.dark .src{color:rgba(244,236,230,.5)}
 
 /* ===== GALLERY ===== */
-.gal{columns:3;column-gap:16px}
-.g{break-inside:avoid;margin-bottom:16px;border-radius:var(--r-m);overflow:hidden;position:relative;box-shadow:var(--shadow);background:var(--surface2)}
-.g img{height:auto;transition:transform 1.2s var(--ease)}
-.g:hover img{transform:scale(1.04)}
-.g figcaption{position:absolute;left:12px;bottom:12px;padding:.35rem .8rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.mrow{overflow:hidden;margin-bottom:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mtrack{display:flex;gap:14px;width:max-content;padding-right:14px;animation:mq 80s linear infinite}
+.mrow.rev .mtrack{animation-direction:reverse}
+.mrow:hover .mtrack,.mrow.paused .mtrack{animation-play-state:paused}
+.g2{flex:none;height:clamp(230px,28vw,400px);border-radius:var(--r-m);overflow:hidden;position:relative;box-shadow:var(--shadow);background:var(--surface2)}
+.g2 img{width:auto;height:100%;max-width:none;object-fit:contain;transition:transform 1.2s var(--ease)}
+.g2:hover img{transform:scale(1.04)}
+.g2 figcaption{position:absolute;left:12px;bottom:12px;padding:.35rem .8rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .note-honest{margin-top:1.4rem;font-size:.82rem;color:var(--muted2);max-width:70ch}
 
 /* ===== ABOUT ===== */
@@ -427,6 +430,74 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
   .rv{opacity:1;translate:0 0}
 }
 
+
+/* ===== UPGRADE ===== */
+body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),transparent 62%),radial-gradient(900px 520px at -10% 38%,rgba(163,122,88,.16),transparent 62%),var(--bg);background-attachment:fixed}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:46s}
+.marquee.rev span{font-size:1.15rem;font-style:normal;font-family:var(--sans);font-weight:400;letter-spacing:.04em;color:var(--muted)}
+.srcbox summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 1.4rem;border-radius:999px;border:1px solid var(--line2);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:1.4rem}
+.srcbox summary::-webkit-details-marker{display:none}
+.srcbox summary i{font-style:normal;transition:rotate .3s}
+.srcbox[open] summary i{rotate:45deg}
+.dock{display:none}
+.hint{display:none}
+@media (hover:hover){.card,.ins,.step{will-change:transform}}
+
+/* ===== MOBIEL: compact + swipe ===== */
+@media (max-width:820px){
+  .rail{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{flex:0 0 84%;scroll-snap-align:center;grid-column:auto!important;min-width:0}
+  .rail.insights>*{flex-basis:80%}
+  .rail.steps>*{flex-basis:76%}
+  .hint{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin:-8px 0 10px;text-align:right}
+  .lab .hint{color:rgba(244,236,230,.55)}
+  .dock{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:95;display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:7px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 40px -16px rgba(70,48,27,.6)}
+  .dock .btn{padding:.9rem .5rem;font-size:.66rem;letter-spacing:.1em}
+  .wa{display:none}
+  body{padding-bottom:84px}
+  .sec{padding:52px 0}
+  .sec-head{margin-bottom:22px;gap:.8rem}
+  .h2{font-size:clamp(1.85rem,8.4vw,2.5rem)}
+  .lead{font-size:.98rem}
+  .hero{padding-top:84px}
+  .hero-card{min-height:74svh}
+  .hero-title{font-size:clamp(2.4rem,12vw,3.2rem)}
+  .hero-sub{font-size:.98rem}
+  .hero-in{padding:24px 22px 26px;gap:1.1rem}
+  .marquee{padding:16px 0}.marquee span{font-size:1.15rem;gap:2rem}.marquee-track{gap:2rem}
+  .lab{padding:44px 0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:0 16px 4px;margin-bottom:1.2rem}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:.65rem 1.1rem;font-size:.68rem}
+  .panel{gap:18px}
+  .panel h3{font-size:1.5rem;margin-bottom:.6rem}
+  .panel p{font-size:.93rem;margin-bottom:.6rem}
+  .stage,.cycle,.heal,.shape-box{padding:16px}
+  .face{max-height:300px}
+  .stepper button{padding:.7rem .8rem}
+  .about{gap:20px}
+  .about-photo{aspect-ratio:16/10}.about-photo img.brand{width:44%;margin-bottom:46px}
+  .about-badge{padding:.8rem 1rem}.about-badge p{font-size:1rem}
+  .about-text{gap:.9rem}.quote{font-size:1.2rem}
+  .facts{grid-template-columns:repeat(3,1fr);gap:8px}.facts div{padding:.7rem .7rem}.facts b{font-size:1rem}.facts span{font-size:.58rem}
+  .academy .panel-card:nth-child(2){display:none}
+  .panel-card{padding:22px}
+  .panel-card h3{font-size:1.45rem}
+  .check li{font-size:.9rem}
+  .b-note{padding:1.2rem}
+  .t-photo{aspect-ratio:5/4}.t-body{padding:1.2rem 1.2rem 1.4rem}
+  .g2{height:210px}
+  .faq summary{font-size:1.08rem;padding:1.05rem 0}
+  .cta{padding:48px 20px}
+  .f-grid{gap:24px}.f-grid>div:nth-child(2),.f-grid>div:nth-child(3){display:none}
+  .f-logo{width:110px}
+  footer{padding:40px 0 20px}
+  .src-list{columns:1}
+  #ervaringen .panel-card{grid-template-columns:1fr!important}
+  .nav{top:10px}
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width:1020px){
   .nav-links,.nav .btn{display:none}.burger{display:flex}
@@ -523,7 +594,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <h2 class="h2">Twee specialismes,<br><em>één</em> focus: jouw brows</h2>
       <p class="lead">Ik werk uitsluitend met wenkbrauwen. In de intake kijken we naar je haargroei, huid en wensen en kiezen we samen wat het beste past.</p>
     </div>
-    <div class="bento">
+    <div class="bento rail">
       <a class="card t-card rv" href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20heb%20interesse%20in%20Brow%20Lamination" target="_blank" rel="noopener">
         <div class="t-photo"><img src="images/foto2.jpg" alt="Brow lamination resultaat" loading="lazy"><span class="t-tag">Je eigen haartjes</span></div>
         <div class="t-body">
@@ -558,7 +629,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <span class="eyebrow">Zo werkt het</span>
       <h2 class="h2">Van intake tot <em>perfecte</em> look</h2>
     </div>
-    <div class="steps">
+    <div class="steps rail">
       <div class="step rv"><h3>Intake</h3><p>We bespreken je wensen, bekijken je gezichtsstructuur en haargroei en maken samen een plan op maat.</p></div>
       <div class="step rv d1"><h3>Ontwerp &amp; tekenen</h3><p>Ik teken de vorm voor jouw gezicht en stem de kleur af op je huid en haarkleur. Pas als jij tevreden bent, begin ik.</p></div>
       <div class="step rv d2"><h3>De behandeling</h3><p>De behandeling gebeurt met professionele pigmenten en materialen, rustig en met veel aandacht voor detail.</p></div>
@@ -724,6 +795,13 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
   </div>
 </section>
 
+<div class="marquee rev" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Wenkbrauwhaar groeit 2&ndash;3 maanden</span><span>Hoofdhaar groeit 2&ndash;8 jaar</span><span>Warme huid heelt warmer</span><span>Definitieve kleur na 4&ndash;6 weken</span><span>Zon laat pigment sneller vervagen</span><span>Brows leiden zweet van je ogen weg</span>
+    <span>Wenkbrauwhaar groeit 2&ndash;3 maanden</span><span>Hoofdhaar groeit 2&ndash;8 jaar</span><span>Warme huid heelt warmer</span><span>Definitieve kleur na 4&ndash;6 weken</span><span>Zon laat pigment sneller vervagen</span><span>Brows leiden zweet van je ogen weg</span>
+  </div>
+</div>
+
 <!-- VEILIG -->
 <section class="sec" style="padding-top:0" id="veilig">
   <div class="wrap">
@@ -732,7 +810,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <h2 class="h2">Permanente make-up: <em>weet waar je aan begint</em></h2>
       <p class="lead">Wenkbrauwen laten pigmenteren is een tatoeage-achtige behandeling. Goede informatie en een zorgvuldige studio zijn belangrijker dan welke techniek dan ook.</p>
     </div>
-    <div class="two">
+    <div class="two rail">
       <div class="panel-card rv">
         <span class="eyebrow">Zo herken je een betrouwbare studio</span>
         <h3>Vijf dingen om vooraf te checken</h3>
@@ -769,7 +847,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <h2 class="h2">Wat er speelt in <em>2026 &amp; 2027</em></h2>
       <p class="lead">De wenkbrauw is van strak en dik naar persoonlijk en natuurlijk verschoven. Dit zie ik terug in de markt en in mijn studio.</p>
     </div>
-    <div class="insights">
+    <div class="insights rail">
       <div class="ins w8 dark rv"><span class="big">Individualiteit</span><h3>Persoonlijk wint van imitatie</h3><p>Brow-trends van 2026 draaien om wat bij jouw gezicht past, niet om een kopie van een celebrity. Natuurlijke textuur, zachte structuur en een vorm op maat staan centraal.</p><span class="src">Bron: Allure Philippines, Ulta Beauty</span></div>
       <div class="ins w4 rv d1"><span class="big">Rechte brows</span><h3>K-beauty invloed</h3><p>Zachte, rechte vormen met een fijn uitlopend einde geven een jeugdige, onderhoudsarme look.</p><span class="src">Bron: Ulta Beauty</span></div>
       <div class="ins w4 rv"><span class="big">Twee tinten</span><h3>Onopvallend natuurlijk</h3><p>Brow-expert Anastasia Soare noemt werken met twee tinten de sleutel tot brows die er moeiteloos uitzien, maar nooit toevallig zijn.</p><span class="src">Bron: Beautycrew</span></div>
@@ -788,15 +866,20 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <div style="display:grid;gap:1.1rem"><span class="eyebrow">Resultaten</span><h2 class="h2">Voor &amp; na,<br><em>jouw transformatie</em></h2></div>
       <a class="btn btn-ghost" href="https://www.instagram.com/liensbrow/" target="_blank" rel="noopener">Bekijk Instagram</a>
     </div>
-    <div class="gal">
-      <figure class="g rv"><img src="images/gc1.jpg" alt="Brow lamination resultaat" loading="lazy"><figcaption>Brow lamination</figcaption></figure>
-      <figure class="g rv d1"><img src="images/powderbrows.jpg" alt="Ombré powderbrows resultaat" loading="lazy"><figcaption>Ombré powderbrows</figcaption></figure>
-      <figure class="g rv d2"><img src="images/gc4.jpg" alt="Wenkbrauwstyling resultaat" loading="lazy"><figcaption>Wenkbrauwstyling</figcaption></figure>
-      <figure class="g rv"><img src="images/brows_voor_na.jpg" alt="Wenkbrauwen voor en na" loading="lazy"><figcaption>Voor &amp; na</figcaption></figure>
-      <figure class="g rv d1"><img src="images/gc5.jpg" alt="Wenkbrauwresultaat" loading="lazy"><figcaption>Brows</figcaption></figure>
-      <figure class="g rv d2"><img src="images/gc2.jpg" alt="Wenkbrauwresultaat" loading="lazy"><figcaption>Brows</figcaption></figure>
-    </div>
-    <p class="note-honest">Foto&rsquo;s zijn licht bewerkt voor een consistente kleurstelling. Resultaten verschillen per huid, haargroei en verzorging.</p>
+    <div class="mrow" id="row1"><div class="mtrack">
+      <figure class="g2"><img src="images/gc1.jpg" alt="Brow lamination resultaat" loading="lazy"><figcaption>Brow lamination</figcaption></figure>
+      <figure class="g2"><img src="images/powderbrows.jpg" alt="Ombré powderbrows resultaat" loading="lazy"><figcaption>Ombré powderbrows</figcaption></figure>
+      <figure class="g2"><img src="images/gc4.jpg" alt="Wenkbrauwstyling resultaat" loading="lazy"><figcaption>Wenkbrauwstyling</figcaption></figure>
+      <figure class="g2"><img src="images/brows_voor_na.jpg" alt="Wenkbrauwen voor en na" loading="lazy"><figcaption>Voor &amp; na</figcaption></figure>
+      <figure class="g2"><img src="images/foto5.jpg" alt="Wenkbrauwresultaat" loading="lazy"><figcaption>Brows</figcaption></figure>
+    </div></div>
+    <div class="mrow rev" id="row2"><div class="mtrack">
+      <figure class="g2"><img src="images/gc5.jpg" alt="Wenkbrauwresultaat" loading="lazy"><figcaption>Brows</figcaption></figure>
+      <figure class="g2"><img src="images/foto2.jpg" alt="Brow lamination" loading="lazy"><figcaption>Lamination</figcaption></figure>
+      <figure class="g2"><img src="images/gc2.jpg" alt="Wenkbrauwresultaat" loading="lazy"><figcaption>Brows</figcaption></figure>
+      <figure class="g2"><img src="images/brows_close.jpg" alt="Wenkbrauwresultaat close-up" loading="lazy"><figcaption>Close-up</figcaption></figure>
+    </div></div>
+    <p class="note-honest">Foto&rsquo;s zijn licht bewerkt voor een consistente kleurstelling. Resultaten verschillen per huid, haargroei en verzorging. Tik of beweeg om de rijen te pauzeren.</p>
   </div>
 </section>
 
@@ -845,13 +928,19 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
   </div>
 </section>
 
-<!-- REVIEWS -->
+<!-- ERVARINGEN (alleen echte reviews, met toestemming) -->
 <section class="sec" style="padding-top:0" id="ervaringen">
   <div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Ervaringen</span><h2 class="h2">Wat klanten <em>zeggen</em></h2></div>
-    <div class="reviews">
-      <div class="review rv"><span class="stars" aria-label="5 sterren">★★★★★</span><p>&ldquo;LiensBrow nam echt de tijd om naar mijn wensen te luisteren. Mijn powderbrows zien er heel natuurlijk uit en de vorm past perfect bij mijn gezicht.&rdquo;</p><small>Sophie V. &middot; Powderbrows</small></div>
-      <div class="review rv d1"><span class="stars" aria-label="5 sterren">★★★★★</span><p>&ldquo;Mijn brow lamination ziet er geweldig uit. Mijn wenkbrauwen ogen elke dag vol en verzorgd, ik zou nooit meer zonder willen!&rdquo;</p><small>Lisa M. &middot; Brow lamination</small></div>
+    <div class="panel-card rv" style="display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center">
+      <div style="display:grid;gap:.9rem">
+        <span class="eyebrow">Ervaringen</span>
+        <h3 style="margin:0">Was je bij LiensBrow? <em style="color:var(--accent)">Deel je ervaring</em></h3>
+        <p style="color:var(--muted);font-weight:300">Echte ervaringen van echte klanten helpen anderen kiezen. Stuur me een kort berichtje of een review en, met jouw toestemming, zet ik die hier.</p>
+      </div>
+      <div class="q-actions" style="justify-content:flex-start">
+        <a class="btn btn-fill" href="https://wa.me/31613310529?text=Hoi%20LiensBrow%2C%20ik%20wil%20graag%20mijn%20ervaring%20delen%3A%20" target="_blank" rel="noopener">Deel via WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/liensbrow/" target="_blank" rel="noopener">Instagram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -941,7 +1030,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Bronnen</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.4rem)">Waar de informatie <em>vandaan komt</em></h2>
     <p class="lead" style="font-size:.95rem">De kennis in het Brow Lab is samengesteld uit onderstaande bronnen, aangevuld met mijn eigen vakervaring. Het is algemene informatie en geen medisch advies.</p></div>
-    <ul class="src-list">
+    <details class="srcbox"><summary>Bekijk alle 20 bronnen<i>+</i></summary><ul class="src-list">
       <li><a href="https://link.springer.com/article/10.1007/s40257-022-00729-5" target="_blank" rel="noopener">Eyebrow and eyelash biology and growth cycle (Am J Clin Dermatol)</a><small>Haargroeicyclus wenkbrauw</small></li>
       <li><a href="https://pubmed.ncbi.nlm.nih.gov/24385126/" target="_blank" rel="noopener">The biology, structure, and function of eyebrow hair (J Drugs Dermatol)</a><small>Opbouw en functie van wenkbrauwhaar</small></li>
       <li><a href="https://www.wmagazine.com/beauty/how-to-shape-eyebrows-at-home" target="_blank" rel="noopener">W Magazine, Anastasia Soare over mapping</a><small>Begin- en eindpunt van de brow</small></li>
@@ -963,7 +1052,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
       <li><a href="https://www.mordorintelligence.com/industry-reports/eyebrow-makeup-product-market" target="_blank" rel="noopener">Mordor Intelligence, eyebrow makeup market</a><small>Marktschatting</small></li>
       <li><a href="https://www.zeiss.com/vision-care/en/eye-health-and-care/understanding-vision/eyebrows-dont-lie.html" target="_blank" rel="noopener">Zeiss, Eyebrows don&rsquo;t lie</a><small>Functie en gezondheidssignalen</small></li>
       <li><a href="https://www.mentalfloss.com/article/58424/why-do-we-have-eyebrows" target="_blank" rel="noopener">Mental Floss, why do we have eyebrows</a><small>Herkenning en communicatie</small></li>
-    </ul>
+    </ul></details>
   </div>
 </section>
 </main>
@@ -986,6 +1075,11 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
     </div>
   </div>
 </footer>
+
+<div class="dock">
+  <a class="btn btn-fill" href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener">Boek via WhatsApp</a>
+  <a class="btn btn-ghost" href="#brow-match">Brow Match</a>
+</div>
 
 <a class="wa" href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
   <span class="wa-l">Chat via WhatsApp</span>
@@ -1140,6 +1234,16 @@ function renderRes(){
   $('#qr').addEventListener('click',function(){ans=[];step=0;renderQ()});
 }
 renderQ();
+
+/* marquee-rijen: dupliceer inhoud voor naadloze lus + pauzeer bij aanraking */
+$$('.mrow').forEach(function(r){
+  var t=$('.mtrack',r);
+  Array.prototype.slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('img').forEach(function(im){im.alt=''});t.appendChild(k)});
+  r.addEventListener('touchstart',function(){r.classList.add('paused')},{passive:true});
+  r.addEventListener('touchend',function(){setTimeout(function(){r.classList.remove('paused')},2500)},{passive:true});
+});
+/* swipe-hints boven carrousels (alleen mobiel zichtbaar via CSS) */
+$$('.rail').forEach(function(r){var h=document.createElement('p');h.className='hint';h.textContent='Veeg door \u2192';r.parentNode.insertBefore(h,r)});
 
 })();
 
