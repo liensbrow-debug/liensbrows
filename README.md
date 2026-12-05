@@ -8,6 +8,9 @@ Statische site, geen build-stap nodig.
 
 ```
 index.html            hele website (HTML + CSS + JS in één bestand)
+privacy.html          privacybeleid
+404.html              pagina voor onbekende adressen
+netlify.toml          Netlify-instellingen (beveiligingsheaders, caching)
 favicon.svg           favicon
 apple-touch-icon.png  icoon voor beginscherm
 robots.txt            zoekmachine-instellingen

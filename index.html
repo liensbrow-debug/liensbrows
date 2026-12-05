@@ -900,8 +900,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
   <div class="footer-bottom">
     <p class="footer-copy">© <span id="yr"></span> LiensBrow Brow Studio. Website door <a href="https://casanomadadigital.com/" target="_blank" rel="noopener">Casa Nomada Digital</a></p>
     <div class="footer-legal">
-      <a href="#">Privacybeleid</a>
-      <a href="#">Algemene voorwaarden</a>
+      <a href="/privacy.html">Privacybeleid</a>
     </div>
   </div>
 </footer>
@@ -939,6 +938,12 @@ function closeMobile(){ navMobile.classList.remove('open'); document.body.style.
 const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(r => io.observe(r));
 // Form
+function showFormMsg(form, text, ok){
+  var el = form.querySelector('.form-msg');
+  if(!el){ el = document.createElement('p'); el.className = 'form-msg'; el.setAttribute('role','status'); form.appendChild(el); }
+  el.textContent = text;
+  el.style.cssText = 'margin-top:1rem;font-size:.9rem;line-height:1.6;color:' + (ok ? '#3d6b3a' : '#9a3b2e');
+}
 function handleSubmit(e){
   e.preventDefault();
   var form = e.target;
@@ -948,11 +953,12 @@ function handleSubmit(e){
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(new FormData(form)).toString()
-  }).then(function(){
-    alert('Bedankt! Ik neem zo snel mogelijk contact met je op.');
+  }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    showFormMsg(form, 'Bedankt! We nemen zo snel mogelijk contact met je op.', true);
     form.reset();
   }).catch(function(){
-    alert('Er ging iets mis bij het versturen. App me gerust via WhatsApp op 06 1331 0529.');
+    showFormMsg(form, 'Er ging iets mis bij het versturen. Stuur ons gerust een bericht via WhatsApp op 06 1331 0529.', false);
   }).finally(function(){
     if(btn){ btn.disabled = false; btn.textContent = 'Verstuur bericht'; }
   });
