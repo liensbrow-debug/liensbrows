@@ -1313,6 +1313,10 @@ function showFormMsg(form,text,ok){
   el.textContent=text;
   el.style.cssText='font-size:.9rem;line-height:1.6;color:'+(ok?'#3d6b3a':'#9a3b2e');
 }
+/* adresbalk schoon houden: het anker (#...) verdwijnt nadat de pagina erheen is gesprongen */
+function schoonAdres(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+window.addEventListener('hashchange',schoonAdres);
+window.addEventListener('load',function(){setTimeout(schoonAdres,400)});
 function handleSubmit(e){
   e.preventDefault();
   var form=e.target,btn=form.querySelector('button[type="submit"]');
