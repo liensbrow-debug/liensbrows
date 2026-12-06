@@ -275,6 +275,9 @@ p=os.path.join(ROOT,'index.html'); s=open(p,encoding='utf-8').read()
 s=re.sub(r'(<(\w+)[^>]*?(?:data-voor="([^"]*)" )?data-prijs="(\w+)"[^>]*>)[^<]*(</\2>)',lambda m:m.group(1)+(m.group(3) or '')+eur(m.group(4))+m.group(5),s)
 a=s.index('<!--PRIJSLIJST-->'); b=s.index('<!--/PRIJSLIJST-->')
 s=s[:a]+'<!--PRIJSLIJST-->\n    <div class="rv">'+menu()+'</div>\n    <p class="menu-foot rv" style="margin-top:1.4rem">Meer uitleg per behandeling en alle prijzen op één pagina: <a href="/behandelingen/">behandelingen en prijzen</a>.</p>\n    '+s[b:]
+a=s.index('<!--OPTIES-->'); b=s.index('<!--/OPTIES-->')
+opts='<option value="">Kies een behandeling</option>'+''.join('<optgroup label="'+c['naam']+'">'+''.join(f'<option value="{x["naam"]}">{x["naam"]} (€{x["prijs"]})</option>' for x in D['behandelingen'] if x['cat']==c['id'])+'</optgroup>' for c in D['categorieen'])+'<optgroup label="Nog niet zeker"><option value="Vrijblijvend advies">Ik wil eerst advies</option></optgroup>'
+s=s[:a]+'<!--OPTIES-->\n          '+opts+'\n          '+s[b:]
 m=re.search(r'<script type="application/ld\+json">\s*(\{\s*"@context": "https://schema.org",\s*"@type": "BeautySalon".*?)</script>',s,re.S)
 d=json.loads(m.group(1))
 d['hasOfferCatalog']={"@type":"OfferCatalog","name":"Behandelingen","itemListElement":[{"@type":"Offer","price":str(b_['prijs']),"priceCurrency":"EUR","itemOffered":{"@type":"Service","name":b_['naam'],"areaServed":"Den Haag","url":BASE+'/'+b_['slug']+'/'}} for b_ in D['behandelingen']]}
