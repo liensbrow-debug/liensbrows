@@ -1,0 +1,19 @@
+{
+  "_uitleg": "Centrale prijslijst. Pas hier een prijs of tekst aan en draai daarna: python3 tools/bouw.py",
+  "whatsapp": "31685638763",
+  "categorieen": [
+    {"id": "pmu", "naam": "Semi-permanente make-up", "intro": "Pigment in de huid, voor een resultaat dat lang mooi blijft. Altijd met intake en ontwerp."},
+    {"id": "styling", "naam": "Brow styling", "intro": "Tijdelijke behandelingen met je eigen haartjes: vorm, lift en kleur."}
+  ],
+  "behandelingen": [
+    {"id": "powder", "naam": "Powder Brows", "cat": "pmu", "prijs": 349, "slug": "ombre-powderbrows-den-haag", "kort": "Vollere, gelijkmatig ingekleurde wenkbrauwen met een natuurlijk poedereffect."},
+    {"id": "ombre", "naam": "Ombré Powder Brows", "cat": "pmu", "prijs": 349, "slug": "ombre-powderbrows-den-haag", "kort": "Zachte voorkant en een duidelijk kleurverloop, voor een make-upachtig resultaat."},
+    {"id": "micro", "naam": "Microblading", "cat": "pmu", "prijs": 349, "slug": "microblading-den-haag", "kort": "Handmatig gezette, fijne haarlijntjes die echte wenkbrauwhaartjes nabootsen."},
+    {"id": "nano", "naam": "Nano Brows", "cat": "pmu", "prijs": 399, "slug": "nano-brows-den-haag", "kort": "Fijne hairstrokes, gezet met een PMU-machine en een fijne naald."},
+    {"id": "lam", "naam": "Brow Lamination", "cat": "styling", "prijs": 59, "slug": "brow-lamination-den-haag", "kort": "Je eigen haartjes gelift en gefixeerd voor een fluffy, vollere look."},
+    {"id": "lamshape", "naam": "Brow Lamination + Shape", "cat": "styling", "prijs": 69, "slug": "brow-lamination-den-haag", "kort": "Lamination met brow mapping en vormcorrectie."},
+    {"id": "lamshapetint", "naam": "Brow Lamination + Shape + Tint", "cat": "styling", "prijs": 79, "slug": "brow-lamination-den-haag", "kort": "Lamination, vormcorrectie en wenkbrauwverf in één afspraak."},
+    {"id": "shape", "naam": "Brow Shape", "cat": "styling", "prijs": 25, "slug": "brow-shape-den-haag", "kort": "Brow mapping en vormcorrectie: epileren, knippen en afwerking."},
+    {"id": "shapetint", "naam": "Shape + Tint", "cat": "styling", "prijs": 39, "slug": "shape-tint-den-haag", "kort": "Je wenkbrauwen in vorm gebracht en de haartjes geverfd."}
+  ]
+}
