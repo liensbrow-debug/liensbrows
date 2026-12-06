@@ -123,17 +123,19 @@ section{position:relative}
 .btn svg{width:15px;height:15px}
 
 /* ===== NAV ===== */
-.nav{position:fixed;top:10px;left:50%;translate:-50% 0;z-index:100;width:min(1180px,100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.28rem .45rem .28rem 1.1rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 40px -20px rgba(70,48,27,.45);transition:background .4s,box-shadow .4s}
-.nav.scrolled{background:rgba(244,236,230,.86)}
+.nav{position:fixed;top:10px;left:50%;translate:-50% 0;z-index:100;width:min(1180px,100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav-menu{display:flex;align-items:center;gap:.5rem;padding:.28rem .35rem .28rem .6rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 40px -20px rgba(70,48,27,.45);transition:background .4s}
+.nav.scrolled .nav-menu{background:rgba(244,236,230,.86)}
 .nav-logo{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);letter-spacing:.2em;font-size:.85rem;text-transform:uppercase;font-weight:400}
 .nav-logo img{width:34px;height:auto;aspect-ratio:581/410;object-fit:contain}
-.nav-logo .lg-light{display:none}
+.nav-logo{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35);transition:color .3s}.nav-logo .lg-dark{display:none}.nav.on-light .nav-logo{color:var(--ink);text-shadow:none;padding:.3rem .9rem .3rem .7rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 40px -20px rgba(70,48,27,.45)}.nav.on-light .nav-logo .lg-dark{display:block}.nav.on-light .nav-logo .lg-light{display:none}
 .nav-links{display:flex;gap:.2rem}
 .nav-links a{white-space:nowrap;padding:.38rem .8rem;border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted);transition:background .3s,color .3s}
 .nav-links a:hover{background:rgba(70,48,27,.08);color:var(--ink)}
 .nav .btn{padding:.55rem 1.15rem;font-size:.68rem}
 @media (max-width:1180px){.nav-links a{padding:.5rem .55rem;letter-spacing:.1em}}
-.burger{display:none;width:40px;height:40px;border-radius:50%;background:rgba(70,48,27,.08);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger{display:none;width:40px;height:40px;border-radius:50%;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .burger span{width:18px;height:1.5px;background:var(--ink);transition:.3s}
 .drawer{position:fixed;inset:0;z-index:99;background:var(--bg);padding:110px 28px 40px;display:flex;flex-direction:column;gap:.4rem;translate:0 -100%;transition:translate .5s var(--ease);visibility:hidden}
 .drawer.open{translate:0 0;visibility:visible}
@@ -663,7 +665,7 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:1020px){
-  .nav-links,.nav .btn{display:none}.burger{display:flex}
+  .nav-menu{display:none}.burger{display:flex}
   .t-card{grid-column:span 12}
   .steps{grid-template-columns:1fr 1fr}
   .panel.on,.match,.about,.academy,.faq,.contact,.two{grid-template-columns:1fr}
@@ -733,10 +735,10 @@ picture{display:contents}
 <!-- NAV -->
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
   <a href="#home" class="nav-logo" aria-label="LiensBrow, naar boven">
-    <img class="lg-dark" src="images/logo-mark-brown.png" alt="">
+    <img class="lg-light" src="images/logo-mark-light.png" alt=""><img class="lg-dark" src="images/logo-mark-brown.png" alt="">
     <span>LiensBrow</span>
   </a>
-  <div class="nav-links">
+  <div class="nav-menu"><div class="nav-links">
     <a href="#behandelingen">Behandelingen</a>
     <a href="#brow-designer">Brow Designer</a>
   <a href="#brow-match">Brow Match</a>
@@ -744,7 +746,7 @@ picture{display:contents}
     <a href="#over">Over mij</a>
     <a href="#contact">Contact</a>
   </div>
-  <a href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener" class="btn btn-fill">Boek afspraak</a>
+  <a href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener" class="btn btn-fill">Boek afspraak</a></div>
   <button class="burger" id="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
 </nav>
 <div class="drawer" id="drawer">
@@ -1127,7 +1129,7 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* nav */
 var nav=$('#nav');
-function onS(){nav.classList.toggle('scrolled',window.scrollY>40)}
+function onS(){nav.classList.toggle('scrolled',window.scrollY>40);var h=document.getElementById('home');nav.classList.toggle('on-light',window.scrollY>(h?h.offsetHeight:600)-60)}
 window.addEventListener('scroll',onS,{passive:true});onS();
 var burger=$('#burger'),drawer=$('#drawer');
 function setMenu(o){drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
