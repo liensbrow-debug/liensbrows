@@ -1,36 +1,23 @@
 (function () {
   'use strict';
   var v = document.getElementById('studioV'); if (!v) return;
-  var btn = document.getElementById('studioSnd'), txt = document.getElementById('studioSndT'), hint = document.getElementById('studioHint'), play = document.getElementById('studioPlay');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, userMuted = false, armed = false;
-  try { userMuted = sessionStorage.getItem('lb_snd') === 'off'; } catch (e) {}
-  function ui() { var on = !v.muted; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); txt.textContent = on ? 'Geluid uit' : 'Geluid aan'; hint.hidden = on; }
-  function start() { var p = v.play(); if (p && p.catch) p.catch(function () { play.hidden = false; }); }
-  function tryUnmute() {
-    if (userMuted || !visible) return;
-    v.muted = false; v.volume = .8;
+  var play = document.getElementById('studioPlay');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, unlocked = false, tries = {};
+  function start() { var p = v.play(); if (p && p.catch) p.catch(function () { if (play) play.hidden = false; }); }
+  function unmute() {
+    if (unlocked) return;
+    v.muted = false; v.volume = .85;
     var p = v.play();
-    if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(function () {}); arm(); ui(); });
-    ui();
+    var back = function () { v.muted = true; v.play().catch(function () {}); };
+    if (p && p.catch) p.catch(back);
+    setTimeout(function () { if (v.paused && !v.muted) back(); else if (!v.muted) { unlocked = true; off(); } }, 250);
   }
-  function onGesture(e) {
-    if (e.target && e.target.closest && e.target.closest('#studioSnd')) return;
-    disarm(); if (visible) tryUnmute(); else armed = false;
-  }
-  function arm() { if (armed) return; armed = true; ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { document.addEventListener(t, onGesture, { once: true, passive: true }); }); }
-  function disarm() { armed = false; ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { document.removeEventListener(t, onGesture); }); }
-  btn.addEventListener('click', function () {
-    if (v.muted) { userMuted = false; try { sessionStorage.removeItem('lb_snd'); } catch (e) {} v.muted = false; v.volume = .8; v.play().catch(function () {}); }
-    else { v.muted = true; userMuted = true; try { sessionStorage.setItem('lb_snd', 'off'); } catch (e) {} }
-    ui();
-  });
-  play.addEventListener('click', function () { play.hidden = true; v.play().catch(function () {}); });
-  if (reduce) { v.pause(); v.removeAttribute('autoplay'); play.hidden = false; ui(); return; }
-  var io = new IntersectionObserver(function (en) {
-    en.forEach(function (x) {
-      visible = x.isIntersecting;
-      if (visible) { start(); if (!userMuted && v.muted) { arm(); tryUnmute(); } } else v.pause();
-    });
-  }, { threshold: .45 });
-  io.observe(v); ui();
+  var EV = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel', 'scroll', 'mousemove'];
+  function onEvt(e) { if (e.type in tries && tries[e.type] > 2) return; tries[e.type] = (tries[e.type] || 0) + 1; unmute(); }
+  function off() { EV.forEach(function (t) { window.removeEventListener(t, onEvt, true); }); }
+  if (play) play.addEventListener('click', function () { play.hidden = true; v.muted = false; v.play().catch(function () { v.muted = true; v.play(); }); });
+  if (reduce) { v.pause(); v.removeAttribute('autoplay'); if (play) play.hidden = false; return; }
+  start();
+  EV.forEach(function (t) { window.addEventListener(t, onEvt, { capture: true, passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else start(); });
 })();
