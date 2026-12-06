@@ -143,7 +143,7 @@ section{position:relative}
 /* ===== HERO ===== */
 .hero{padding:96px 14px 14px}
 .hero-card{position:relative;min-height:min(92vh,860px);border-radius:var(--r-l);overflow:hidden;display:flex;align-items:flex-end;color:#f7efe9;isolation:isolate;box-shadow:var(--shadow)}
-.hero-card>img,.hero-card>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;scale:1.06;object-position:62% 40%}
+.hero-card>img,.hero-card>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;scale:1.06;object-position:62% 40%}
 .hero-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(38,24,12,.78) 0%,rgba(38,24,12,.38) 46%,rgba(38,24,12,.04) 78%),linear-gradient(0deg,rgba(38,24,12,.55),transparent 42%)}
 .hero-in{width:100%;padding:clamp(28px,5vw,72px);display:grid;gap:1.6rem;max-width:760px}
 .hero .eyebrow{color:var(--blush)}
@@ -423,7 +423,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
 .rv.in{opacity:1;translate:0 0}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @supports (animation-timeline:view()){
-  .hero-card>img,.hero-card>picture>img{animation:par linear both;animation-timeline:scroll(root block);animation-range:0 90vh}
+  .hero-card>img,.hero-card>video{animation:par linear both;animation-timeline:scroll(root block);animation-range:0 90vh}
   @keyframes par{to{translate:0 60px;scale:1.14}}
 }
 @media (prefers-reduced-motion:reduce){
@@ -691,6 +691,13 @@ body{background:radial-gradient(1100px 620px at 88% -8%,rgba(217,191,174,.6),tra
 .skip{position:fixed;left:12px;top:-60px;z-index:1000;padding:.7rem 1.1rem;border-radius:999px;background:var(--ink);color:#fff;font-size:.8rem;letter-spacing:.08em;transition:top .25s}
 .skip:focus{top:12px}
 picture{display:contents}
+.hero-card>video{object-position:50% 38%}
+.hero-card{background:#2a1810}
+@media(min-width:821px){.hero-card>video{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:9/16;max-width:62%;scale:1;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}}
+.hero-snd{position:absolute;top:18px;right:18px;z-index:3;padding:.65rem 1.1rem;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.hero-snd[aria-pressed="true"]{background:rgba(255,255,255,.92);color:var(--ink)}
+.hero .studio-hint{display:none!important}
+.hero-card .studio-play{z-index:3}
 .studio-grid{display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(28px,6vw,96px);align-items:center}
 .studio-txt{display:grid;gap:1.1rem;justify-items:start}
 .studio-vid{position:relative;justify-self:center;width:100%;max-width:420px;aspect-ratio:9/16;max-height:82svh;border-radius:var(--r-l);overflow:hidden;background:#2a1c12;box-shadow:var(--shadow)}
@@ -751,7 +758,10 @@ picture{display:contents}
 <!-- HERO -->
 <header class="hero" id="home">
   <div class="hero-card">
-    <picture><source type="image/webp" srcset="images/hero4-800.webp 800w, images/hero4.webp 1024w" sizes="(max-width:820px) 100vw, 700px"><img src="images/hero4.jpg" width="1024" height="1024" alt="Wenkbrauwbehandeling bij LiensBrow Brow Studio in Den Haag" fetchpriority="high"></picture>
+    <video id="studioV" playsinline muted loop autoplay preload="auto" poster="images/studio-poster.webp" aria-label="Video van een wenkbrauwbehandeling bij LiensBrow"><source src="videos/studio.mp4" type="video/mp4"><source src="videos/studio.webm" type="video/webm"></video>
+    <button type="button" class="studio-snd hero-snd" id="studioSnd" aria-pressed="false"><span class="si" aria-hidden="true"></span><span id="studioSndT">Geluid aan</span></button>
+    <p class="studio-hint" id="studioHint" hidden>Het geluid start zodra je de pagina aanraakt.</p>
+    <button type="button" class="studio-play" id="studioPlay" aria-label="Video afspelen" hidden>&#9654;</button>
     <div class="hero-in">
       <span class="eyebrow">Brow Studio &middot; Den Haag</span>
       <h1 class="hero-title">Minder routine.<br>Meer <em>jezelf.</em></h1>
@@ -776,22 +786,6 @@ picture{display:contents}
 </div>
 
 <!-- BEHANDELINGEN -->
-<section class="sec studio" id="studio" aria-label="Sfeervideo uit de studio">
-  <div class="wrap studio-grid">
-    <div class="studio-txt rv">
-      <span class="eyebrow">In de studio</span>
-      <h2 class="h2">Rust, precisie en <em>aandacht</em></h2>
-      <p class="lead">Een kijkje bij een behandeling: van intake en ontwerp tot het laatste detail.</p>
-      <button type="button" class="btn btn-ghost studio-snd" id="studioSnd" aria-pressed="false"><span class="si" aria-hidden="true"></span><span id="studioSndT">Geluid aan</span></button>
-      <p class="studio-hint" id="studioHint">Het geluid start zodra je de pagina aanraakt of een toets indrukt. Je browser staat geluid pas dan toe.</p>
-    </div>
-    <div class="studio-vid rv d1">
-      <video id="studioV" playsinline muted loop preload="metadata" poster="images/studio-poster.webp" aria-label="Video van een wenkbrauwbehandeling bij LiensBrow"><source src="videos/studio.mp4" type="video/mp4"><source src="videos/studio.webm" type="video/webm"></video>
-      <button type="button" class="studio-play" id="studioPlay" aria-label="Video afspelen" hidden>&#9654;</button>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="behandelingen">
   <div class="wrap">
     <div class="sec-head rv">

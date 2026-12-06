@@ -25,7 +25,7 @@
     ui();
   });
   play.addEventListener('click', function () { play.hidden = true; v.play().catch(function () {}); });
-  if (reduce) { play.hidden = false; ui(); return; }
+  if (reduce) { v.pause(); v.removeAttribute('autoplay'); play.hidden = false; ui(); return; }
   var io = new IntersectionObserver(function (en) {
     en.forEach(function (x) {
       visible = x.isIntersecting;
