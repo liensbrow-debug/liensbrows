@@ -187,7 +187,8 @@ section{position:relative}
 .t-card:hover{transform:translateY(-6px)}
 .t-card .t-tag-static{position:static;left:auto;top:auto;align-self:flex-start;margin:1.2rem 1.4rem 0;display:inline-block}
 .t-photo{aspect-ratio:4/3.1;overflow:hidden;position:relative}
-.t-photo img{transition:transform 1.2s var(--ease)}
+.t-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.t-photo picture{display:block;height:100%}
 .t-card:hover .t-photo img{transform:scale(1.05)}
 .t-tag{position:absolute;left:16px;top:16px;padding:.4rem .9rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
 .t-body{padding:1.8rem 1.9rem 2rem;display:grid;gap:.8rem;align-content:start}
@@ -741,6 +742,21 @@ picture{display:contents}
 @media(prefers-reduced-motion:reduce){.lb img{animation:none}}
 
 .g2 img,.t-photo img{cursor:zoom-in}
+/* ===== RESULTATEN GALERIJ ===== */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.res-c{display:grid;gap:16px;align-content:start}
+.res-crop img{aspect-ratio:4/3;object-fit:cover;object-position:50% 38%}
+.res-i{margin:0;position:relative;border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow);background:var(--surface2)}
+.res-b{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
+.res-b:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.res-i img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.res-i:hover img{transform:scale(1.03)}
+.res-tag{position:absolute;left:12px;bottom:12px;padding:.35rem .8rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;pointer-events:none}
+.res-note{margin-top:1.4rem;font-size:.82rem;color:var(--muted);font-weight:300;max-width:60ch}
+@media(max-width:1000px){.res{display:block;columns:2;column-gap:16px}.res-c{display:contents}.res-i{break-inside:avoid;margin:0 0 16px}}
+@media(max-width:820px){.res-c{display:contents}.res-i{margin:0}.rail.res{align-items:flex-start}.rail.res .res-i{flex:0 0 clamp(240px,76vw,340px);scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.res-i img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -804,7 +820,7 @@ picture{display:contents}
     </div>
     <div class="bento rail">
       <a class="card t-card rv" href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20heb%20interesse%20in%20Brow%20Lamination" target="_blank" rel="noopener">
-        <span class="t-tag t-tag-static">Je eigen haartjes</span>
+        <div class="t-photo"><picture><source srcset="images/kaart-lamination.webp" type="image/webp"><img src="images/kaart-lamination.jpg" data-full="images/lamination-voor-na-2-1200.webp" width="720" height="558" alt="Wenkbrauw na een brow lamination: omhooggezette, volle haartjes" loading="lazy" decoding="async"></picture><span class="t-tag">Je eigen haartjes</span></div>
         <div class="t-body">
           <div class="t-head"><h3 class="t-name">Brow <em>Lamination</em></h3><span class="t-price">Vanaf €55</span></div>
           <p class="t-desc">Vollere, gedefinieerde wenkbrauwen met een natuurlijke look. Je eigen haartjes worden in vorm gebracht en omhoog gezet.</p>
@@ -813,7 +829,7 @@ picture{display:contents}
         </div>
       </a>
       <a class="card t-card rv d1" href="https://wa.me/31613310529?text=Hallo%20LiensBrow%2C%20ik%20heb%20interesse%20in%20Ombr%C3%A9%20Powderbrows" target="_blank" rel="noopener">
-        <span class="t-tag t-tag-static">Semi-permanent</span>
+        <div class="t-photo"><picture><source srcset="images/kaart-powderbrows.webp" type="image/webp"><img src="images/kaart-powderbrows.jpg" data-full="images/powderbrows-resultaat-1-1200.webp" width="720" height="558" alt="Ombré powderbrows: zacht gepoederd resultaat" loading="lazy" decoding="async"></picture><span class="t-tag">Semi-permanent</span></div>
         <div class="t-body">
           <div class="t-head"><h3 class="t-name">Ombré <em>Powderbrows</em></h3><span class="t-price">Vanaf €300</span></div>
           <p class="t-desc">Langdurig volle wenkbrauwen met een zacht, gepoederd resultaat. Houdt gemiddeld 1 tot 3 jaar; nabehandeling en bijwerking mogelijk.</p>
@@ -944,7 +960,22 @@ picture{display:contents}
       <div style="display:grid;gap:1.1rem"><span class="eyebrow">Resultaten</span><h2 class="h2">Voor &amp; na,<br><em>jouw transformatie</em></h2></div>
       <a class="btn btn-ghost" href="https://www.instagram.com/liensbrow/" target="_blank" rel="noopener">Bekijk Instagram</a>
     </div>
-    <!-- Resultaten: foto's verwijderd; hier komen de nieuwe video's -->
+    <div class="res rail">
+      <div class="res-c">
+        <figure class="res-i rv"><button type="button" class="res-b" aria-label="Foto vergroten: Wenkbrauw voor en na een brow lamination: de haartjes zijn omhoog gezet en in vorm gebracht"><picture><source srcset="images/lamination-voor-na-2.webp" type="image/webp"><img src="images/lamination-voor-na-2.jpg" data-full="images/lamination-voor-na-2-1200.webp" width="1178" height="1160" alt="Wenkbrauw voor en na een brow lamination: de haartjes zijn omhoog gezet en in vorm gebracht" loading="lazy" decoding="async"></picture></button><span class="res-tag">Lamination</span></figure>
+        <figure class="res-i rv"><button type="button" class="res-b" aria-label="Foto vergroten: Wenkbrauwen voor en na ombré powderbrows: een zacht, gepoederd resultaat"><picture><source srcset="images/powderbrows-voor-na-1.webp" type="image/webp"><img src="images/powderbrows-voor-na-1.jpg" data-full="images/powderbrows-voor-na-1-1200.webp" width="720" height="1080" alt="Wenkbrauwen voor en na ombré powderbrows: een zacht, gepoederd resultaat" loading="lazy" decoding="async"></picture></button><span class="res-tag">Powderbrows</span></figure>
+      </div>
+      <div class="res-c">
+        <figure class="res-i rv"><button type="button" class="res-b" aria-label="Foto vergroten: Wenkbrauwen voor en na een brow lamination, met meer volume en een strakke vorm"><picture><source srcset="images/lamination-voor-na-1.webp" type="image/webp"><img src="images/lamination-voor-na-1.jpg" data-full="images/lamination-voor-na-1-1200.webp" width="720" height="900" alt="Wenkbrauwen voor en na een brow lamination, met meer volume en een strakke vorm" loading="lazy" decoding="async"></picture></button><span class="res-tag">Lamination</span></figure>
+        <figure class="res-i rv"><button type="button" class="res-b" aria-label="Foto vergroten: Wenkbrauwen voor en na een brow lamination: voller en gedefinieerder"><picture><source srcset="images/lamination-voor-na-4.webp" type="image/webp"><img src="images/lamination-voor-na-4.jpg" data-full="images/lamination-voor-na-4-1200.webp" width="720" height="803" alt="Wenkbrauwen voor en na een brow lamination: voller en gedefinieerder" loading="lazy" decoding="async"></picture></button><span class="res-tag">Lamination</span></figure>
+      </div>
+      <div class="res-c">
+        <figure class="res-i rv"><button type="button" class="res-b" aria-label="Foto vergroten: Wenkbrauwen voor en na een brow lamination, gecombineerd met een lash lift"><picture><source srcset="images/lamination-voor-na-3.webp" type="image/webp"><img src="images/lamination-voor-na-3.jpg" data-full="images/lamination-voor-na-3-1200.webp" width="720" height="720" alt="Wenkbrauwen voor en na een brow lamination, gecombineerd met een lash lift" loading="lazy" decoding="async"></picture></button><span class="res-tag">Lamination</span></figure>
+        <figure class="res-i res-crop rv"><button type="button" class="res-b" aria-label="Foto vergroten: Natuurlijk gestylde wenkbrauwen na de behandeling"><picture><source srcset="images/brows-resultaat-1.webp" type="image/webp"><img src="images/brows-resultaat-1.jpg" data-full="images/brows-resultaat-1-1200.webp" width="720" height="900" alt="Natuurlijk gestylde wenkbrauwen na de behandeling" loading="lazy" decoding="async"></picture></button></figure>
+        <figure class="res-i res-crop rv"><button type="button" class="res-b" aria-label="Foto vergroten: Resultaat van ombré powderbrows: zachte, egaal gevulde wenkbrauwen"><picture><source srcset="images/powderbrows-resultaat-1.webp" type="image/webp"><img src="images/powderbrows-resultaat-1.jpg" data-full="images/powderbrows-resultaat-1-1200.webp" width="720" height="960" alt="Resultaat van ombré powderbrows: zachte, egaal gevulde wenkbrauwen" loading="lazy" decoding="async"></picture></button><span class="res-tag">Powderbrows</span></figure>
+      </div>
+    </div>
+    <p class="res-note">Echte resultaten van klanten van LiensBrow. Elk resultaat is persoonlijk en hangt af van huid, haargroei en verzorging.</p>
   </div>
 </section>
 
