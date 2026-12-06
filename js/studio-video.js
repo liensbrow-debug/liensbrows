@@ -3,7 +3,14 @@
   var v = document.getElementById('studioV'); if (!v) return;
   var play = document.getElementById('studioPlay');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, unlocked = false, tries = {};
-  function start() { var p = v.play(); if (p && p.catch) p.catch(function () { if (play) play.hidden = false; }); }
+  // Eerst direct mét geluid proberen (lukt als de browser het toestaat: eerder bezoek, site-instelling "Geluid: toestaan"); anders stil starten en bij de eerste aanraking geluid aan.
+  function start() {
+    v.muted = false; v.volume = .85;
+    var p = v.play();
+    if (p && p.then) p.then(function () { if (!v.muted) { unlocked = true; off(); } }).catch(function () {
+      v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () { if (play) play.hidden = false; });
+    });
+  }
   function unmute() {
     if (unlocked) return;
     v.muted = false; v.volume = .85;
