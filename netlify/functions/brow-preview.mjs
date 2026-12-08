@@ -3,6 +3,12 @@
 // Er wordt niets opgeslagen: de uitsnede gaat door naar het model en het antwoord gaat terug.
 
 const MODEL_DEFAULT = '@cf/black-forest-labs/flux-2-klein-9b';
+// Alleen op een test-adres (niet op de echte site) mag de tester een ander model kiezen om kwaliteit te vergelijken.
+const TEST_MODELS = {
+  klein4: '@cf/black-forest-labs/flux-2-klein-4b',
+  klein9: '@cf/black-forest-labs/flux-2-klein-9b',
+  dev: '@cf/black-forest-labs/flux-2-dev'
+};
 const MAX_BYTES = 450 * 1024;          // uitsnede van de wenkbrauwzone, ruim onder 512x512 px
 const MAX_SIDE = 512;
 const PER_IP_PER_DAY = 4;              // lichte rem per bezoeker; de harde grens is het gratis dagtegoed bij Cloudflare
@@ -49,10 +55,11 @@ function sniff(buf) {
 export default async (req, context) => {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const token = process.env.CLOUDFLARE_API_TOKEN;
-  const model = process.env.BROW_AI_MODEL || MODEL_DEFAULT;
+  let model = process.env.BROW_AI_MODEL || MODEL_DEFAULT;
+  const testMode = Boolean(context && context.deploy && context.deploy.context && context.deploy.context !== 'production');
   const configured = Boolean(account && token);
 
-  if (req.method === 'GET') return json(200, { available: configured });
+  if (req.method === 'GET') return json(200, { available: configured, test: testMode ? Object.keys(TEST_MODELS) : undefined });
   if (req.method !== 'POST') return json(405, { error: 'method' });
   if (!configured) return json(503, { error: 'not_configured' });
 
@@ -77,8 +84,10 @@ export default async (req, context) => {
   const type = sniff(buf);
   if (!type || buf.length > MAX_BYTES) return json(400, { error: 'image' });
 
+  if (testMode && body.model && Object.prototype.hasOwnProperty.call(TEST_MODELS, body.model)) model = TEST_MODELS[body.model];
+
   const ip = (context && context.ip) || req.headers.get('x-nf-client-connection-ip') || 'onbekend';
-  if (limited(ip)) return json(429, { error: 'visitor_limit' });
+  if (!testMode && limited(ip)) return json(429, { error: 'visitor_limit' });
 
   const form = new FormData();
   form.append('prompt', BASE_PROMPT + ' ' + STYLES[style]);
@@ -107,11 +116,11 @@ export default async (req, context) => {
     const msg = JSON.stringify((data && data.errors) || '').toLowerCase();
     console.log('brow-preview: Cloudflare gaf', res.status, msg.slice(0, 300));
     if (res.status === 429 || /neuron|quota|limit|allocation/.test(msg)) return json(429, { error: 'daily_limit' });
-    return json(502, { error: 'ai' });
+    return json(502, { error: 'ai', detail: testMode ? msg.slice(0, 300) : undefined });
   }
   const image = data.result && data.result.image;
   if (typeof image !== 'string' || image.length < 100) return json(502, { error: 'ai' });
-  return json(200, { image, style });
+  return json(200, { image, style, model: testMode ? model : undefined });
 };
 
 export const config = { path: '/api/brow-preview' };

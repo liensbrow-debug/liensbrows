@@ -230,14 +230,14 @@
   }
   function askAi() {
     if (!S.img || !S.brows || !S.style) return;
-    if (quota() >= AI_PER_DAY) { el.aiMsg.textContent = 'Je hebt vandaag ' + AI_PER_DAY + ' AI-versies gemaakt. Morgen kan het weer; de getekende preview blijft werken.'; return; }
+    if (!S.test && quota() >= AI_PER_DAY) { el.aiMsg.textContent = 'Je hebt vandaag ' + AI_PER_DAY + ' AI-versies gemaakt. Morgen kan het weer; de getekende preview blijft werken.'; return; }
     var r = region(), crop = mk(r.tw, r.th), style = S.style;
     crop.getContext('2d').drawImage(S.img, r.x, r.y, r.w, r.h, 0, 0, r.tw, r.th);
     el.aiBtn.disabled = true; busy('De AI-versie wordt gemaakt. Dit duurt meestal 5 tot 20 seconden…'); el.aiMsg.textContent = '';
-    fetch('/api/brow-preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ style: style, width: r.tw, height: r.th, consent: true, image: crop.toDataURL('image/jpeg', 0.9) }) })
+    fetch('/api/brow-preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ style: style, width: r.tw, height: r.th, consent: true, model: S.test && $('bp-model') ? $('bp-model').value : undefined, image: crop.toDataURL('image/jpeg', 0.9) }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
       .then(function (o) {
-        if (!o.ok) throw new Error(o.j && o.j.error || 'ai');
+        if (!o.ok) { if (S.test && o.j && o.j.detail) console.log('Brow Preview test:', o.j.detail); throw new Error(o.j && o.j.error || 'ai'); }
         return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('ai')); }; im.src = 'data:image/png;base64,' + o.j.image; });
       })
       .then(function (im) {
@@ -304,5 +304,13 @@
   el.aiBtn.addEventListener('click', askAi);
   window.addEventListener('pagehide', function () { S.img = null; S.brows = null; });
   setEnabled(); clearAll(false); cut();
-  fetch('/api/brow-preview').then(function (r) { return r.ok ? r.json() : { available: false }; }).then(function (j) { S.aiOk = !!(j && j.available); }).catch(function () { S.aiOk = false; });
+  fetch('/api/brow-preview').then(function (r) { return r.ok ? r.json() : { available: false }; }).then(function (j) {
+    S.aiOk = !!(j && j.available);
+    if (j && j.test && j.test.length) { /* alleen op een test-adres: model kiezen en geen daglimiet in de browser */
+      S.test = true; var sel = document.createElement('select'); sel.id = 'bp-model'; sel.setAttribute('aria-label', 'Testmodel');
+      j.test.forEach(function (m) { var o = document.createElement('option'); o.value = m; o.textContent = 'Testmodel: ' + m; sel.appendChild(o); });
+      sel.value = 'klein9'; sel.style.cssText = 'margin:0 0 .7rem;padding:.5rem;border-radius:10px;border:1px solid rgba(122,84,54,.3);font:inherit;width:100%';
+      el.aiBtn.parentNode.insertBefore(sel, el.aiBtn);
+    }
+  }).catch(function () { S.aiOk = false; });
 })();
