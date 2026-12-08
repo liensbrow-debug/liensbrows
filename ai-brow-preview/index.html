@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brow Preview: zie je brows voordat je boekt | LiensBrows</title>
+<meta name="description" content="Upload een selfie en bekijk hoe powder brows, ombré, microblading of nano brows bij jouw gezicht kunnen staan. Je foto blijft op je eigen toestel.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://liensbrows.nl/ai-brow-preview/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#46301b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="LiensBrows Brow Studio">
+<meta property="og:title" content="Brow Preview: zie je brows voordat je boekt | LiensBrows">
+<meta property="og:description" content="Upload een selfie en bekijk hoe powder brows, ombré, microblading of nano brows bij jouw gezicht kunnen staan. Je foto blijft op je eigen toestel.">
+<meta property="og:url" content="https://liensbrows.nl/ai-brow-preview/">
+<meta property="og:image" content="https://liensbrows.nl/images/og-liensbrows.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pagina.css">
+<link rel="stylesheet" href="/css/brow-preview.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="wrap top">
+  <a class="brand" href="/" aria-label="LiensBrows, naar de homepage"><img src="/images/logo-mark-brown.png" alt="" width="581" height="410"><span>LiensBrows</span></a>
+  <nav aria-label="Hoofdmenu"><a href="/behandelingen/">Behandelingen en prijzen</a><a href="/ombre-powderbrows-den-haag/">Powder Brows</a><a href="/microblading-den-haag/">Microblading</a><a href="/brow-lamination-den-haag/">Brow Lamination</a><a href="/#brow-match">Brow Match</a><a class="btn btn-fill" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener">Boek afspraak</a></nav>
+</header>
+<main id="inhoud">
+  <div class="wrap">
+    <div class="bp-head">
+      <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li aria-current="page">Brow Preview</li></ol></nav>
+      <h1>Zie je brows <em>voordat je boekt.</em></h1>
+      <p class="lead">Upload een selfie, kies een stijl en bekijk hoe die bij jouw gezicht kan staan. Je foto blijft op je eigen toestel.</p>
+    </div>
+
+    <div class="bp-grid">
+      <div class="bp-stack">
+        <section class="bp-panel" aria-labelledby="bp-h-upload">
+          <h2 id="bp-h-upload">Jouw selfie</h2>
+          <p class="sub">JPG, PNG of WebP, maximaal 10 MB.</p>
+          <div class="bp-drop" id="bp-drop">
+            <p>Sleep een foto hierheen of kies er een.</p>
+            <div class="cta">
+              <button type="button" class="btn btn-fill" id="bp-pick" disabled>Kies een foto</button>
+              <button type="button" class="btn btn-ghost" id="bp-cam" disabled>Maak een selfie</button>
+            </div>
+            <input class="bp-file" type="file" id="bp-file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
+            <input class="bp-file" type="file" id="bp-file-cam" accept="image/*" capture="user" tabindex="-1" aria-hidden="true">
+          </div>
+          <label class="bp-consent"><input type="checkbox" id="bp-consent"><span>Ik ben 18 jaar of ouder en geef toestemming om mijn foto voor deze preview te gebruiken. De foto wordt op mijn eigen toestel verwerkt en niet opgeslagen. <a href="/privacy">Lees het privacybeleid</a>.</span></label>
+          <ul class="bp-tips" aria-label="Tips voor het beste resultaat">
+            <li>Kijk recht in de camera.</li>
+            <li>Gebruik daglicht, zonder filter.</li>
+            <li>Zorg dat beide wenkbrauwen goed zichtbaar zijn.</li>
+            <li>Geen zonnebril, en haar uit je gezicht.</li>
+          </ul>
+          <p class="bp-msg" id="bp-msg" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="bp-panel" aria-labelledby="bp-h-style">
+          <h2 id="bp-h-style">Kies een stijl</h2>
+          <p class="sub">Wissel zo vaak als je wilt.</p>
+          <div class="bp-styles" id="bp-styles">
+            <button type="button" class="bp-style" data-style="powder" aria-pressed="false" disabled><b>Powder Brows</b><span>Zacht en gelijkmatig ingekleurd, met een poederachtig effect.</span></button>
+            <button type="button" class="bp-style" data-style="ombre" aria-pressed="false" disabled><b>Ombré Powder Brows</b><span>Zachte voorkant die verloopt naar een duidelijkere staart.</span></button>
+            <button type="button" class="bp-style" data-style="micro" aria-pressed="false" disabled><b>Microblading</b><span>Fijne haarlijntjes voor optisch vollere wenkbrauwen.</span></button>
+            <button type="button" class="bp-style" data-style="nano" aria-pressed="false" disabled><b>Nano Brows</b><span>Extra fijne, precieze hairstrokes.</span></button>
+          </div>
+        </section>
+      </div>
+
+      <section class="bp-panel bp-result" id="bp-result" data-empty="true" aria-labelledby="bp-h-result">
+        <h2 id="bp-h-result">Jouw brow-inspiratie</h2>
+        <div class="bp-stage" id="bp-stage">
+          <canvas id="bp-before" width="1" height="1" role="img" aria-label="Je eigen foto"></canvas>
+          <canvas class="bp-after" id="bp-after" width="1" height="1" role="img" aria-label="Preview met de gekozen browstijl"></canvas>
+          <span class="bp-line" id="bp-line" hidden></span>
+          <span class="bp-tag l" id="bp-tag-l" hidden>Nu</span>
+          <span class="bp-tag r" id="bp-tag-r" hidden>Preview</span>
+          <p class="bp-empty" id="bp-empty">Hier verschijnt je preview zodra je een selfie hebt gekozen.</p>
+          <div class="bp-busy" id="bp-busy" role="status" aria-live="polite" hidden></div>
+        </div>
+        <input class="bp-range" id="bp-range" type="range" min="0" max="100" value="50" aria-label="Schuif om je eigen foto en de preview te vergelijken" hidden>
+        <p class="bp-label" id="bp-label" hidden></p>
+        <p class="bp-kind" id="bp-kind" hidden></p>
+        <div class="bp-ai" id="bp-ai" hidden>
+          <p>Wil je een realistischere versie? Dan sturen we alleen een uitsnede van je wenkbrauwzone naar de AI-dienst van Cloudflare. Wij slaan die uitsnede niet op. Je kunt dit 2 keer per dag doen.</p>
+          <button type="button" class="btn btn-ghost" id="bp-ai-btn">Maak een AI-versie</button>
+          <p class="bp-msg" id="bp-ai-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="bp-actions" id="bp-tools" hidden>
+          <button type="button" class="btn btn-fill" id="bp-dl" hidden>Download preview</button>
+          <button type="button" class="btn btn-ghost" id="bp-del">Verwijder mijn foto</button>
+        </div>
+        <p class="bp-disclaimer" id="bp-disclaimer" hidden>Deze preview is een visuele simulatie, bedoeld als inspiratie. Het echte resultaat hangt af van je natuurlijke wenkbrauwen, je huid en de persoonlijke intake.</p>
+      </section>
+    </div>
+
+    <div class="band" id="bp-book-band" hidden>
+      <h2>Klaar voor <em>jouw brows?</em></h2>
+      <p>Stuur een bericht via WhatsApp, dan kiezen we samen een moment in de studio in Den Haag. Een afspraak staat pas vast als LiensBrows die bevestigt.</p>
+      <div class="cta"><a class="btn btn-light" id="bp-book" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener">Boek via WhatsApp</a><a class="btn btn-line" href="/#brow-match">Doe de Brow Match</a></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>&copy; <span id="yr"></span> LiensBrows Brow Studio, Den Haag</span>
+  <nav aria-label="Voettekst"><a href="/">Home</a><a href="/behandelingen/">Behandelingen en prijzen</a><a href="/ombre-powderbrows-den-haag/">Powder Brows</a><a href="/microblading-den-haag/">Microblading</a><a href="/nano-brows-den-haag/">Nano Brows</a><a href="/brow-lamination-den-haag/">Brow Lamination</a><a href="/#contact">Contact</a><a href="/privacy">Privacybeleid</a><a href="#" onclick="lbCookies();return false;">Cookievoorkeuren</a></nav>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/js/brow-preview.js" defer></script>
+<script src="/js/consent.js" defer></script>
+</body>
+</html>
