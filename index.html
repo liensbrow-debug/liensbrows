@@ -569,6 +569,15 @@ input[type=range]{width:100%;accent-color:var(--blush);height:30px}
 .rvw-src{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .rvw-src svg{width:13px;height:13px;flex:none}
 .rvw-foot{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;padding-top:.5rem}
+a.rvw-card{text-decoration:none}
+.rvw-cta{justify-content:center;gap:1.2rem;background:linear-gradient(160deg,var(--surface),var(--surface2));transition:transform .35s var(--ease),box-shadow .35s}
+.rvw-cta:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 26px 60px -26px rgba(70,48,27,.5)}
+.rvw-cta-ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow)}
+.rvw-cta-ic svg{width:23px;height:23px}
+.rvw-cta h4{font-family:var(--serif);font-weight:300;font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.rvw-cta .rvw-cta-go{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.rvw-cta .rvw-cta-go svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.rvw-cta:hover .rvw-cta-go svg{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.rvw-track{scroll-behavior:auto}}
 @media(max-width:560px){.rvw-nav{display:none}}
 
@@ -1054,6 +1063,11 @@ picture{display:contents}
           <p class="rvw-quote">Uitstekende service 😍</p>
           <div class="rvw-person"><span class="rvw-ava" aria-hidden="true">DH</span><span class="rvw-meta"><span class="rvw-name">Doha Hassani</span><span class="rvw-src">Google review</span></span></div>
         </article>
+        <a class="rvw-card rvw-cta" href="https://www.google.com/search?q=liensbrows" target="_blank" rel="noopener" aria-label="Lees alle reviews van LiensBrows op Google">
+          <span class="rvw-cta-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.66z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.26v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28a7.2 7.2 0 0 1 0-4.56V6.62H1.26a12 12 0 0 0 0 10.77l4.01-3.11z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 12 12 0 0 0 1.26 6.62l4.01 3.1C6.22 6.86 8.87 4.75 12 4.75z"/></svg></span>
+          <h4>Lees alle reviews op Google</h4>
+          <span class="rvw-cta-go">Bekijk het profiel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
       </div>
       <div class="rvw-foot rv">
         <p style="color:var(--muted);font-weight:300;margin:0;max-width:46ch">Was je bij LiensBrows? Deel je ervaring en, met jouw toestemming, zet ik die hier.</p>
