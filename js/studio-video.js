@@ -23,8 +23,14 @@
   function onEvt(e) { if (e.type in tries && tries[e.type] > 2) return; tries[e.type] = (tries[e.type] || 0) + 1; unmute(); }
   function off() { EV.forEach(function (t) { window.removeEventListener(t, onEvt, true); }); }
   if (play) play.addEventListener('click', function () { play.hidden = true; v.muted = false; v.play().catch(function () { v.muted = true; v.play(); }); });
-  if (reduce) { v.pause(); v.removeAttribute('autoplay'); if (play) play.hidden = false; return; }
-  start();
-  EV.forEach(function (t) { window.addEventListener(t, onEvt, { capture: true, passive: true }); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else start(); });
+  if (reduce) { v.pause(); if (play) play.hidden = false; return; }
+  // Start de video pas ná het laden van de pagina, zodat de poster eerst schildert (snelle LCP)
+  // en de ~1,4 MB videodata niet met de kritieke render concurreert.
+  function boot() {
+    start();
+    EV.forEach(function (t) { window.addEventListener(t, onEvt, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else start(); });
+  }
+  function defer() { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else setTimeout(boot, 300); }
+  if (document.readyState === 'complete') defer(); else window.addEventListener('load', defer, { once: true });
 })();

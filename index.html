@@ -44,12 +44,12 @@
   "@id": "https://liensbrows.nl/#business",
   "name": "LiensBrows Brow Studio",
   "alternateName": "LiensBrows",
-  "description": "Wenkbrauwspecialist in Den Haag: powder brows, microblading, nano brows en brow lamination op maat, voor klanten uit heel Nederland.",
+  "description": "Wenkbrauwspecialist in Den Haag: powder brows, microblading, nano brows en brow lamination op maat voor Den Haag en omgeving.",
   "image": "https://liensbrows.nl/images/og-liensbrows.jpg",
   "url": "https://liensbrows.nl/",
   "telephone": "+31685638763",
   "email": "liensbrow@gmail.com",
-  "priceRange": "€€",
+  "priceRange": "€25–€399",
   "currenciesAccepted": "EUR",
   "address": {
     "@type": "PostalAddress",
@@ -58,37 +58,67 @@
     "addressCountry": "NL"
   },
   "areaServed": [
-    {
-      "@type": "City",
-      "name": "Den Haag"
-    },
-    {
-      "@type": "Country",
-      "name": "Nederland"
-    },
-    {
-      "@type": "City",
-      "name": "Amsterdam"
-    },
-    {
-      "@type": "City",
-      "name": "Rotterdam"
-    },
-    {
-      "@type": "City",
-      "name": "Utrecht"
-    },
-    {
-      "@type": "City",
-      "name": "Leiden"
-    },
-    {
-      "@type": "City",
-      "name": "Delft"
-    }
+    { "@type": "City", "name": "Den Haag" },
+    { "@type": "City", "name": "Rijswijk" },
+    { "@type": "City", "name": "Leidschendam" },
+    { "@type": "City", "name": "Zoetermeer" },
+    { "@type": "City", "name": "Nootdorp" },
+    { "@type": "City", "name": "Delft" },
+    { "@type": "City", "name": "Pijnacker" }
   ],
   "sameAs": [
     "https://www.instagram.com/liensbrow/"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "reviewCount": "8",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Fatima R" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Eindelijk iemand gevonden die precies begrijpt wat ik wil! Heel blij met het resultaat, de fijne sfeer en de persoonlijke aandacht.",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Rania K" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Super tevreden! Heel professioneel, vriendelijk en prachtig resultaat. Er wordt echt met aandacht en precisie gewerkt. Zeker een aanrader!",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Farah Oulad Yahia" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Ik heb een hele fijne ervaring gehad. Eigenaresse is super vriendelijk en neemt de tijd voor elke detail. Zeker aan te raden!",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Nada Elya" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Ik ben ontzettend tevreden over mijn ervaring bij LiensBrows! Er wordt echt de tijd voor je genomen, goed geluisterd naar je wensen en het resultaat is prachtig.",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Maghnia Rs" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Super tevreden! Er wordt goed geluisterd naar mijn wensen en er wordt erg hygiënisch en zorgvuldig te werk gegaan. Zeker een aanrader!",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Doha Hassani" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Uitstekende service.",
+      "publisher": { "@type": "Organization", "name": "Google" }
+    }
   ],
   "knowsLanguage": "nl-NL",
   "hasOfferCatalog": {
@@ -200,6 +230,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/images/studio-poster.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===== RESET ===== */
@@ -291,6 +322,7 @@ section{position:relative}
 .hero-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(38,24,12,.66),transparent 48%),linear-gradient(90deg,rgba(38,24,12,.38),transparent 58%)}
 .hero-in{width:100%;padding:clamp(28px,5vw,72px);display:grid;gap:1.6rem;max-width:760px}
 .hero .eyebrow{color:var(--blush)}
+.hero-eyebrow{font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,236,230,.9);text-shadow:0 1px 10px rgba(0,0,0,.4);margin-bottom:-.4rem}
 .hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.7rem,7.2vw,6rem);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
 .hero-title em{color:var(--blush)}
 .hero-sub{max-width:34rem;font-size:clamp(.95rem,1.4vw,1.1rem);line-height:1.5;color:rgba(244,236,230,.92);text-shadow:0 1px 14px rgba(0,0,0,.35)}
@@ -847,7 +879,7 @@ picture{display:contents}
 <!-- NAV -->
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
   <a href="#home" class="nav-logo" aria-label="LiensBrows, naar boven">
-    <img class="lg-light" src="images/logo-mark-light.png" alt=""><img class="lg-dark" src="images/logo-mark-brown.png" alt="">
+    <img class="lg-light" src="images/logo-mark-light.png" alt=""><img class="lg-dark" src="images/logo-mark-brown.png" alt="" loading="lazy" decoding="async">
     <span>LiensBrows</span>
   </a>
   <div class="nav-menu"><div class="nav-links">
@@ -873,11 +905,12 @@ picture{display:contents}
 <!-- HERO -->
 <header class="hero" id="home">
   <div class="hero-card">
-    <video id="studioV" playsinline muted loop autoplay preload="metadata" poster="images/studio-poster.webp" aria-label="Video van een wenkbrauwbehandeling bij LiensBrows"><source src="videos/studio.webm" type='video/webm; codecs="vp9, opus"'><source src="videos/studio.mp4" type="video/mp4"></video>
+    <video id="studioV" playsinline muted loop preload="none" poster="images/studio-poster.webp" aria-label="Video van een wenkbrauwbehandeling bij LiensBrows"><source src="videos/studio.webm" type='video/webm; codecs="vp9, opus"'><source src="videos/studio.mp4" type="video/mp4"></video>
     <button type="button" class="studio-play" id="studioPlay" aria-label="Video afspelen" hidden>&#9654;</button>
     <div class="hero-in">
+      <span class="hero-eyebrow">Wenkbrauwspecialist · Den&nbsp;Haag</span>
       <h1 class="hero-title">Minder routine.<br>Meer <em>jezelf.</em></h1>
-      <p class="hero-sub">Brow studio in Den Haag: powder brows, microblading, nano brows en brow lamination, voor klanten uit heel Nederland.</p>
+      <p class="hero-sub">Brow studio in Den Haag: powder brows, microblading, nano brows en brow lamination, op maat voor Den Haag en omgeving.</p>
       <div class="hero-cta">
         <a class="btn btn-light" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken" target="_blank" rel="noopener">Boek een afspraak</a>
       </div>
@@ -898,7 +931,7 @@ picture{display:contents}
     <div class="sec-head rv">
       <span class="eyebrow">Behandelingen</span>
       <h2 class="h2">Zes behandelingen,<br><em>één</em> focus: jouw brows</h2>
-      <p class="lead">Ik werk uitsluitend met wenkbrauwen. In de intake kijken we naar je haargroei, huid en wensen en kiezen we samen wat het beste past.</p>
+      <p class="lead">Ik werk uitsluitend met wenkbrauwen. Wil je je wenkbrauwen laten doen of laten stylen, dan kijken we in de intake naar je haargroei, huid en wensen en kiezen we samen wat het beste past.</p>
     </div>
     <div class="bento rail">
       <a class="card t-card rv" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20heb%20interesse%20in%20Brow%20Lamination" target="_blank" rel="noopener">
@@ -927,7 +960,7 @@ picture{display:contents}
 
     </div>
     <!--PRIJSLIJST-->
-    <div class="rv"><div class="menu"><div class="menu-cat"><h3>Semi-permanente make-up</h3><p>Pigment in de huid, voor een resultaat dat lang mooi blijft. Altijd met intake en ontwerp.</p><div class="menu-list"><div class="menu-row"><a class="nm" href="/ombre-powderbrows-den-haag/">Powder Brows</a><span class="pr">€349</span><span class="ds">Vollere, gelijkmatig ingekleurde wenkbrauwen met een natuurlijk poedereffect.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Powder%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Powder Brows via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/ombre-powderbrows-den-haag/">Ombré Powder Brows</a><span class="pr">€349</span><span class="ds">Zachte voorkant en een duidelijk kleurverloop, voor een make-upachtig resultaat.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Ombr%C3%A9%20Powder%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Ombré Powder Brows via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/microblading-den-haag/">Microblading</a><span class="pr">€349</span><span class="ds">Handmatig gezette, fijne haarlijntjes die echte wenkbrauwhaartjes nabootsen.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Microblading%20boeken" target="_blank" rel="noopener" aria-label="Boek Microblading via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/nano-brows-den-haag/">Nano Brows</a><span class="pr">€399</span><span class="ds">Fijne hairstrokes, gezet met een PMU-machine en een fijne naald.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Nano%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Nano Brows via WhatsApp">Boek</a></div></div></div><div class="menu-cat"><h3>Brow styling</h3><p>Tijdelijke behandelingen met je eigen haartjes: vorm, lift en kleur.</p><div class="menu-list"><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination</a><span class="pr">€59</span><span class="ds">Je eigen haartjes gelift en gefixeerd voor een fluffy, vollere look.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination + Shape</a><span class="pr">€69</span><span class="ds">Lamination met brow mapping en vormcorrectie.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20%2B%20Shape%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination + Shape via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination + Shape + Tint</a><span class="pr">€79</span><span class="ds">Lamination, vormcorrectie en wenkbrauwverf in één afspraak.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20%2B%20Shape%20%2B%20Tint%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination + Shape + Tint via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-shape-den-haag/">Brow Shape</a><span class="pr">€25</span><span class="ds">Brow mapping en vormcorrectie: epileren, knippen en afwerking.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Shape%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Shape via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/shape-tint-den-haag/">Shape + Tint</a><span class="pr">€39</span><span class="ds">Je wenkbrauwen in vorm gebracht en de haartjes geverfd.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Shape%20%2B%20Tint%20boeken" target="_blank" rel="noopener" aria-label="Boek Shape + Tint via WhatsApp">Boek</a></div></div></div></div></div>
+    <div class="rv"><div class="menu"><div class="menu-cat"><h3>Semi-permanente make-up</h3><p>Pigment in de huid, voor een resultaat dat lang mooi blijft. Altijd met intake en ontwerp.</p><div class="menu-list"><div class="menu-row"><a class="nm" href="/ombre-powderbrows-den-haag/">Powder Brows</a><span class="pr">€349</span><span class="ds">Vollere, gelijkmatig ingekleurde wenkbrauwen met een natuurlijk poedereffect.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Powder%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Powder Brows via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/ombre-powderbrows-den-haag/">Ombré Powder Brows</a><span class="pr">€349</span><span class="ds">Zachte voorkant en een duidelijk kleurverloop, voor een make-upachtig resultaat.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Ombr%C3%A9%20Powder%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Ombré Powder Brows via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/microblading-den-haag/">Microblading</a><span class="pr">€349</span><span class="ds">Handmatig gezette, fijne haarlijntjes die echte wenkbrauwhaartjes nabootsen. Geeft doorgaans het mooiste resultaat bij een droge of normale huid; in de intake kijken we of het bij je past.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Microblading%20boeken" target="_blank" rel="noopener" aria-label="Boek Microblading via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/nano-brows-den-haag/">Nano Brows</a><span class="pr">€399</span><span class="ds">Fijne hairstrokes, machinaal gezet met een PMU-machine en een fijne naald voor een natuurlijk, gedefinieerd resultaat. We stemmen vorm en kleur in de intake op je af.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Nano%20Brows%20boeken" target="_blank" rel="noopener" aria-label="Boek Nano Brows via WhatsApp">Boek</a></div></div></div><div class="menu-cat"><h3>Brow styling</h3><p>Tijdelijke behandelingen met je eigen haartjes: vorm, lift en kleur.</p><div class="menu-list"><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination</a><span class="pr">€59</span><span class="ds">Je eigen haartjes gelift en gefixeerd voor een fluffy, vollere look.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination + Shape</a><span class="pr">€69</span><span class="ds">Lamination met brow mapping en vormcorrectie.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20%2B%20Shape%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination + Shape via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-lamination-den-haag/">Brow Lamination + Shape + Tint</a><span class="pr">€79</span><span class="ds">Lamination, vormcorrectie en wenkbrauwverf in één afspraak.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Lamination%20%2B%20Shape%20%2B%20Tint%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Lamination + Shape + Tint via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/brow-shape-den-haag/">Brow Shape</a><span class="pr">€25</span><span class="ds">Brow mapping en vormcorrectie: epileren, knippen en afwerking.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Brow%20Shape%20boeken" target="_blank" rel="noopener" aria-label="Boek Brow Shape via WhatsApp">Boek</a></div><div class="menu-row"><a class="nm" href="/shape-tint-den-haag/">Shape + Tint</a><span class="pr">€39</span><span class="ds">Je wenkbrauwen in vorm gebracht en de haartjes geverfd.</span><a class="bk" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20Shape%20%2B%20Tint%20boeken" target="_blank" rel="noopener" aria-label="Boek Shape + Tint via WhatsApp">Boek</a></div></div></div></div></div>
     <p class="menu-foot rv" style="margin-top:1.4rem">Meer uitleg per behandeling en alle prijzen op één pagina: <a href="/behandelingen/">behandelingen en prijzen</a>.</p>
     <!--/PRIJSLIJST-->
   </div>
@@ -1009,7 +1042,7 @@ picture{display:contents}
       <picture><source srcset="images/over-mij-moodboard.webp" type="image/webp"><img class="photo" src="images/over-mij-moodboard.jpg" width="1121" height="1403" alt="Moodboard in de studio met wenkbrauwfoto's, behandelingen, vormen en kleuren aan de muur" loading="lazy" decoding="async"></picture>
     </div>
     <div class="about-text rv d1">
-      <p>Oprichter van LiensBrows Brow Studio in Den Haag. Met een grote passie voor beauty, huidverzorging en wenkbrauwstyling help ik klanten uit Den Haag en omgeving, ook uit Amsterdam, Rotterdam, Utrecht, Leiden en Delft en de rest van Nederland, om hun natuurlijke uitstraling te versterken met ombré powderbrows en brow lamination.</p>
+      <p>Oprichter van LiensBrows Brow Studio in Den Haag. Met een grote passie voor beauty, huidverzorging en wenkbrauwstyling help ik klanten uit Den Haag en omgeving — waaronder Rijswijk, Leidschendam, Zoetermeer, Nootdorp, Delft en Pijnacker — om hun natuurlijke uitstraling te versterken met ombré powderbrows en brow lamination.</p>
       <p class="quote">Een kleine verandering kan een groot verschil maken in hoe jij jezelf voelt.</p>
       <p>Ik neem voor elke behandeling uitgebreid de tijd, zodat de vorm, kleur en techniek echt bij jou passen.</p>
       <div class="facts"><div><b>Den Haag</b><span>Eigen studio</span></div><div><b>Op maat</b><span>Persoonlijke aanpak</span></div><div><b>Natuurlijk</b><span>Langdurig resultaat</span></div></div>
@@ -1093,7 +1126,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
     <div class="rv" style="position:sticky;top:110px;display:grid;gap:1.1rem"><span class="eyebrow">Veelgestelde vragen</span><h2 class="h2">Goed om te <em>weten</em></h2></div>
     <div class="rv d1">
       <details><summary>Hoe lang houden powderbrows?<i>+</i></summary><div class="a">Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling en bijwerking houden het resultaat mooi en strak.</div></details>
-      <details><summary>Wat kost een wenkbrauwbehandeling in Den Haag?<i>+</i></summary><div class="a">Alle prijzen staan in de <a href="/behandelingen/" style="text-decoration:underline">prijslijst</a>, verdeeld in semi-permanente make-up en brow styling. Je hoort de prijs altijd voordat de behandeling begint.</div></details>
+      <details><summary>Wat kost een wenkbrauwbehandeling in Den Haag?<i>+</i></summary><div class="a">Alle prijzen staan in de <a href="/behandelingen/" style="text-decoration:underline">volledige prijslijst</a>, verdeeld in semi-permanente make-up en brow styling. Benieuwd naar één behandeling? Bekijk de <a href="/powderbrows-kosten/" style="text-decoration:underline">prijzen voor powderbrows</a>. Je hoort de prijs altijd voordat de behandeling begint.</div></details>
       <details><summary>Doet het pijn?<i>+</i></summary><div class="a">De meeste klanten ervaren de behandeling als goed te verdragen. Bij powderbrows wordt een verdovende crème gebruikt, waardoor het ongemak meestal mild is. Brow lamination is niet pijnlijk.</div></details>
       <details><summary>Hoe lang duurt een behandeling?<i>+</i></summary><div class="a">Bij powderbrows reken je op ongeveer 1,5 tot 2,5 uur, inclusief een uitgebreide intake en het samen bepalen van vorm en kleur.</div></details>
       <details><summary>Wat is het verschil tussen powderbrows en microblading?<i>+</i></summary><div class="a">Ombré powderbrows geven een zacht, gepoederd, make-upachtig effect en werken goed bij veel huidtypes, ook bij een olieachtige huid. Microblading bootst losse haartjes na en geeft doorgaans de beste resultaten bij een droge of normale huid. Bij LiensBrows kun je voor beide terecht; in de intake bepalen we samen welke techniek bij je huid en wensen past. <a href="/verschil-powderbrows-microblading/" style="text-decoration:underline">Lees de hele vergelijking</a>.</div></details>
@@ -1101,6 +1134,8 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
       <details><summary>Mag ik vooraf eten of drinken?<i>+</i></summary><div class="a">Eet vooraf gerust goed. Vermijd het liefst cafeïne en alcohol in de 24 uur voor je afspraak, omdat dit het bloed kan verdunnen en het resultaat kan beïnvloeden.</div></details>
       <details><summary>Is permanente make-up veilig?<i>+</i></summary><div class="a">Als het zorgvuldig gebeurt, is het goed te doen, maar het is een tatoeage-achtige behandeling en daar horen risico&rsquo;s bij, zoals infectie of een allergische reactie. Daarom doe ik een persoonlijke intake en krijg je duidelijk nazorgadvies.</div></details>
       <details><summary>Kun je permanente make-up weghalen?<i>+</i></summary><div class="a">Permanente make-up vervaagt vanzelf in de loop van de tijd. Wil je het eerder verwijderen, dan kan dat via een gespecialiseerde removal- of laserbehandeling, maar dat is lastig en niet altijd volledig. Kies dus bewust.</div></details>
+      <details><summary>Hoe lang houdt brow lamination?<i>+</i></summary><div class="a">Brow lamination houdt gemiddeld enkele weken; daarna groeien je eigen haartjes weer in hun natuurlijke stand. De exacte duur hangt af van je haargroei en verzorging.</div></details>
+      <details><summary>Hoe verzorg ik mijn wenkbrauwen na de behandeling?<i>+</i></summary><div class="a">Na afloop krijg je duidelijke nazorginstructies mee. Kort gezegd: houd het gebied schoon, vermijd wrijven, sauna, zwemmen en directe zon tijdens het genezen, en gebruik alleen wat ik aanraad. Goede nazorg bepaalt voor een groot deel hoe mooi het eindresultaat wordt.</div></details>
     </div>
   </div>
 </section>
@@ -1179,6 +1214,22 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Permanente make-up vervaagt vanzelf in de loop van de tijd. Wil je het eerder verwijderen, dan kan dat via een gespecialiseerde removal- of laserbehandeling, maar dat is lastig en niet altijd volledig. Kies dus bewust."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoe lang houdt brow lamination?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Brow lamination houdt gemiddeld enkele weken; daarna groeien je eigen haartjes weer in hun natuurlijke stand. De exacte duur hangt af van je haargroei en verzorging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoe verzorg ik mijn wenkbrauwen na de behandeling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Na afloop krijg je duidelijke nazorginstructies mee. Kort gezegd: houd het gebied schoon, vermijd wrijven, sauna, zwemmen en directe zon tijdens het genezen, en gebruik alleen wat ik aanraad. Goede nazorg bepaalt voor een groot deel hoe mooi het eindresultaat wordt."
       }
     }
   ]
