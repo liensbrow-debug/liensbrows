@@ -1,43 +1,45 @@
 (function () {
   'use strict';
   var v = document.getElementById('studioV'); if (!v) return;
-  var play = document.getElementById('studioPlay');   // grote play-knop in het midden
-  var snd  = document.getElementById('studioSnd');    // geluid aan/uit
-  var tog  = document.getElementById('studioToggle'); // pauze/afspelen
+  var play = document.getElementById('studioPlay'); // alleen voor reduced-motion
+  var snd = document.getElementById('studioSnd');    // rond geluid-icoon onder het menu
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var userPaused = false;
-  v.muted = true; // altijd gedempt starten: geen onverwacht geluid (WCAG 1.4.2)
 
-  function playV() { var p = v.play(); if (p && p.catch) p.catch(function () { if (play) play.hidden = false; }); }
-  function setUI(paused) {
-    if (tog) { tog.setAttribute('aria-label', paused ? 'Video afspelen' : 'Video pauzeren'); tog.textContent = paused ? 'Afspelen' : 'Pauze'; }
-    if (play) play.hidden = !paused;
-  }
+  var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
-  if (play) play.addEventListener('click', function () { userPaused = false; playV(); setUI(false); });
-  if (tog) tog.addEventListener('click', function () {
-    if (v.paused) { userPaused = false; playV(); setUI(false); }
-    else { userPaused = true; v.pause(); setUI(true); }
-  });
-  if (snd) snd.addEventListener('click', function () {
-    v.muted = !v.muted;
+  function setUI() {
+    if (!snd) return;
+    snd.innerHTML = v.muted ? ICON_OFF : ICON_ON;
     snd.setAttribute('aria-pressed', String(!v.muted));
     snd.setAttribute('aria-label', v.muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
-    snd.textContent = v.muted ? 'Geluid' : 'Geluid uit';
-    if (!v.muted && v.paused) { userPaused = false; playV(); setUI(false); }
-  });
-
-  // Respecteer reduced-motion: niet automatisch afspelen, toon de play-knop.
-  if (reduce) { v.pause(); setUI(true); return; }
-
-  // Start de video pas ná het laden van de pagina (snelle LCP; video laadt niet mee met de kritieke render).
-  function boot() {
-    playV(); setUI(false);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) v.pause();
-      else if (!userPaused) playV();
-    });
   }
+  function playMuted() {
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { if (play) play.hidden = false; });
+    setUI();
+  }
+  // Probeer mét geluid te starten; lukt dat niet (browser blokkeert autoplay met geluid), val terug op gedempt.
+  function playWithSound() {
+    v.muted = false; v.volume = 0.85;
+    var p = v.play();
+    if (p && p.then) p.then(setUI).catch(playMuted); else setUI();
+  }
+
+  if (snd) snd.addEventListener('click', function () {
+    if (v.muted) { playWithSound(); } else { v.muted = true; setUI(); }
+  });
+  if (play) play.addEventListener('click', function () { play.hidden = true; playWithSound(); });
+
+  if (reduce) { v.pause(); if (play) play.hidden = false; setUI(); return; }
+
+  // Start pas ná het laden van de pagina (snelle LCP), dan automatisch afspelen.
+  function boot() { playWithSound(); }
   function defer() { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else setTimeout(boot, 300); }
   if (document.readyState === 'complete') defer(); else window.addEventListener('load', defer, { once: true });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) v.pause(); else v.play().catch(function () {});
+  });
 })();
