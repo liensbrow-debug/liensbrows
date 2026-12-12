@@ -11,17 +11,17 @@ ul,ol{list-style:none}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:18px 0}
+.top{position:sticky;top:12px;z-index:30;margin:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1.3rem;background:rgba(237,228,221,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.55);border-radius:999px;box-shadow:0 20px 50px -30px rgba(70,48,27,.55)}
 .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--serif);letter-spacing:.2em;font-size:.85rem;text-transform:uppercase}
-.brand img{height:30px;width:auto}
-.top nav{display:flex;align-items:center;gap:1.4rem;font-size:.86rem}
-.top nav a{text-decoration:none;color:var(--muted);padding:.5rem 0}
+.brand img{height:28px;width:auto}
+.top nav{display:flex;align-items:center;gap:1.3rem;font-size:.82rem;letter-spacing:.02em}
+.top nav a{text-decoration:none;color:var(--muted);padding:.5rem 0;white-space:nowrap;transition:color .25s}
 .top nav a:hover,.top nav a[aria-current="page"]{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:.95rem 1.5rem;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
-.btn-fill{background:var(--ink);color:#f4ece6}
-.btn-fill:hover{background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.45rem;border-radius:999px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.btn-fill{background:var(--ink);color:#f4ece6;box-shadow:0 14px 30px -16px rgba(70,48,27,.7)}
+.btn-fill:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 18px 38px -16px rgba(122,84,54,.75)}
 .btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.4)}
-.btn-ghost:hover{border-color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
 .top nav a.btn-fill,.top nav a.btn-fill:hover{color:#f4ece6}
 
 .crumbs{font-size:.8rem;color:var(--muted);margin-bottom:1.4rem}
@@ -39,7 +39,7 @@ h1 em,h2 em{font-style:italic;color:var(--accent)}
 
 .sec{padding:clamp(34px,5vw,64px) 0;border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,5vw,72px)}
-h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.015em;font-variation-settings:"opsz" 120}
 .prose{display:grid;gap:1rem;max-width:66ch}
 .prose p,.prose li{color:var(--muted);font-weight:300}
 .prose a{color:var(--accent);text-underline-offset:3px}
@@ -65,7 +65,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.3rem);l
 .cap{font-size:.84rem;color:var(--muted);margin-top:.9rem}
 .faq{display:grid;gap:.6rem}
 .faq details{background:var(--surface);border-radius:var(--r-s);border:1px solid rgba(255,255,255,.6)}
-.faq summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+.faq summary{cursor:pointer;list-style:none;padding:1.05rem 1.3rem;font-family:var(--serif);font-weight:400;font-size:1.12rem;display:flex;justify-content:space-between;gap:1rem}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1;transition:rotate .25s}
 .faq details[open] summary::after{rotate:45deg}
@@ -90,13 +90,21 @@ footer a{padding:.3rem 0;display:inline-block}
 @media (max-width:860px){
   .hero,.cols{grid-template-columns:1fr}
   .hero-img{aspect-ratio:4/3;order:-1}
-  .top nav a:not(.btn){display:none}
+  .top{top:8px;margin-top:10px;padding:.4rem .45rem .4rem 1rem;gap:.5rem}
+  .top nav{gap:1rem;font-size:.78rem;flex:1;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a:not(.btn){display:inline-flex;padding:.3rem 0}
+  .top nav a.btn-fill{flex:none;padding:.75rem 1.1rem}
   .shots{grid-template-columns:1fr 1fr}
   .shots figure:nth-child(3){display:none}
   .more{grid-template-columns:1fr}
   .tbl th,.tbl td{padding:.8rem .8rem;font-size:.9rem}
   .cta .btn{flex:1 1 100%}
 }
+/* Meelopende WhatsApp-boekknop */
+.p-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .25s}
+.p-wa:hover{transform:scale(1.06)}
+.p-wa svg{width:28px;height:28px;fill:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* prijslijst */
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
