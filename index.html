@@ -360,7 +360,7 @@ section{position:relative}
 .menu-row a.nm:hover{color:var(--accent)}
 .menu-row .pr{font-family:var(--serif);font-size:1.22rem;font-variant-numeric:tabular-nums}
 .menu-row .ds{font-size:.88rem;color:var(--muted);font-weight:300;max-width:44ch}
-.menu-row a.bk{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:5px;justify-self:end;padding:.35rem 0}
+.menu-row a.bk{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:5px;justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0 .5rem .9rem;margin:-.3rem 0}
 .menu-row a.bk:hover{color:var(--ink)}
 .menu-foot{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
 .menu-foot a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
@@ -647,6 +647,7 @@ a.rvw-card{text-decoration:none}
 .fg{display:grid;gap:.4rem}
 .fl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .fi,.fs,.ft{width:100%;font:inherit;font-size:.95rem;padding:.95rem 1.1rem;border-radius:var(--r-s);border:1px solid var(--line2);background:rgba(255,255,255,.55);color:var(--ink);transition:border .3s,box-shadow .3s}
+@media(max-width:820px){.fi,.fs,.ft{font-size:16px}}
 .fi:focus,.fs:focus,.ft:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(122,84,54,.14)}
 .ft{min-height:130px;resize:vertical}
 
@@ -664,7 +665,7 @@ footer{background:var(--ink);color:#f4ece6;margin-top:14px;border-radius:var(--r
 .f-bot a{text-decoration:underline;text-underline-offset:3px}
 
 /* ===== WHATSAPP ===== */
-.wa{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:.7rem}
+.wa{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:.7rem}
 .wa-l{padding:.6rem 1rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);font-size:.74rem;font-weight:500;box-shadow:0 8px 24px -12px rgba(70,48,27,.5);opacity:0;translate:10px 0;transition:.4s var(--ease);pointer-events:none}
 .wa:hover .wa-l{opacity:1;translate:0 0}
 .wa-b{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);transition:transform .3s}
@@ -831,7 +832,7 @@ picture{display:contents}
 .hero-in{padding-bottom:clamp(40px,6vw,84px)}
 @media(max-width:820px){.hero-in{padding-bottom:110px}}
 .hero-card{background:#2a1810}
-.hero-snd{position:absolute;top:clamp(76px,13vw,96px);right:18px;z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:pointer;transition:background .3s,transform .3s}
+.hero-snd{position:absolute;top:clamp(76px,13vw,96px);right:18px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:pointer;transition:background .3s,transform .3s}
 .hero-snd:hover{background:rgba(255,255,255,.28);transform:scale(1.06)}
 .hero-snd svg{width:20px;height:20px}
 .hero-snd[aria-pressed="true"]{background:rgba(255,255,255,.9);color:var(--ink);border-color:transparent}
@@ -885,7 +886,7 @@ picture{display:contents}
 <!-- NAV -->
 <nav class="nav" id="nav" aria-label="Hoofdmenu">
   <a href="#home" class="nav-logo" aria-label="LiensBrows, naar boven">
-    <img class="lg-light" src="images/logo-mark-light.png" alt=""><img class="lg-dark" src="images/logo-mark-brown.png" alt="" loading="lazy" decoding="async">
+    <img class="lg-light" src="images/logo-mark-light.png" alt="" width="581" height="410"><img class="lg-dark" src="images/logo-mark-brown.png" alt="" width="581" height="410" loading="lazy" decoding="async">
     <span>LiensBrows</span>
   </a>
   <div class="nav-menu"><div class="nav-links">
@@ -955,7 +956,7 @@ picture{display:contents}
         <div class="t-photo"><picture><source srcset="images/kaart-powderbrows.webp?v=2" type="image/webp"><img src="images/kaart-powderbrows.jpg?v=2" data-full="images/powderbrows-resultaat-1-1200.webp?v=2" width="720" height="558" alt="Ombré powderbrows: zacht gepoederd resultaat" loading="lazy" decoding="async"></picture><span class="t-tag">Semi-permanent</span></div>
         <div class="t-body">
           <div class="t-head"><h3 class="t-name">Powder <em>Brows</em></h3><span class="t-price" data-prijs="powder">€349</span></div>
-          <p class="t-desc">Langdurig volle wenkbrauwen met een zacht, gepoederd resultaat. Houdt gemiddeld 1 tot 3 jaar; nabehandeling en bijwerking mogelijk.</p>
+          <p class="t-desc">Langdurig volle wenkbrauwen met een zacht, gepoederd resultaat. Houdt gemiddeld 1 tot 3 jaar; nabehandeling (touch-up) mogelijk.</p>
           <div class="t-meta"><span class="pill">Intake + ontwerp</span><span class="pill">Nabehandeling na genezing</span></div>
           <span class="t-link">Boek nu</span>
         </div>
@@ -1133,7 +1134,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
   <div class="wrap faq">
     <div class="rv" style="position:sticky;top:110px;display:grid;gap:1.1rem"><span class="eyebrow">Veelgestelde vragen</span><h2 class="h2">Goed om te <em>weten</em></h2></div>
     <div class="rv d1">
-      <details><summary>Hoe lang houden powderbrows?<i>+</i></summary><div class="a">Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling en bijwerking houden het resultaat mooi en strak.</div></details>
+      <details><summary>Hoe lang houden powderbrows?<i>+</i></summary><div class="a">Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling (touch-up) houdt het resultaat mooi en strak.</div></details>
       <details><summary>Wat kost een wenkbrauwbehandeling in Den Haag?<i>+</i></summary><div class="a">Alle prijzen staan in de <a href="/behandelingen/" style="text-decoration:underline">volledige prijslijst</a>, verdeeld in semi-permanente make-up en brow styling. Benieuwd naar één behandeling? Bekijk de <a href="/powderbrows-kosten/" style="text-decoration:underline">prijzen voor powderbrows</a>. Je hoort de prijs altijd voordat de behandeling begint.</div></details>
       <details><summary>Doet het pijn?<i>+</i></summary><div class="a">De meeste klanten ervaren de behandeling als goed te verdragen. Bij powderbrows wordt een verdovende crème gebruikt, waardoor het ongemak meestal mild is. Brow lamination is niet pijnlijk.</div></details>
       <details><summary>Hoe lang duurt een behandeling?<i>+</i></summary><div class="a">Bij powderbrows reken je op ongeveer 1,5 tot 2,5 uur, inclusief een uitgebreide intake en het samen bepalen van vorm en kleur.</div></details>
@@ -1157,7 +1158,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
       "name": "Hoe lang houden powderbrows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling en bijwerking houden het resultaat mooi en strak."
+        "text": "Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling (touch-up) houdt het resultaat mooi en strak."
       }
     },
     {
@@ -1295,7 +1296,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <img class="f-logo" src="images/logo-full-light.png" alt="LiensBrows Brow Studio" loading="lazy">
+        <img class="f-logo" src="images/logo-full-light.png" alt="LiensBrows Brow Studio" width="830" height="608" loading="lazy">
         <p>Wenkbrauwen op maat in Den Haag. Subtiel, langdurig en volledig afgestemd op wie je bent.</p>
       </div>
       <div><h4>Behandelingen</h4><ul><li><a href="/behandelingen/">Alle behandelingen en prijzen</a></li><li><a href="/ombre-powderbrows-den-haag/">Powder Brows</a></li><li><a href="/microblading-den-haag/">Microblading</a></li><li><a href="/nano-brows-den-haag/">Nano Brows</a></li><li><a href="/brow-lamination-den-haag/">Brow Lamination</a></li><li><a href="/brow-shape-den-haag/">Brow Shape</a></li><li><a href="/shape-tint-den-haag/">Shape + Tint</a></li></ul></div>
@@ -1406,7 +1407,7 @@ function renderRes(focus){
     if(skin==='oil')reasons.push('Bij een olieachtige huid en grotere poriën blijft een gepoederd resultaat doorgaans gelijkmatiger dan haartjes-technieken.');
     else if(skin==='dry')reasons.push('Bij een droge of normale huid houdt pigment doorgaans goed vast, dus je krijgt een gelijkmatige genezing.');
     else reasons.push('Bij een gemengde huid bekijken we in de intake per zone hoe het pigment het beste wordt opgenomen.');
-    reasons.push(has('life-act')?'Veel zon, zwemmen of sport laat pigment sneller vervagen: reken op een eerdere bijwerking en gebruik zonnebrand op je brows.':'Een rustige leefstijl helpt: pigment vervaagt daardoor mooi zacht.');
+    reasons.push(has('life-act')?'Veel zon, zwemmen of sport laat pigment sneller vervagen: reken op een eerdere touch-up en gebruik zonnebrand op je brows.':'Een rustige leefstijl helpt: pigment vervaagt daardoor mooi zacht.');
   }else if(main==='mic'){
     name='Micro<em>blading</em>';
     reasons.push('Je wilt het effect van echte, losse haartjes: microblading bootst die na.');

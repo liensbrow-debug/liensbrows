@@ -37,7 +37,7 @@
       '.lb-cc-no{background:transparent;border-color:rgba(122,84,54,.3);color:var(--ink,#46301b)}' +
       '.lb-cc-no:hover{border-color:var(--ink,#46301b)}' +
       '.lb-cc button:focus-visible{outline:2px solid var(--accent,#7a5436);outline-offset:2px}' +
-      '@media (max-width:560px){.lb-cc{left:10px;right:10px;bottom:10px;width:auto}}' +
+      '@media (max-width:560px){.lb-cc{left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto}}' +
       '@media (prefers-reduced-motion:no-preference){.lb-cc{animation:lbccin .3s ease both}}' +
       '@keyframes lbccin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}';
     document.head.appendChild(st);
