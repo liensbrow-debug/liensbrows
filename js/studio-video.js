@@ -61,7 +61,12 @@
   function defer() { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 }); else setTimeout(boot, 200); }
   if (document.readyState === 'complete') defer(); else window.addEventListener('load', defer, { once: true });
 
+  // Stoppen zodra de bezoeker de site verlaat of naar een ander tabblad gaat;
+  // weer verdergaan (in dezelfde geluid-stand) als men terugkomt.
+  function pauseForLeave() { if (!v.paused) v.pause(); }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) v.pause(); else v.play().catch(function () {});
+    if (document.hidden) pauseForLeave(); else if (!reduce) v.play().catch(function () {});
   });
+  // Echt verlaten / navigeren / terug-knop (incl. bfcache): hard pauzeren.
+  window.addEventListener('pagehide', pauseForLeave);
 })();
