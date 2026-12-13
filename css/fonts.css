@@ -1,0 +1,23 @@
+/* Zelf-gehoste fonts (Fraunces + Inter) — vervangt Google Fonts.
+   Variabele woff2, latin subset. Privacy-vriendelijk (geen externe aanvraag). */
+@font-face{
+  font-family:'Fraunces';
+  font-style:normal;
+  font-display:swap;
+  font-weight:300 600;
+  src:url('/fonts/fraunces-opsz-normal.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Fraunces';
+  font-style:italic;
+  font-display:swap;
+  font-weight:300 600;
+  src:url('/fonts/fraunces-opsz-italic.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-display:swap;
+  font-weight:300 600;
+  src:url('/fonts/inter-wght-normal.woff2') format('woff2');
+}
