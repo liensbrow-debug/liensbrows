@@ -83,6 +83,8 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,3.6vw,3rem);l
 .btn-light:hover{background:var(--blush)}
 .btn-line{border:1px solid rgba(244,236,230,.4);color:#f4ece6}
 .btn-line:hover{border-color:#f4ece6}
+.band-soft{color:rgba(244,236,230,.78);font-size:.92rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+.band-soft:hover{color:#f4ece6}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.84rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
