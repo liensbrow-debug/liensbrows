@@ -1336,7 +1336,7 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* nav */
 var nav=$('#nav');
-function onS(){nav.classList.toggle('scrolled',window.scrollY>40);var h=document.getElementById('home');nav.classList.toggle('on-light',window.scrollY>(h?h.offsetHeight:600)-60);var cur=null,best=-1e9;nav.querySelectorAll('.nav-links a').forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(!t)return;var y=t.getBoundingClientRect().top;if(y<innerHeight*.4&&y>best){best=y;cur=a}});nav.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a===cur)})}
+function onS(){nav.classList.toggle('scrolled',window.scrollY>40);var h=document.getElementById('home');nav.classList.toggle('on-light',window.scrollY>(h?h.offsetHeight:600)-60);var cur=null,best=-1e9;nav.querySelectorAll('.nav-links a').forEach(function(a){var hr=a.getAttribute('href')||'';if(hr.charAt(0)!=='#')return;var t=document.querySelector(hr);if(!t)return;var y=t.getBoundingClientRect().top;if(y<innerHeight*.4&&y>best){best=y;cur=a}});nav.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a===cur)})}
 window.addEventListener('scroll',onS,{passive:true});onS();
 var burger=$('#burger'),drawer=$('#drawer');
 function setMenu(o){drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}

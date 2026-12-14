@@ -23,7 +23,7 @@
 
   function mount(imgs, buf) {
   var canvas = document.createElement('canvas');
-  var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) return;
 
   /* --- DOM: wrap the logo image(s); canvas sits on top, a bit larger so the turn never clips --- */
@@ -95,22 +95,26 @@
     col = light ? LIGHT : BROWN; gloss = light ? 1 : 0.7;
   }
 
-  var visible = true, drawn = false, t0 = performance.now();
+  var visible = true, drawn = false, t0 = performance.now(), rafId = 0, last = 0;
   canvas.addEventListener('webglcontextlost', function () { wrap.classList.remove('on'); });
+  function schedule() { if (!rafId && !reduce) rafId = requestAnimationFrame(loop); }
   function start() {
     pickColour();
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(loop); });
-    requestAnimationFrame(function (t) { loop(t); if (drawn && !gl.getError()) wrap.classList.add('on'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) schedule(); }).observe(wrap);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
+    rafId = requestAnimationFrame(loop);
   }
 
   function loop(now) {
-    if (document.hidden) return;
-    if (!reduce) requestAnimationFrame(loop);
-    if (!visible) return;
+    rafId = 0;
+    if (document.hidden || !visible) return;   /* gestopt; wordt opnieuw gestart door observer of visibilitychange */
+    if (!reduce) schedule();                    /* precies 1 lopende loop per canvas (geen opstapeling) */
+    if (now - last < 32) return;                /* ~30 fps: halveert het renderwerk, blijft vloeiend */
+    last = now;
     if (frame++ % 15 === 0) pickColour();
-    var w = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 3)),
-        h = Math.round(canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 3));
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = Math.round(canvas.clientWidth * dpr),
+        h = Math.round(canvas.clientHeight * dpr);
     if (!w || !h) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
