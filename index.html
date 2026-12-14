@@ -895,7 +895,7 @@ picture{display:contents}
   <a href="#brow-match">Brow Match</a>
     <a href="#resultaten">Resultaten</a>
     <a href="#over">Over mij</a>
-    <a href="/academy/">Academy</a>
+    <a href="#academy">Academy</a>
     <a href="#contact">Contact</a>
   </div>
   <a href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken.%20Welke%20dagen%20en%20tijden%20zijn%20mogelijk%3F" target="_blank" rel="noopener" class="btn btn-fill">Boek afspraak</a></div>
@@ -906,7 +906,7 @@ picture{display:contents}
   <a href="#brow-match">Brow Match</a>
   <a href="#resultaten">Resultaten</a>
   <a href="#over">Over mij</a>
-  <a href="/academy/">Academy</a>
+  <a href="#academy">Academy</a>
   <a href="#contact">Contact</a>
   <a class="btn btn-fill" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken.%20Welke%20dagen%20en%20tijden%20zijn%20mogelijk%3F" target="_blank" rel="noopener">Boek via WhatsApp</a>
 </div>
@@ -1062,6 +1062,34 @@ picture{display:contents}
       <p>Ik neem voor elke behandeling uitgebreid de tijd, zodat de vorm, kleur en techniek echt bij jou passen.</p>
       <div class="facts"><div><b>Den Haag</b><span>Eigen studio</span></div><div><b>Op maat</b><span>Persoonlijke aanpak</span></div><div><b>Natuurlijk</b><span>Langdurig resultaat</span></div></div>
     </div>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="sec" id="academy">
+  <div class="wrap academy">
+    <div class="rv">
+      <span class="eyebrow">Academy</span>
+      <h2 class="h2">Leer het vak &mdash; <em>Brow Academy</em></h2>
+      <p class="lead">Word brow artist in mijn studio in Den Haag. De Allround Brow Artist Cursus combineert theorie en praktijk, in een kleine en persoonlijke setting.</p>
+      <ul class="check" style="margin-top:.4rem">
+        <li><span><b>1 dag (360 min).</b> Geschikt van beginner tot gevorderd.</span></li>
+        <li><span><b>Theorieboek + starterkit.</b> Zo kun je direct aan de slag.</span></li>
+        <li><span><b>Officieel certificaat.</b> Je sluit de dag af met een bewijs.</span></li>
+      </ul>
+      <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn-fill" href="/academy/">Bekijk de cursus</a></div>
+    </div>
+    <aside class="panel-card dark rv d1">
+      <h3>Allround Brow Artist Cursus</h3>
+      <ul class="check">
+        <li><span><b>Duur</b> &mdash; 1 dag (360 min)</span></li>
+        <li><span><b>Niveau</b> &mdash; Beginner tot gevorderd</span></li>
+        <li><span><b>Inclusief</b> &mdash; Theorieboek + Starterkit</span></li>
+        <li><span><b>Afronding</b> &mdash; Officieel certificaat</span></li>
+      </ul>
+      <p class="price">&euro;899</p>
+      <a class="btn btn-light" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20me%20graag%20aanmelden%20voor%20de%20Allround%20Brow%20Artist%20Cursus.%20Welke%20data%20zijn%20er%3F" target="_blank" rel="noopener">Aanmelden via WhatsApp</a>
+    </aside>
   </div>
 </section>
 
@@ -1484,6 +1512,20 @@ function handleSubmit(e){
 }
 </script>
 <dialog class="lb" id="lb" aria-label="Foto bekijken"><button class="lb-x" id="lbX" aria-label="Sluiten">&times;</button><button class="lb-n lb-p" id="lbP" aria-label="Vorige foto">&lsaquo;</button><img id="lbI" alt=""><button class="lb-n lb-nx" id="lbN" aria-label="Volgende foto">&rsaquo;</button></dialog>
+<script>
+/* Over mij-video: betrouwbaar afspelen zodra in beeld, pauzeren erbuiten (ook beter voor snelheid) */
+(function(){
+  var v=document.querySelector('.about-photo video.photo');
+  if(!v)return;
+  v.muted=true;
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():v.pause();});},{threshold:.25}).observe(v);
+  }else{play();}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&isInView())play();});
+  function isInView(){var r=v.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}
+})();
+</script>
 <script src="js/lightbox.js" defer></script>
 <script src="js/studio-video.js" defer></script>
 <script src="/js/consent.js" defer></script>
