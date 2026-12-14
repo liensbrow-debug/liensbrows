@@ -555,7 +555,6 @@ input[type=range]{width:100%;accent-color:var(--blush);height:30px}
 .about-photo img.brand{width:62%;height:auto;object-fit:contain;margin-bottom:70px}
 .about-photo picture{display:block;width:100%;height:100%}
 .about-photo img.photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.about-photo video.photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .about{row-gap:clamp(20px,2.6vw,36px)}
 .about-head{grid-column:1/-1;display:grid;gap:.6rem}
 .about-head .h2{margin:0}
@@ -1051,10 +1050,7 @@ picture{display:contents}
       <h2 class="h2">Hi, ik ben <em>LiensBrows</em></h2>
     </div>
     <div class="about-photo rv">
-      <video class="photo" poster="images/over-mij-poster.webp" width="720" height="1280" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Sfeerbeeld uit de studio van LiensBrows">
-        <source src="videos/over-mij.webm" type="video/webm">
-        <source src="videos/over-mij.mp4" type="video/mp4">
-      </video>
+      <picture><source srcset="images/over-mij-moodboard.webp" type="image/webp"><img class="photo" src="images/over-mij-moodboard.jpg" width="1121" height="1403" alt="Moodboard in de studio met wenkbrauwfoto's, behandelingen, vormen en kleuren aan de muur" loading="lazy" decoding="async"></picture>
     </div>
     <div class="about-text rv d1">
       <p>Oprichter van LiensBrows Brow Studio in Den Haag. Met een grote passie voor beauty, huidverzorging en wenkbrauwstyling help ik klanten uit Den Haag en omgeving — waaronder Rijswijk, Leidschendam, Zoetermeer, Nootdorp, Delft en Pijnacker — om hun natuurlijke uitstraling te versterken met ombré powderbrows en brow lamination.</p>
@@ -1521,20 +1517,6 @@ function handleSubmit(e){
 }
 </script>
 <dialog class="lb" id="lb" aria-label="Foto bekijken"><button class="lb-x" id="lbX" aria-label="Sluiten">&times;</button><button class="lb-n lb-p" id="lbP" aria-label="Vorige foto">&lsaquo;</button><img id="lbI" alt=""><button class="lb-n lb-nx" id="lbN" aria-label="Volgende foto">&rsaquo;</button></dialog>
-<script>
-/* Over mij-video: betrouwbaar afspelen zodra in beeld, pauzeren erbuiten (ook beter voor snelheid) */
-(function(){
-  var v=document.querySelector('.about-photo video.photo');
-  if(!v)return;
-  v.muted=true;
-  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():v.pause();});},{threshold:.25}).observe(v);
-  }else{play();}
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&isInView())play();});
-  function isInView(){var r=v.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}
-})();
-</script>
 <script src="js/lightbox.js" defer></script>
 <script src="js/studio-video.js" defer></script>
 <script src="/js/consent.js" defer></script>
