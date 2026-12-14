@@ -1,32 +1,40 @@
-/* LiensBrows — draaiend 3D L-monogram in het logo linksboven.
+/* LiensBrows — draaiend 3D L-monogram in het logo linksboven en linksonder (footer).
    Geen externe bibliotheek: een klein WebGL-programma tekent het 3D-model
    (/images/logo-3d.bin). Lukt WebGL niet, dan blijft het gewone logo staan.
    Respecteert "minder beweging" (dan staat het 3D-logo stil). */
 (function () {
   'use strict';
-  var host = document.querySelector('.nav-logo') || document.querySelector('a.brand');
-  if (!host) return;
-  var imgs = Array.prototype.slice.call(host.querySelectorAll('img'));
-  if (!imgs.length) return;
-
-  var canvas = document.createElement('canvas');
-  var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
-  if (!gl) return;
+  var targets = [];
+  var nav = document.querySelector('.nav-logo') || document.querySelector('a.brand');
+  if (nav && nav.querySelector('img')) targets.push(Array.prototype.slice.call(nav.querySelectorAll('img')));
+  Array.prototype.forEach.call(document.querySelectorAll('img.f-logo'), function (im) { targets.push([im]); }); /* footer, linksonder */
+  if (!targets.length || !window.WebGLRenderingContext) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* --- DOM: wrap the logo image(s); canvas sits on top, a bit larger so the turn never clips --- */
-  var wrap = document.createElement('i'); /* not a <span>: the site hides '.nav-logo span' on phones */
-  wrap.className = 'lb3d';
-  wrap.setAttribute('aria-hidden', 'true');
-  imgs[0].parentNode.insertBefore(wrap, imgs[0]);
-  imgs.forEach(function (im) { wrap.appendChild(im); });
-  wrap.appendChild(canvas);
   var css = document.createElement('style');
   css.textContent =
     '.lb3d,.nav-logo i.lb3d,a.brand i.lb3d{position:relative;display:inline-block;line-height:0;font-style:normal;flex:none}' +
     '.lb3d canvas{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;opacity:0;transition:opacity .45s}' +
     '.lb3d img{transition:opacity .45s}.lb3d.on canvas{opacity:1}.lb3d.on img{opacity:0}';
   document.head.appendChild(css);
+
+  fetch('/images/logo-3d.bin?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(function (buf) { targets.forEach(function (imgs) { try { mount(imgs, buf); } catch (e) {} }); })
+    .catch(function () { /* keep the normal logo */ });
+
+  function mount(imgs, buf) {
+  var canvas = document.createElement('canvas');
+  var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return;
+
+  /* --- DOM: wrap the logo image(s); canvas sits on top, a bit larger so the turn never clips --- */
+  var wrap = document.createElement('i'); /* not a <span>: the site hides '.nav-logo span' on phones */
+  wrap.className = 'lb3d';
+  if (!imgs[0].alt) wrap.setAttribute('aria-hidden', 'true'); /* keep the footer alt text readable */
+  imgs[0].parentNode.insertBefore(wrap, imgs[0]);
+  imgs.forEach(function (im) { wrap.appendChild(im); });
+  wrap.appendChild(canvas);
+  var mb = getComputedStyle(imgs[0]).marginBottom; /* footer logo: keep its spacing outside the 3D box */
+  if (parseFloat(mb)) { wrap.style.marginBottom = mb; imgs[0].style.marginBottom = '0'; }
 
   /* --- shaders --- */
   var VS =
@@ -56,9 +64,7 @@
   ['s', 'R', 'A', 'T', 'C', 'L2', 'K'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
 
   var count = 0, idxType = gl.UNSIGNED_SHORT;
-  var src = '/images/logo-3d.bin?v=1';
 
-  fetch(src).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (buf) {
     var dv = new DataView(buf);
     if (dv.getUint32(0, true) !== 0x4433424c) return; /* 'LB3D' */
     var nv = dv.getUint32(4, true), ni = dv.getUint32(8, true);
@@ -79,8 +85,6 @@
     attr('n', nrm, 4, gl.BYTE, true);
     var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
     gl.enable(gl.DEPTH_TEST);
-    start();
-  }).catch(function () { /* keep the normal logo */ });
 
   /* colour follows the logo image that is currently shown (light on the hero, brown elsewhere) */
   var LIGHT = [0.93, 0.87, 0.81], BROWN = [0.30, 0.19, 0.10];
@@ -125,5 +129,7 @@
     gl.uniform1f(U.K, gloss);
     gl.drawElements(gl.TRIANGLES, count, idxType, 0);
     if (!drawn) { drawn = true; if (!gl.getError()) wrap.classList.add('on'); }
+  }
+  start();
   }
 })();
