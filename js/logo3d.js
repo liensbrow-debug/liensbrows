@@ -15,7 +15,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- DOM: wrap the logo image(s); canvas sits on top, a bit larger so the turn never clips --- */
-  var wrap = document.createElement('span');
+  var wrap = document.createElement('i'); /* not a <span>: the site hides '.nav-logo span' on phones */
   wrap.className = 'lb3d';
   wrap.setAttribute('aria-hidden', 'true');
   imgs[0].parentNode.insertBefore(wrap, imgs[0]);
@@ -23,7 +23,7 @@
   wrap.appendChild(canvas);
   var css = document.createElement('style');
   css.textContent =
-    '.lb3d{position:relative;display:inline-block;line-height:0}' +
+    '.lb3d,.nav-logo i.lb3d,a.brand i.lb3d{position:relative;display:inline-block;line-height:0;font-style:normal;flex:none}' +
     '.lb3d canvas{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;opacity:0;transition:opacity .45s}' +
     '.lb3d img{transition:opacity .45s}.lb3d.on canvas{opacity:1}.lb3d.on img{opacity:0}';
   document.head.appendChild(css);
@@ -91,12 +91,13 @@
     col = light ? LIGHT : BROWN; gloss = light ? 1 : 0.7;
   }
 
-  var visible = true, t0 = performance.now();
+  var visible = true, drawn = false, t0 = performance.now();
+  canvas.addEventListener('webglcontextlost', function () { wrap.classList.remove('on'); });
   function start() {
     pickColour();
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(wrap);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(loop); });
-    requestAnimationFrame(function (t) { loop(t); wrap.classList.add('on'); });
+    requestAnimationFrame(function (t) { loop(t); if (drawn && !gl.getError()) wrap.classList.add('on'); });
   }
 
   function loop(now) {
@@ -123,5 +124,6 @@
     gl.uniform3f(U.L2, Math.sin(t * 1.1) * 1.6, 0.5, 1.0); /* travelling highlight */
     gl.uniform1f(U.K, gloss);
     gl.drawElements(gl.TRIANGLES, count, idxType, 0);
+    if (!drawn) { drawn = true; if (!gl.getError()) wrap.classList.add('on'); }
   }
 })();
