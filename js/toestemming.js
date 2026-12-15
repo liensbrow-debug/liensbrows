@@ -65,65 +65,140 @@
   function buildPDF(d, sigURL) {
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: 'mm', format: 'a4' });
-    var M = 18, W = 210, y = 16;
-    var brown = [70, 48, 27], gold = [163, 122, 88], ink = [58, 44, 30], muted = [138, 122, 102], line = [218, 204, 187];
-    function sd(a, c) { doc['set' + a].apply(doc, c); }
-    function page(need) { if (y + (need || 0) > 282) { doc.addPage(); y = 18; } }
+    var W = 210, H = 297, M = 20, CW = W - 2 * M;
+    var brown = [70, 48, 27], gold = [163, 122, 88], gold2 = [205, 164, 124],
+        ink = [58, 44, 30], muted = [140, 124, 106], line = [224, 212, 197],
+        cream = [244, 236, 230], card = [248, 242, 235], soft = [236, 228, 218],
+        sigbg = [252, 249, 245];
+    function font(fam, st) { doc.setFont(fam, st); }
+    function size(n) { doc.setFontSize(n); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function stroke(c) { doc.setDrawColor(c[0], c[1], c[2]); }
+    function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    var y;
+    function page(need) { if (y + (need || 0) > H - 24) { doc.addPage(); y = 24; } }
 
-    if (logoImg && logoImg.complete && logoImg.naturalWidth) { try { doc.addImage(logoImg, 'PNG', M, y - 4, 16, 11.5); } catch (e) {} }
-    doc.setFont('times', 'normal'); sd('TextColor', brown); doc.setFontSize(15);
-    doc.text('LIENSBROWS', M + 21, y + 4);
-    doc.setFont('helvetica', 'normal'); sd('TextColor', muted); doc.setFontSize(7.5);
-    doc.text('TOESTEMMINGS- & INTAKEFORMULIER', W - M, y + 2, { align: 'right' });
-    y += 13; sd('DrawColor', line); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 9;
+    /* ---- Masthead (crème band) ---- */
+    fill(cream); doc.rect(0, 0, W, 34, 'F');
+    if (logoImg && logoImg.complete && logoImg.naturalWidth) { try { doc.addImage(logoImg, 'PNG', M, 10.4, 13, 9.3); } catch (e) {} }
+    font('times', 'normal'); color(brown); size(17);
+    doc.text('LIENSBROWS', M + 18, 18, { charSpace: 0.7 });
+    font('helvetica', 'normal'); color(gold); size(6.4);
+    doc.text('BROW STUDIO  ·  DEN HAAG', M + 18.6, 23, { charSpace: 1.1 });
+    color(muted); size(7);
+    doc.text('TOESTEMMINGS- & INTAKEFORMULIER', W - M, 15, { align: 'right', charSpace: 0.3 });
+    font('times', 'italic'); color(brown); size(10);
+    doc.text('Den Haag, ' + d.datum, W - M, 21.5, { align: 'right' });
+    stroke(gold2); doc.setLineWidth(0.5); doc.line(0, 34, W, 34);
+    stroke(line); doc.setLineWidth(0.2); doc.line(0, 34.8, W, 34.8);
 
-    doc.setFont('times', 'normal'); sd('TextColor', brown); doc.setFontSize(20);
-    doc.text(d.behandeling || 'Behandeling', M, y); y += 9;
+    y = 47;
 
-    function h2(t) { page(14); doc.setFont('helvetica', 'bold'); sd('TextColor', gold); doc.setFontSize(8.5); doc.text(t.toUpperCase(), M, y); y += 1.6; sd('DrawColor', line); doc.line(M, y, W - M, y); y += 5.5; }
-    function row(label, value) {
-      page(8); doc.setFont('helvetica', 'bold'); sd('TextColor', muted); doc.setFontSize(7.6); doc.text(label.toUpperCase(), M, y);
-      doc.setFont('helvetica', 'normal'); sd('TextColor', ink); doc.setFontSize(10);
-      var lines = doc.splitTextToSize(value || '-', W - 2 * M - 42); doc.text(lines, M + 42, y); y += Math.max(6, lines.length * 4.8);
+    /* ---- Titel ---- */
+    font('helvetica', 'bold'); color(gold); size(7.5);
+    doc.text('BEHANDELING', M, y, { charSpace: 1.4 });
+    y += 7.5;
+    font('times', 'normal'); color(brown); size(22);
+    doc.text(d.behandeling || 'Behandeling', M, y);
+    y += 3.2;
+    stroke(gold); doc.setLineWidth(0.8); doc.line(M, y, M + 24, y);
+    y += 8;
+
+    function h2(t) {
+      page(16);
+      font('helvetica', 'bold'); color(brown); size(8.6);
+      doc.text(t.toUpperCase(), M, y, { charSpace: 0.8 });
+      y += 2.3;
+      stroke(line); doc.setLineWidth(0.3); doc.line(M, y, W - M, y);
+      y += 5.2;
     }
+
     function bullets(arr) {
-      doc.setFont('helvetica', 'normal'); sd('TextColor', ink); doc.setFontSize(9.5);
-      arr.forEach(function (t) { var lines = doc.splitTextToSize(t, W - 2 * M - 5); page(lines.length * 4.4 + 2); sd('TextColor', gold); doc.text('•', M, y); sd('TextColor', ink); doc.text(lines, M + 4, y); y += lines.length * 4.4 + 1.5; });
+      font('helvetica', 'normal'); color(ink); size(9.6);
+      arr.forEach(function (t) {
+        var lines = doc.splitTextToSize(t, CW - 6);
+        page(lines.length * 4.5 + 2);
+        fill(gold); doc.circle(M + 1.2, y - 1.1, 0.7, 'F');
+        color(ink); doc.text(lines, M + 5.5, y);
+        y += lines.length * 4.5 + 1.5;
+      });
     }
 
+    /* ---- Gegevens (crème kaart) ---- */
     h2('Jouw gegevens');
-    row('Naam', d.naam); row('Geboortedatum', d.dob); row('Telefoon', d.tel);
-    if (d.email) row('E-mail', d.email); row('Datum', d.datum); y += 2;
+    var rows = [['Naam', d.naam], ['Geboortedatum', d.dob], ['Telefoon', d.tel]];
+    if (d.email) rows.push(['E-mail', d.email]);
+    rows.push(['Ingevuld op', d.datum]);
+    var rowH = 8.0, padT = 7, cardH = (rows.length - 1) * rowH + padT + 4.5;
+    page(cardH + 4);
+    fill(card); stroke(line); doc.setLineWidth(0.3);
+    doc.roundedRect(M, y, CW, cardH, 2.6, 2.6, 'FD');
+    rows.forEach(function (r, i) {
+      var by = y + padT + i * rowH;
+      font('helvetica', 'bold'); color(muted); size(7.4);
+      doc.text(r[0].toUpperCase(), M + 7, by, { charSpace: 0.4 });
+      font('helvetica', 'normal'); color(ink); size(10.5);
+      doc.text(r[1] || '—', M + 50, by);
+      if (i < rows.length - 1) { stroke(soft); doc.setLineWidth(0.2); doc.line(M + 7, by + rowH - 3.1, M + CW - 7, by + rowH - 3.1); }
+    });
+    y += cardH + 6;
 
+    /* ---- Gezondheidsverklaring ---- */
     h2('Gezondheidsverklaring');
     if (d.punten.length) bullets(d.punten);
-    else { doc.setFont('helvetica', 'italic'); sd('TextColor', muted); doc.setFontSize(9.5); doc.text('Niets aangevinkt.', M, y); y += 5; }
-    if (d.toelichting) { y += 1; doc.setFont('helvetica', 'bold'); sd('TextColor', muted); doc.setFontSize(7.6); doc.text('TOELICHTING / PRODUCTEN', M, y); y += 4; doc.setFont('helvetica', 'normal'); sd('TextColor', ink); doc.setFontSize(9.5); var tl = doc.splitTextToSize(d.toelichting, W - 2 * M); page(tl.length * 4.4); doc.text(tl, M, y); y += tl.length * 4.4; }
-    y += 3;
+    else { font('helvetica', 'italic'); color(muted); size(9.5); doc.text('Niets van toepassing aangevinkt.', M, y); y += 5.2; }
+    if (d.toelichting) {
+      y += 1.5;
+      font('helvetica', 'bold'); color(muted); size(7.4); doc.text('TOELICHTING / PRODUCTEN', M, y, { charSpace: 0.4 }); y += 4.2;
+      font('helvetica', 'normal'); color(ink); size(9.5);
+      var tl = doc.splitTextToSize(d.toelichting, CW); page(tl.length * 4.4); doc.text(tl, M, y); y += tl.length * 4.4;
+    }
+    y += 3.5;
 
-    h2('Toestemming');
-    bullets([
+    /* ---- Toestemming (gouden vinkjes) ---- */
+    h2('Toestemming & akkoord');
+    var consent = [
       'Ik ben 18 jaar of ouder.',
       'De behandeling, risico’s en nazorg zijn mij uitgelegd / ik heb ze gelezen en begrepen, en ik geef vrijwillig toestemming.',
       'Ik begrijp dat er geen garantie op een specifiek resultaat is en dat een nabehandeling (touch-up) nodig kan zijn.',
       'Ik heb de nazorginstructies ontvangen / gelezen.',
       'Ik geef toestemming voor het verwerken van mijn (gezondheids)gegevens voor deze behandeling.',
       'Voor/na-foto’s voor promotie: ' + (d.foto ? 'toestemming gegeven.' : 'geen toestemming.')
-    ]);
+    ];
+    font('helvetica', 'normal'); color(ink); size(9.6);
+    consent.forEach(function (t) {
+      var lines = doc.splitTextToSize(t, CW - 7);
+      page(lines.length * 4.5 + 2);
+      stroke(gold); doc.setLineWidth(0.6);
+      var cx = M + 0.4, cy = y - 1.2;
+      doc.line(cx, cy, cx + 1.2, cy + 1.3);
+      doc.line(cx + 1.2, cy + 1.3, cx + 3.4, cy - 2);
+      color(ink); doc.text(lines, M + 6, y);
+      y += lines.length * 4.5 + 1.8;
+    });
     y += 4;
 
+    /* ---- Handtekening (omkaderd) ---- */
+    page(46);
     h2('Handtekening');
-    page(34);
-    if (sigURL) { try { doc.addImage(sigURL, 'PNG', M, y, 60, 24); } catch (e) {} }
-    sd('DrawColor', ink); doc.setLineWidth(0.3); doc.line(M, y + 26, M + 70, y + 26);
-    doc.line(W - M - 55, y + 26, W - M, y + 26);
-    doc.setFont('helvetica', 'normal'); sd('TextColor', muted); doc.setFontSize(7.6);
-    doc.text(d.naam, M, y + 30); doc.text('Datum: ' + d.datum, W - M - 55, y + 30);
-    y += 36;
+    var boxH = 33;
+    fill(sigbg); stroke(line); doc.setLineWidth(0.3);
+    doc.roundedRect(M, y, CW, boxH, 2.6, 2.6, 'FD');
+    if (sigURL) { try { doc.addImage(sigURL, 'PNG', M + 7, y + 4, 54, 19); } catch (e) {} }
+    stroke(ink); doc.setLineWidth(0.3);
+    doc.line(M + 7, y + 24.5, M + 65, y + 24.5);
+    doc.line(W - M - 62, y + 24.5, W - M - 7, y + 24.5);
+    font('times', 'italic'); color(brown); size(10.5);
+    doc.text(d.datum, W - M - 62, y + 21.5);
+    font('helvetica', 'bold'); color(muted); size(7);
+    doc.text('HANDTEKENING  ·  ' + (d.naam || ''), M + 7, y + 28.8, { charSpace: 0.3 });
+    doc.text('DATUM', W - M - 62, y + 28.8, { charSpace: 0.3 });
+    y += boxH + 8;
 
-    sd('DrawColor', line); doc.line(M, 288, W - M, 288);
-    doc.setFont('helvetica', 'normal'); sd('TextColor', muted); doc.setFontSize(7.5);
-    doc.text('LiensBrows Brow Studio  ·  Den Haag  ·  liensbrows.nl', W / 2, 292, { align: 'center' });
+    /* ---- Footer ---- */
+    stroke(line); doc.setLineWidth(0.3); doc.line(M, H - 18, W - M, H - 18);
+    font('helvetica', 'normal'); color(muted); size(7.3);
+    doc.text('LiensBrows Brow Studio  ·  Den Haag  ·  liensbrows.nl', W / 2, H - 13, { align: 'center', charSpace: 0.3 });
     return doc;
   }
 
