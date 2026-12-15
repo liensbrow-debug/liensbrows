@@ -625,6 +625,10 @@ a.rvw-card{text-decoration:none}
 .faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-style:normal;transition:.35s;color:var(--accent)}
 .faq details[open] summary i{rotate:45deg;background:var(--ink);color:#f4ece6}
 .faq .a{padding:0 3rem 1.4rem 0;color:var(--muted);font-weight:300}
+#faqList .faq-more{display:none}
+#faqList.show .faq-more{display:block}
+.faq-toggle{margin-top:1.3rem;font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--accent);background:none;border:1px solid var(--line2);border-radius:999px;padding:.7rem 1.4rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.faq-toggle:hover{background:var(--ink);color:#f4ece6;border-color:var(--ink)}
 
 /* ===== CTA ===== */
 .cta{margin:0 14px;border-radius:var(--r-l);padding:clamp(56px,9vw,120px) 24px;text-align:center;background:linear-gradient(135deg,var(--accent),var(--ink));color:#f4ece6;overflow:hidden;position:relative}
@@ -1174,18 +1178,19 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
 <section class="sec" style="padding-top:0" id="faq">
   <div class="wrap faq">
     <div class="rv" style="position:sticky;top:110px;display:grid;gap:1.1rem"><span class="eyebrow">Veelgestelde vragen</span><h2 class="h2">Goed om te <em>weten</em></h2></div>
-    <div class="rv d1">
+    <div class="rv d1" id="faqList">
       <details><summary>Hoe lang houden powderbrows?<i>+</i></summary><div class="a">Ombré powderbrows houden gemiddeld 1 tot 3 jaar, afhankelijk van je huidtype, leefstijl en verzorging. Een olieachtige huid en veel zon laten pigment sneller vervagen. Een nabehandeling (touch-up) houdt het resultaat mooi en strak.</div></details>
       <details><summary>Wat kost een wenkbrauwbehandeling in Den Haag?<i>+</i></summary><div class="a">Alle prijzen staan in de <a href="/behandelingen/" style="text-decoration:underline">volledige prijslijst</a>, verdeeld in semi-permanente make-up en brow styling. Benieuwd naar één behandeling? Bekijk de <a href="/powderbrows-kosten/" style="text-decoration:underline">prijzen voor powderbrows</a>. Je hoort de prijs altijd voordat de behandeling begint.</div></details>
       <details><summary>Doet het pijn?<i>+</i></summary><div class="a">De meeste klanten ervaren de behandeling als goed te verdragen. Bij powderbrows wordt een verdovende crème gebruikt, waardoor het ongemak meestal mild is. Brow lamination is niet pijnlijk.</div></details>
       <details><summary>Hoe lang duurt een behandeling?<i>+</i></summary><div class="a">Bij powderbrows reken je op ongeveer 1,5 tot 2,5 uur, inclusief een uitgebreide intake en het samen bepalen van vorm en kleur.</div></details>
       <details><summary>Wat is het verschil tussen powderbrows en microblading?<i>+</i></summary><div class="a">Ombré powderbrows geven een zacht, gepoederd, make-upachtig effect en werken goed bij veel huidtypes, ook bij een olieachtige huid. Microblading bootst losse haartjes na en geeft doorgaans de beste resultaten bij een droge of normale huid. Bij LiensBrows kun je voor beide terecht; in de intake bepalen we samen welke techniek bij je huid en wensen past. <a href="/verschil-powderbrows-microblading/" style="text-decoration:underline">Lees de hele vergelijking</a>.</div></details>
       <details><summary>Wanneer zie ik de definitieve kleur?<i>+</i></summary><div class="a">De huid aan de oppervlakte herstelt doorgaans binnen 7 tot 10 dagen. De definitieve kleur zet zich na ongeveer 4 tot 6 weken, waarna een nabehandeling kan worden ingepland. Beoordeel het resultaat dus niet te vroeg.</div></details>
-      <details><summary>Mag ik vooraf eten of drinken?<i>+</i></summary><div class="a">Eet vooraf gerust goed. Vermijd het liefst cafeïne en alcohol in de 24 uur voor je afspraak, omdat dit het bloed kan verdunnen en het resultaat kan beïnvloeden.</div></details>
-      <details><summary>Is permanente make-up veilig?<i>+</i></summary><div class="a">Als het zorgvuldig gebeurt, is het goed te doen, maar het is een tatoeage-achtige behandeling en daar horen risico&rsquo;s bij, zoals infectie of een allergische reactie. Daarom doe ik een persoonlijke intake en krijg je duidelijk nazorgadvies.</div></details>
-      <details><summary>Kun je permanente make-up weghalen?<i>+</i></summary><div class="a">Permanente make-up vervaagt vanzelf in de loop van de tijd. Wil je het eerder verwijderen, dan kan dat via een gespecialiseerde removal- of laserbehandeling, maar dat is lastig en niet altijd volledig. Kies dus bewust.</div></details>
-      <details><summary>Hoe lang houdt brow lamination?<i>+</i></summary><div class="a">Brow lamination houdt gemiddeld enkele weken; daarna groeien je eigen haartjes weer in hun natuurlijke stand. De exacte duur hangt af van je haargroei en verzorging.</div></details>
-      <details><summary>Hoe verzorg ik mijn wenkbrauwen na de behandeling?<i>+</i></summary><div class="a">Na afloop krijg je duidelijke nazorginstructies mee. Kort gezegd: houd het gebied schoon, vermijd wrijven, sauna, zwemmen en directe zon tijdens het genezen, en gebruik alleen wat ik aanraad. Goede nazorg bepaalt voor een groot deel hoe mooi het eindresultaat wordt.</div></details>
+      <details class="faq-more"><summary>Mag ik vooraf eten of drinken?<i>+</i></summary><div class="a">Eet vooraf gerust goed. Vermijd het liefst cafeïne en alcohol in de 24 uur voor je afspraak, omdat dit het bloed kan verdunnen en het resultaat kan beïnvloeden.</div></details>
+      <details class="faq-more"><summary>Is permanente make-up veilig?<i>+</i></summary><div class="a">Als het zorgvuldig gebeurt, is het goed te doen, maar het is een tatoeage-achtige behandeling en daar horen risico&rsquo;s bij, zoals infectie of een allergische reactie. Daarom doe ik een persoonlijke intake en krijg je duidelijk nazorgadvies.</div></details>
+      <details class="faq-more"><summary>Kun je permanente make-up weghalen?<i>+</i></summary><div class="a">Permanente make-up vervaagt vanzelf in de loop van de tijd. Wil je het eerder verwijderen, dan kan dat via een gespecialiseerde removal- of laserbehandeling, maar dat is lastig en niet altijd volledig. Kies dus bewust.</div></details>
+      <details class="faq-more"><summary>Hoe lang houdt brow lamination?<i>+</i></summary><div class="a">Brow lamination houdt gemiddeld enkele weken; daarna groeien je eigen haartjes weer in hun natuurlijke stand. De exacte duur hangt af van je haargroei en verzorging.</div></details>
+      <details class="faq-more"><summary>Hoe verzorg ik mijn wenkbrauwen na de behandeling?<i>+</i></summary><div class="a">Na afloop krijg je duidelijke nazorginstructies mee. Kort gezegd: houd het gebied schoon, vermijd wrijven, sauna, zwemmen en directe zon tijdens het genezen, en gebruik alleen wat ik aanraad. Goede nazorg bepaalt voor een groot deel hoe mooi het eindresultaat wordt.</div></details>
+      <button type="button" class="faq-toggle" id="faqToggle" aria-expanded="false">Toon alle vragen</button>
     </div>
   </div>
 </section>
@@ -1519,6 +1524,7 @@ function handleSubmit(e){
 }
 </script>
 <dialog class="lb" id="lb" aria-label="Foto bekijken"><button class="lb-x" id="lbX" aria-label="Sluiten">&times;</button><button class="lb-n lb-p" id="lbP" aria-label="Vorige foto">&lsaquo;</button><img id="lbI" alt=""><button class="lb-n lb-nx" id="lbN" aria-label="Volgende foto">&rsaquo;</button></dialog>
+<script>(function(){var t=document.getElementById("faqToggle"),l=document.getElementById("faqList");if(!t||!l)return;t.addEventListener("click",function(){var o=l.classList.toggle("show");t.textContent=o?"Toon minder":"Toon alle vragen";t.setAttribute("aria-expanded",o);});})();</script>
 <script src="js/lightbox.js" defer></script>
 <script src="js/studio-video.js" defer></script>
 <script src="/js/consent.js" defer></script>
