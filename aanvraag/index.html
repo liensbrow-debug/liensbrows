@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://liensbrows.nl/aanvraag/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#46301b">
+<meta name="theme-color" content="#241c15">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="LiensBrows Brow Studio">
@@ -26,33 +26,46 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/pagina.css">
 <style>
-  .intake{max-width:760px;margin:0 auto}
-  .intake-head{margin-bottom:1.6rem}
-  .intake .note{font-size:.9rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0 0}
-  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);padding:clamp(24px,3.6vw,46px);display:grid;gap:1.6rem}
-  .fsec{display:grid;gap:1rem}
-  .fsec>h2{font-family:var(--serif);font-weight:300;font-size:1.25rem;color:var(--ink);margin:0;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
-  .fsec .hint{font-size:.85rem;color:var(--muted);margin:-.4rem 0 .2rem}
-  .fg{display:grid;gap:.4rem}
-  .fl{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .fi,.fs,.ft{width:100%;font:inherit;font-size:16px;padding:.9rem 1.05rem;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--ink);transition:border .25s,box-shadow .25s}
-  .fi:focus,.fs:focus,.ft:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(122,84,54,.14)}
-  .ft{min-height:96px;resize:vertical}
-  .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .checks{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.4rem}
-  .chk{display:flex;gap:.65rem;align-items:flex-start;font-size:.92rem;color:var(--ink);line-height:1.35;cursor:pointer}
-  .chk input{margin-top:.2rem;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
-  .consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:var(--muted);line-height:1.4}
-  .consent input{margin-top:.15rem;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
-  .consent a{color:var(--accent)}
-  .req{color:var(--accent)}
-  .form-actions{display:grid;gap:.7rem}
-  .form-actions .btn{width:100%;justify-content:center;text-align:center}
-  .form-err{font-size:.9rem;color:#9a3b2e;background:#f6e7e2;border:1px solid #e3c6bd;border-radius:12px;padding:.8rem 1rem;display:none}
+  body{background:#241c15}
+  .intake{max-width:680px;margin:0 auto;padding:clamp(28px,4vw,56px) 0 clamp(50px,7vw,90px)}
+  .intake-head{text-align:center;margin-bottom:1.6rem}
+  .intake-head h1{font-family:var(--serif);font-weight:300;color:#f4ece6;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08;margin:.3rem 0 .7rem}
+  .intake-head h1 em{color:#cda47c;font-style:italic}
+  .intake-head .lead{color:rgba(244,236,230,.72);font-size:1rem;max-width:52ch;margin:0 auto}
+  .intake-head .crumbs a,.intake-head .crumbs li{color:rgba(244,236,230,.5)}
+  .ib-note{font-size:.84rem;color:rgba(244,236,230,.6);text-align:center;max-width:54ch;margin:1rem auto 0;line-height:1.5}
+  .ib-note a{color:#cda47c}
+  .form-card{background:#2f251c;border:1px solid rgba(244,236,230,.13);border-radius:24px;box-shadow:0 30px 80px -45px rgba(0,0,0,.6);padding:clamp(22px,3.4vw,42px);display:grid;gap:1.4rem}
+  .fsec{display:grid;gap:.85rem}
+  .fsec>h2{font-family:var(--serif);font-weight:300;font-size:1.12rem;color:#f4ece6;margin:0 0 .1rem;padding-bottom:.5rem;border-bottom:1px solid rgba(244,236,230,.13)}
+  .fsec .hint{font-size:.82rem;color:rgba(244,236,230,.55);margin:-.3rem 0 .1rem;line-height:1.4}
+  .fg{display:grid;gap:.35rem}
+  .fl{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,230,.6);font-weight:600}
+  .fl .opt{text-transform:none;letter-spacing:0;font-weight:400;color:rgba(244,236,230,.45)}
+  .fi,.fs,.ft{width:100%;font:inherit;font-size:16px;padding:.78rem .95rem;border-radius:11px;border:1px solid rgba(244,236,230,.18);background:rgba(244,236,230,.05);color:#f4ece6;transition:border .2s,box-shadow .2s}
+  .fi::placeholder,.ft::placeholder{color:rgba(244,236,230,.38)}
+  .fi:focus,.fs:focus,.ft:focus{outline:none;border-color:#a37a58;box-shadow:0 0 0 3px rgba(163,122,88,.28)}
+  .fs{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23cda47c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.4rem}
+  .fs option,.fs optgroup{color:#241c15}
+  .ft{min-height:78px;resize:vertical}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.2rem}
+  .chk{display:flex;gap:.55rem;align-items:flex-start;font-size:.85rem;color:#e8ded4;line-height:1.3;cursor:pointer}
+  .chk input{margin-top:.12rem;width:17px;height:17px;flex:0 0 auto;accent-color:#a37a58;cursor:pointer}
+  .consent{display:flex;gap:.65rem;align-items:flex-start;font-size:.84rem;color:rgba(244,236,230,.62);line-height:1.45}
+  .consent input{margin-top:.12rem;width:17px;height:17px;flex:0 0 auto;accent-color:#a37a58;cursor:pointer}
+  .consent a{color:#cda47c}
+  .req{color:#cda47c}
+  .form-actions{display:grid;gap:.65rem;margin-top:.2rem}
+  .ib-btn{display:block;text-align:center;padding:1rem 1.2rem;border-radius:12px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#f4ece6;text-decoration:none;border:1px solid rgba(244,236,230,.32);background:none;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s,transform .2s}
+  .ib-btn:hover{background:rgba(244,236,230,.08);transform:translateY(-1px)}
+  .ib-btn.primary{background:#a37a58;border-color:#a37a58;color:#271d14}
+  .ib-btn.primary:hover{background:#b68a65;border-color:#b68a65}
+  .form-err{font-size:.86rem;color:#f3c9bf;background:rgba(154,59,46,.18);border:1px solid rgba(227,150,130,.4);border-radius:11px;padding:.75rem 1rem;display:none}
   .form-err.on{display:block}
-  .form-ok{font-size:.92rem;color:#3f6b4a;background:#e8f0e8;border:1px solid #cadfce;border-radius:12px;padding:.9rem 1.1rem;display:none}
+  .form-ok{font-size:.88rem;color:#bfe0c8;background:rgba(63,107,74,.2);border:1px solid rgba(120,170,135,.4);border-radius:11px;padding:.8rem 1.05rem;display:none}
   .form-ok.on{display:block}
-  @media(max-width:700px){.frow,.checks{grid-template-columns:1fr}}
+  @media(max-width:620px){.frow,.checks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -63,11 +76,11 @@
 </header>
 <main id="inhoud">
   <div class="wrap intake">
-    <div class="hero solo intake-head">
-      <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li aria-current="page">Aanvraag &amp; intake</li></ol></nav>
+    <div class="intake-head">
+      <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li aria-current="page">Aanvraag</li></ol></nav>
       <h1>Vraag je behandeling <em>aan</em></h1>
-      <p class="lead">Vul de korte intake in. Zo kan ik vooraf samen met jou beoordelen of een behandeling veilig en passend is &mdash; bijvoorbeeld bij een gevoelige huid, bepaalde producten of medicatie. Je aanvraag gaat rechtstreeks naar mijn WhatsApp of e-mail.</p>
-      <p class="note">Dit is een vrijblijvende aanvraag en <strong>geen medisch advies</strong>. Op basis van je antwoorden kijken we in de intake samen wat bij jou past. Je gegevens worden alleen voor deze aanvraag gebruikt &mdash; zie het <a href="/privacy">privacybeleid</a>.</p>
+      <p class="lead">Een korte intake, zodat ik vooraf samen met jou kan beoordelen of een behandeling veilig en passend is &mdash; bij een gevoelige huid, bepaalde producten of medicatie.</p>
+      <p class="ib-note">Vrijblijvend en <strong>geen medisch advies</strong> &mdash; jouw antwoorden gaan rechtstreeks naar mijn WhatsApp of e-mail en worden alleen voor je aanvraag gebruikt. <a href="/privacy">Privacybeleid</a>.</p>
     </div>
 
     <form class="form-card" id="intakeForm" novalidate>
@@ -75,67 +88,57 @@
         <h2>Jouw gegevens</h2>
         <div class="frow">
           <div class="fg"><label class="fl" for="naam">Naam <span class="req">*</span></label><input class="fi" type="text" id="naam" name="naam" autocomplete="name" required></div>
-          <div class="fg"><label class="fl" for="tel">Telefoon (WhatsApp) <span class="req">*</span></label><input class="fi" type="tel" id="tel" name="tel" autocomplete="tel" required></div>
+          <div class="fg"><label class="fl" for="tel">Telefoon <span class="req">*</span></label><input class="fi" type="tel" id="tel" name="tel" autocomplete="tel" required></div>
         </div>
-        <div class="fg"><label class="fl" for="email">E-mail <span style="text-transform:none;letter-spacing:0;font-weight:400">(optioneel)</span></label><input class="fi" type="email" id="email" name="email" autocomplete="email"></div>
-        <div class="fg"><label class="fl" for="behandeling">Gewenste behandeling <span class="req">*</span></label>
-          <select class="fs" id="behandeling" name="behandeling" required>
-            <option value="">Kies een behandeling</option>
-            <optgroup label="Semi-permanente make-up">
-              <option>Powder Brows</option>
-              <option>Ombré Powder Brows</option>
-              <option>Microblading</option>
-              <option>Nano Brows</option>
-            </optgroup>
-            <optgroup label="Brow styling">
-              <option>Brow Lamination</option>
-              <option>Brow Lamination + Shape</option>
-              <option>Brow Lamination + Shape + Tint</option>
-              <option>Brow Shape</option>
-              <option>Shape + Tint</option>
-            </optgroup>
-            <optgroup label="Academy">
-              <option>Allround Brow Artist Cursus</option>
-            </optgroup>
-            <option>Ik weet het nog niet / wil advies</option>
-          </select>
+        <div class="frow">
+          <div class="fg"><label class="fl" for="email">E-mail <span class="opt">(optioneel)</span></label><input class="fi" type="email" id="email" name="email" autocomplete="email"></div>
+          <div class="fg"><label class="fl" for="behandeling">Behandeling <span class="req">*</span></label>
+            <select class="fs" id="behandeling" name="behandeling" required>
+              <option value="">Kies&hellip;</option>
+              <optgroup label="Semi-permanente make-up">
+                <option>Powder Brows</option><option>Ombré Powder Brows</option><option>Microblading</option><option>Nano Brows</option>
+              </optgroup>
+              <optgroup label="Brow styling">
+                <option>Brow Lamination</option><option>Brow Lamination + Shape</option><option>Brow Lamination + Shape + Tint</option><option>Brow Shape</option><option>Shape + Tint</option>
+              </optgroup>
+              <optgroup label="Academy"><option>Allround Brow Artist Cursus</option></optgroup>
+              <option>Ik wil eerst advies</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <div class="fsec">
         <h2>Je huid &amp; gezondheid</h2>
-        <p class="hint">Vink aan wat op jou van toepassing is. Dit helpt me om je veilig en goed te behandelen &mdash; twijfel je, vink het dan aan, dan bespreken we het.</p>
+        <p class="hint">Vink aan wat op jou van toepassing is. Twijfel je? Vink het aan, dan bespreken we het.</p>
         <div class="checks">
-          <label class="chk"><input type="checkbox" name="punt" value="Gevoelige of snel geïrriteerde huid"><span>Gevoelige of snel geïrriteerde huid</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Huidaandoening rond de wenkbrauwen (eczeem, psoriasis, rosacea of actieve acne)"><span>Huidaandoening rond de wenkbrauwen (eczeem, psoriasis, rosacea, acne)</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Gevoelige of snel geïrriteerde huid"><span>Gevoelige / snel geïrriteerde huid</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Huidaandoening rond de wenkbrauwen (eczeem, psoriasis, rosacea of actieve acne)"><span>Huidaandoening rond de brows</span></label>
           <label class="chk"><input type="checkbox" name="punt" value="Zwanger of borstvoeding"><span>Zwanger of borstvoeding</span></label>
           <label class="chk"><input type="checkbox" name="punt" value="Diabetes"><span>Diabetes</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Gebruik van bloedverdunners"><span>Ik gebruik bloedverdunners</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Isotretinoïne / Roaccutane in de afgelopen 12 maanden"><span>Isotretinoïne / Roaccutane in de afgelopen 12 maanden</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Neiging tot keloïd of overmatige littekenvorming"><span>Neiging tot keloïd of overmatige littekens</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Gebruik van bloedverdunners"><span>Bloedverdunners</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Isotretinoïne / Roaccutane in de afgelopen 12 maanden"><span>Roaccutane (afgelopen 12 mnd)</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Neiging tot keloïd of overmatige littekenvorming"><span>Neiging tot keloïd / littekens</span></label>
           <label class="chk"><input type="checkbox" name="punt" value="Auto-immuunziekte"><span>Auto-immuunziekte</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Bekende allergie (pigment, latex, verdoving of kleurstof)"><span>Bekende allergie (pigment, latex, verdoving, kleurstof)</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Botox of fillers in het wenkbrauwgebied (afgelopen weken)"><span>Botox of fillers in het wenkbrauwgebied (recent)</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Gebruik van retinol / vitamine A / zuren (AHA of BHA) op het gezicht"><span>Retinol / vitamine A / zuren (AHA/BHA) op mijn gezicht</span></label>
-          <label class="chk"><input type="checkbox" name="punt" value="Eerdere permanente make-up of tattoo in de wenkbrauwen"><span>Eerdere PMU of tattoo in de wenkbrauwen</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Bekende allergie (pigment, latex, verdoving of kleurstof)"><span>Allergie (pigment, latex, verdoving)</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Botox of fillers in het wenkbrauwgebied (afgelopen weken)"><span>Recent botox / fillers bij de brows</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Gebruik van retinol / vitamine A / zuren (AHA of BHA) op het gezicht"><span>Retinol / vitamine A / zuren</span></label>
+          <label class="chk"><input type="checkbox" name="punt" value="Eerdere permanente make-up of tattoo in de wenkbrauwen"><span>Eerdere PMU / tattoo in de brows</span></label>
         </div>
-        <div class="fg"><label class="fl" for="producten">Welke crèmes of producten gebruik je op je gezicht of wenkbrauwen?</label><textarea class="ft" id="producten" name="producten" placeholder="Bijv. een nachtcrème met retinol, een serum met vitamine C, een specifiek merk..."></textarea></div>
-        <div class="fg"><label class="fl" for="medicijnen">Gebruik je medicijnen? Zo ja, welke? <span style="text-transform:none;letter-spacing:0;font-weight:400">(optioneel)</span></label><input class="fi" type="text" id="medicijnen" name="medicijnen"></div>
+        <div class="fg"><label class="fl" for="producten">Welke crèmes of producten gebruik je op je gezicht/brows?</label><textarea class="ft" id="producten" name="producten" placeholder="Bijv. nachtcrème met retinol, serum met vitamine C, een merk..."></textarea></div>
+        <div class="fg"><label class="fl" for="medicijnen">Medicijnen <span class="opt">(optioneel)</span></label><input class="fi" type="text" id="medicijnen" name="medicijnen" placeholder="Zo ja, welke?"></div>
       </div>
 
-      <div class="fsec">
-        <h2>Nog iets voor mij?</h2>
-        <div class="fg"><label class="fl" for="opmerking">Je vraag of opmerking <span style="text-transform:none;letter-spacing:0;font-weight:400">(optioneel)</span></label><textarea class="ft" id="opmerking" name="opmerking" placeholder="Bijv. je wensen, een voorkeursdatum of iets wat je wilt bespreken."></textarea></div>
-      </div>
+      <div class="fg"><label class="fl" for="opmerking">Je vraag of opmerking <span class="opt">(optioneel)</span></label><textarea class="ft" id="opmerking" name="opmerking" placeholder="Wensen, voorkeursdatum of iets wat je wilt bespreken."></textarea></div>
 
-      <label class="consent"><input type="checkbox" id="consent" required><span>Ik begrijp dat dit een vrijblijvende intake-aanvraag is en dat LiensBrows op basis hiervan beoordeelt of en wanneer een behandeling passend is. Mijn gegevens worden alleen voor deze aanvraag gebruikt. <a href="/privacy">Privacybeleid</a>.</span></label>
+      <label class="consent"><input type="checkbox" id="consent" required><span>Ik begrijp dat dit een vrijblijvende intake-aanvraag is en dat LiensBrows op basis hiervan beoordeelt of en wanneer een behandeling passend is.</span></label>
 
       <div class="form-err" id="formErr" role="alert"></div>
       <div class="form-ok" id="formOk" aria-live="polite"></div>
 
       <div class="form-actions">
-        <button type="button" class="btn btn-fill" id="sendWa">Aanvraag versturen via WhatsApp</button>
-        <button type="button" class="btn btn-ghost" id="sendMail">Aanvraag versturen via e-mail</button>
+        <button type="button" class="ib-btn primary" id="sendWa">Aanvraag versturen via WhatsApp</button>
+        <button type="button" class="ib-btn" id="sendMail">Aanvraag versturen via e-mail</button>
       </div>
     </form>
   </div>
@@ -153,54 +156,30 @@
   try{var b=new URLSearchParams(location.search).get('b');if(b){var sel=document.getElementById('behandeling');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.toLowerCase()===b.toLowerCase()){sel.selectedIndex=i;break;}}}}catch(e){}
   function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
   function build(){
-    var naam=val('naam'), tel=val('tel'), email=val('email'), beh=val('behandeling');
     var punten=[].slice.call(f.querySelectorAll('input[name="punt"]:checked')).map(function(c){return c.value;});
-    var prod=val('producten'), med=val('medicijnen'), opm=val('opmerking');
-    var L=[];
-    L.push('Intake-aanvraag — LiensBrows');
-    L.push('');
-    L.push('Naam: '+naam);
-    L.push('Telefoon: '+tel);
-    if(email) L.push('E-mail: '+email);
-    L.push('Gewenste behandeling: '+beh);
-    L.push('');
+    var email=val('email'),med=val('medicijnen'),opm=val('opmerking'),prod=val('producten');
+    var L=['Intake-aanvraag — LiensBrows','','Naam: '+val('naam'),'Telefoon: '+val('tel')];
+    if(email)L.push('E-mail: '+email);
+    L.push('Gewenste behandeling: '+val('behandeling'),'');
     L.push('Aandachtspunten: '+(punten.length?punten.join('; '):'geen aangevinkt'));
     L.push('Crèmes/producten: '+(prod||'-'));
-    if(med) L.push('Medicijnen: '+med);
-    if(opm) L.push('Opmerking: '+opm);
+    if(med)L.push('Medicijnen: '+med);
+    if(opm)L.push('Opmerking: '+opm);
     return L.join('\n');
   }
   function check(){
-    err.classList.remove('on'); err.textContent='';
-    var missing=[];
-    if(!val('naam')) missing.push('naam');
-    if(!val('tel')) missing.push('telefoon');
-    if(!val('behandeling')) missing.push('gewenste behandeling');
-    if(!document.getElementById('consent').checked) missing.push('akkoord met de intake');
-    if(missing.length){
-      err.textContent='Vul nog even in: '+missing.join(', ')+'.';
-      err.classList.add('on');
-      err.scrollIntoView({behavior:'smooth',block:'center'});
-      return false;
-    }
+    err.classList.remove('on');err.textContent='';
+    var m=[];
+    if(!val('naam'))m.push('naam');
+    if(!val('tel'))m.push('telefoon');
+    if(!val('behandeling'))m.push('behandeling');
+    if(!document.getElementById('consent').checked)m.push('akkoord');
+    if(m.length){err.textContent='Vul nog even in: '+m.join(', ')+'.';err.classList.add('on');err.scrollIntoView({behavior:'smooth',block:'center'});return false;}
     return true;
   }
-  function done(kind){
-    ok.textContent='Je aanvraag is klaargezet in '+kind+'. Druk daar op verzenden om ’m naar LiensBrows te sturen.';
-    ok.classList.add('on');
-    ok.scrollIntoView({behavior:'smooth',block:'center'});
-  }
-  document.getElementById('sendWa').addEventListener('click',function(){
-    if(!check())return;
-    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(build()),'_blank','noopener');
-    done('WhatsApp');
-  });
-  document.getElementById('sendMail').addEventListener('click',function(){
-    if(!check())return;
-    var subj='Intake-aanvraag '+val('naam')+' — '+val('behandeling');
-    window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(build());
-    done('je e-mail');
-  });
+  function done(kind){ok.textContent='Je aanvraag staat klaar in '+kind+'. Druk daar op verzenden om ’m naar LiensBrows te sturen.';ok.classList.add('on');ok.scrollIntoView({behavior:'smooth',block:'center'});}
+  document.getElementById('sendWa').addEventListener('click',function(){if(!check())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(build()),'_blank','noopener');done('WhatsApp');});
+  document.getElementById('sendMail').addEventListener('click',function(){if(!check())return;window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Intake-aanvraag '+val('naam')+' — '+val('behandeling'))+'&body='+encodeURIComponent(build());done('je e-mail');});
 })();
 </script>
 <script src="/js/consent.js" defer></script>
