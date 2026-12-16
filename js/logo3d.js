@@ -17,9 +17,14 @@
     '.lb3d img{transition:opacity .45s}.lb3d.on canvas{opacity:1}.lb3d.on img{opacity:0}';
   document.head.appendChild(css);
 
-  fetch('/images/logo-3d.bin?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
-    .then(function (buf) { targets.forEach(function (imgs) { try { mount(imgs, buf); } catch (e) {} }); })
-    .catch(function () { /* keep the normal logo */ });
+  /* Load the 3D mesh only after the page itself is done, so it never slows the first paint. */
+  function load3d() {
+    fetch('/images/logo-3d.bin?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (buf) { targets.forEach(function (imgs) { try { mount(imgs, buf); } catch (e) {} }); })
+      .catch(function () { /* keep the normal logo */ });
+  }
+  function later() { if (window.requestIdleCallback) requestIdleCallback(load3d, { timeout: 2500 }); else setTimeout(load3d, 300); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 
   function mount(imgs, buf) {
   var canvas = document.createElement('canvas');
