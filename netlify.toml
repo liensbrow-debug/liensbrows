@@ -32,7 +32,7 @@
 
 [[redirects]]
   from = "/powderbrows-den-haag/*"
-  to = "/ombre-powderbrows-den-haag/"
+  to = "/behandelingen/"
   status = 301
 [[redirects]]
   from = "/aanvraag/*"
@@ -84,3 +84,30 @@
   from = "/airbrush-spray-tan-den-haag/*"
   to = "/behandelingen/"
   status = 302
+
+# Semi-permanente make-up (powder/ombré/microblading/nano) wordt niet meer aangeboden
+[[redirects]]
+  from = "/ombre-powderbrows-den-haag/*"
+  to = "/behandelingen/"
+  status = 301
+
+[[redirects]]
+  from = "/microblading-den-haag/*"
+  to = "/behandelingen/"
+  status = 301
+
+[[redirects]]
+  from = "/nano-brows-den-haag/*"
+  to = "/behandelingen/"
+  status = 301
+
+[[redirects]]
+  from = "/verschil-powderbrows-microblading/*"
+  to = "/behandelingen/"
+  status = 301
+
+[[redirects]]
+  from = "/powderbrows-kosten/*"
+  to = "/behandelingen/"
+  status = 301
+
