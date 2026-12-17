@@ -111,3 +111,8 @@
   to = "/behandelingen/"
   status = 301
 
+# Academy (Allround Brow Artist Cursus) tijdelijk van de site (komt later terug op dezelfde URL)
+[[redirects]]
+  from = "/academy/*"
+  to = "/"
+  status = 302
