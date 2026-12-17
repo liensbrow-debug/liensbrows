@@ -78,9 +78,3 @@
   to = "/404.html"
   status = 404
   force = true
-
-# Airbrush Spray Tan tijdelijk van de site (komt later terug op dezelfde URL)
-[[redirects]]
-  from = "/airbrush-spray-tan-den-haag/*"
-  to = "/behandelingen/"
-  status = 302
