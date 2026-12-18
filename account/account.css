@@ -1,0 +1,25 @@
+/* Beauty Club klantenportaal — bouwt voort op /beheer/beheer.css (zelfde huisstijl) */
+.app.narrow{width:min(640px,100% - 24px)}
+.auth{max-width:420px;margin:6vh auto 0}
+.auth .brand{justify-content:center;width:100%;margin-bottom:1.4rem}
+.auth .brand img{height:40px}
+.seg{display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.45);margin-bottom:1.1rem}
+.seg button{flex:1;min-height:40px;border:0;background:transparent;border-radius:999px;font-size:.8rem;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#f4ece6}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.85rem;justify-self:start}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;line-height:1.45}
+.check input{width:20px;height:20px;margin-top:.1rem;flex:none;accent-color:var(--ink)}
+
+.hello{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15}
+.progress{font-size:.92rem;color:var(--muted)}
+.reward{border:1px dashed var(--accent-2);border-radius:14px;padding:1rem;background:#fff;display:grid;gap:.35rem}
+.reward .code{font-size:1.35rem;letter-spacing:.12em}
+.reward.used{opacity:.6;border-style:solid}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.45rem}
+.slots button{min-height:44px;border:1px solid var(--line2);border-radius:12px;background:#fff;cursor:pointer;font-size:.9rem}
+.slots button[aria-pressed="true"]{background:var(--ink);color:#f4ece6;border-color:var(--ink)}
+.danger{border-color:rgba(143,47,42,.3)}
+.install{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.notice{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;font-size:.88rem;color:var(--muted)}
+.item .time small{display:block;font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:.15rem;letter-spacing:0}
+a.out{text-decoration:none;display:inline-flex;align-items:center}
