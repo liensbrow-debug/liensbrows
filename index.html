@@ -460,7 +460,7 @@ section{position:relative}
 .nav.on-light .burger{background:linear-gradient(180deg,rgba(255,252,249,.88),rgba(246,238,232,.72));border-color:rgba(255,255,255,.7)}
 .burger span{width:18px;height:1.5px;background:#fff;transition:.3s}
 .nav.on-light .burger span{background:var(--ink)}
-.drawer{position:fixed;inset:0;z-index:99;background:var(--bg);padding:110px 28px 40px;display:flex;flex-direction:column;gap:.4rem;translate:0 -100%;transition:translate .5s var(--ease);visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:99;background:var(--bg);padding:110px 28px 40px;display:flex;flex-direction:column;gap:.4rem;overflow-y:auto;overscroll-behavior:contain;translate:0 -100%;transition:translate .5s var(--ease);visibility:hidden}
 .drawer.open{translate:0 0;visibility:visible}
 .drawer a{font-family:var(--serif);font-size:2rem;font-weight:300;padding:.5rem 0;border-bottom:1px solid var(--line)}
 .drawer .btn{margin-top:1.6rem;font-family:var(--sans);font-size:.8rem;border:0;padding:1.1rem}
