@@ -453,12 +453,14 @@ section{position:relative}
 .nav .btn:hover{background:#fff}
 .nav.on-light .btn{background:var(--ink);color:#f4ece6}
 .nav.on-light .btn::after{background:#f4ece6;color:var(--ink)}
+.nav-acct{display:grid;place-items:center;flex:none;width:2.15rem;height:2.15rem;border-radius:50%;color:#fff;transition:background .3s,color .3s}.nav-acct svg{width:1.05rem;height:1.05rem}.nav-acct:hover{background:rgba(255,255,255,.16)}.nav.on-light .nav-acct{color:var(--ink)}.nav.on-light .nav-acct:hover{background:rgba(70,48,27,.07)}
+@media (max-width:1100px){.nav-acct{display:none}}
 @media (max-width:1180px){.nav-links a{padding:.5rem .55rem;letter-spacing:.1em}}
 .burger{display:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 30px -16px rgba(20,10,4,.6);align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .nav.on-light .burger{background:linear-gradient(180deg,rgba(255,252,249,.88),rgba(246,238,232,.72));border-color:rgba(255,255,255,.7)}
 .burger span{width:18px;height:1.5px;background:#fff;transition:.3s}
 .nav.on-light .burger span{background:var(--ink)}
-.drawer{position:fixed;inset:0;z-index:99;background:var(--bg);padding:110px 28px 40px;display:flex;flex-direction:column;gap:.4rem;translate:0 -100%;transition:translate .5s var(--ease);visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:99;background:var(--bg);padding:110px 28px 40px;display:flex;flex-direction:column;gap:.4rem;overflow-y:auto;overscroll-behavior:contain;translate:0 -100%;transition:translate .5s var(--ease);visibility:hidden}
 .drawer.open{translate:0 0;visibility:visible}
 .drawer a{font-family:var(--serif);font-size:2rem;font-weight:300;padding:.5rem 0;border-bottom:1px solid var(--line)}
 .drawer .btn{margin-top:1.6rem;font-family:var(--sans);font-size:.8rem;border:0;padding:1.1rem}
@@ -1045,6 +1047,7 @@ picture{display:contents}
     <a href="/toestemming/" class="nv-x">Intake</a>
     <a href="#contact">Contact</a>
   </div>
+  <a href="/account/" class="nav-acct" aria-label="Mijn account" title="Mijn account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
   <a href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken.%20Welke%20dagen%20en%20tijden%20zijn%20mogelijk%3F" target="_blank" rel="noopener" class="btn btn-fill">Boek afspraak</a></div>
   <button class="burger" id="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
 </nav>
@@ -1058,6 +1061,7 @@ picture{display:contents}
   <a href="#academy">Academy</a>
   <a href="/toestemming/">Intake</a>
   <a href="#contact">Contact</a>
+  <a href="/account/">Mijn account</a>
   <a class="btn btn-fill" href="https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken.%20Welke%20dagen%20en%20tijden%20zijn%20mogelijk%3F" target="_blank" rel="noopener">Boek via WhatsApp</a>
 </div>
 
@@ -1492,7 +1496,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
         <p>Wenkbrauwen op maat in Den Haag. Subtiel, langdurig en volledig afgestemd op wie je bent.</p>
       </div>
       <div><h3>Behandelingen</h3><ul><li><a href="/behandelingen/">Alle behandelingen en prijzen</a></li><li><a href="/ombre-powderbrows-den-haag/">Powder Brows</a></li><li><a href="/microblading-den-haag/">Microblading</a></li><li><a href="/nano-brows-den-haag/">Nano Brows</a></li><li><a href="/brow-lamination-den-haag/">Brow Lamination</a></li><li><a href="/halal-brows-den-haag/">Halal Brows</a></li><li><a href="/airbrush-spray-tan-den-haag/">Spray Tan</a></li><li><a href="/brow-shape-den-haag/">Brow Shape</a></li><li><a href="/shape-tint-den-haag/">Shape + Tint</a></li></ul></div>
-      <div><h3>Ontdek</h3><ul><li><a href="#brow-match">Brow Match</a></li><li><a href="/toestemming/">Intake</a></li><li><a href="/academy/">Academy</a></li><li><a href="/resultaten/">Resultaten</a></li></ul></div>
+      <div><h3>Ontdek</h3><ul><li><a href="#brow-match">Brow Match</a></li><li><a href="/toestemming/">Intake</a></li><li><a href="/academy/">Academy</a></li><li><a href="/resultaten/">Resultaten</a></li><li><a href="/account/">Mijn account (Beauty Club)</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="mailto:liensbrow@gmail.com">liensbrow@gmail.com</a></li><li><a href="https://wa.me/31685638763" target="_blank" rel="noopener">06 8563 8763</a></li><li><a href="https://www.instagram.com/liensbrow/" target="_blank" rel="noopener">Instagram @liensbrow</a></li></ul></div>
     </div>
     <div class="f-bot">
