@@ -11,7 +11,7 @@ ul,ol{list-style:none}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-.top{position:sticky;top:12px;z-index:30;margin:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1.3rem;background:rgba(237,228,221,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.55);border-radius:999px;box-shadow:0 20px 50px -30px rgba(70,48,27,.55)}
+.top{position:sticky;top:12px;z-index:30;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1.3rem;background:rgba(237,228,221,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.55);border-radius:999px;box-shadow:0 20px 50px -30px rgba(70,48,27,.55)}
 .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--serif);letter-spacing:.2em;font-size:.85rem;text-transform:uppercase}
 .brand img{height:28px;width:auto}
 .top nav{display:flex;align-items:center;gap:1.3rem;font-size:.82rem;letter-spacing:.02em}
@@ -176,3 +176,11 @@ footer a{padding:.3rem 0;display:inline-block}
 .hero-badge span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .price-sub{font-size:.55em;color:var(--muted)}
 @media (max-width:860px){.hero-img.full{width:100%;max-width:420px}.hero-img.full img{width:100%;max-height:none}}
+
+/* Telefoon: alleen het logo-icoon in de bovenbalk, zodat menu en boekknop passen */
+@media (max-width:560px){
+  .top{padding:.35rem .4rem .35rem .8rem}
+  .brand{gap:0;flex:none}
+  .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .top nav a.btn-fill{padding:.7rem .95rem;font-size:.68rem;letter-spacing:.12em}
+}
