@@ -1,0 +1,16 @@
+{
+  "name": "LiensBrows Beauty Club",
+  "short_name": "Beauty Club",
+  "description": "Je afspraken, digitale spaarkaart en kortingscodes bij LiensBrows.",
+  "lang": "nl",
+  "id": "/account/",
+  "start_url": "/account/",
+  "scope": "/account/",
+  "display": "standalone",
+  "background_color": "#eadfd8",
+  "theme_color": "#46301b",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

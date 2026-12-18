@@ -482,8 +482,8 @@
       '<div class="row"><div class="field"><label for="bs">Tijdstappen online (min)</label><input id="bs" type="number" min="5" max="60" value="' + bs.slot_step_minutes + '"></div>' +
       '<div class="field"><label for="bl">Online minimaal vooraf (uur)</label><input id="bl" type="number" min="0" max="168" value="' + bs.min_lead_hours + '"></div>' +
       '<div class="field"><label for="bm">Online max. vooruit (dagen)</label><input id="bm" type="number" min="1" max="365" value="' + bs.max_days_ahead + '"></div></div>' +
-      '<label class="check"><input id="bo" type="checkbox" disabled' + (bs.online_booking_enabled ? ' checked' : '') + '> Online boeken door klanten</label>' +
-      '<p class="hint">Staat uit tot het klantenportaal live gaat.</p>' +
+      '<label class="check"><input id="bo" type="checkbox"' + (bs.online_booking_enabled ? ' checked' : '') + '> Klanten mogen online boeken via liensbrows.nl/account</label>' +
+      '<p class="hint">Alleen behandelingen met een duur én het vinkje “Online” zijn te boeken, binnen je openingstijden. Uit = klanten boeken via WhatsApp.</p>' +
       '<button class="btn btn-fill btn-sm" type="submit">Opslaan</button></form></div>' +
 
       '<div class="card section"><h2>Openingstijden</h2>' +
@@ -501,13 +501,14 @@
       '<button class="btn btn-ghost btn-sm" type="submit">Tijdblok toevoegen</button></form></div>' +
 
       '<div class="card section"><h2>Behandelingen</h2><p class="hint">Prijzen staan ook op de website; pas die daar ook aan als ze veranderen.</p>' +
-      '<div class="scroll"><table><thead><tr><th>Behandeling</th><th>Prijs (€)</th><th>Duur (min)</th><th>Actief</th><th>Spaart mee</th><th></th></tr></thead><tbody>' +
+      '<div class="scroll"><table><thead><tr><th>Behandeling</th><th>Prijs (€)</th><th>Duur (min)</th><th>Actief</th><th>Spaart mee</th><th>Online</th><th></th></tr></thead><tbody>' +
       tr.map(function (t) {
         return '<tr data-tr="' + esc(t.id) + '"><td>' + esc(t.name) + '<br><span class="small muted">' + esc(t.category) + '</span></td>' +
           '<td><input type="number" min="0" step="0.01" data-f="price" value="' + (t.price_cents / 100) + '" aria-label="Prijs ' + esc(t.name) + '"></td>' +
           '<td><input type="number" min="5" max="600" step="5" data-f="dur" value="' + (t.duration_minutes || '') + '" aria-label="Duur ' + esc(t.name) + '"></td>' +
           '<td><input type="checkbox" data-f="active"' + (t.active ? ' checked' : '') + ' aria-label="Actief ' + esc(t.name) + '"></td>' +
           '<td><input type="checkbox" data-f="loyal"' + (t.loyalty_eligible ? ' checked' : '') + ' aria-label="Spaart mee ' + esc(t.name) + '"></td>' +
+          '<td><input type="checkbox" data-f="online"' + (t.bookable_online ? ' checked' : '') + ' aria-label="Online te boeken ' + esc(t.name) + '"></td>' +
           '<td><button class="btn btn-ghost btn-sm" data-savetr>Opslaan</button></td></tr>';
       }).join('') + '</tbody></table></div></div>' +
 
@@ -530,7 +531,7 @@
     $('#fb').addEventListener('submit', function (ev) {
       ev.preventDefault();
       busy($('#fb button'), async function () {
-        await db.update('business_settings?id=eq.1', { buffer_minutes: +$('#bb').value, cancel_until_hours: +$('#bc').value, slot_step_minutes: +$('#bs').value, min_lead_hours: +$('#bl').value, max_days_ahead: +$('#bm').value });
+        await db.update('business_settings?id=eq.1', { buffer_minutes: +$('#bb').value, cancel_until_hours: +$('#bc').value, slot_step_minutes: +$('#bs').value, min_lead_hours: +$('#bl').value, max_days_ahead: +$('#bm').value, online_booking_enabled: $('#bo').checked });
         toast('Agenda-instellingen opgeslagen');
       });
     });
@@ -558,8 +559,10 @@
         var price = Math.round(parseFloat(row.querySelector('[data-f=price]').value.replace(',', '.')) * 100);
         var dur = row.querySelector('[data-f=dur]').value;
         if (!(price >= 0)) { toast('Ongeldige prijs.', true); return; }
+        var online = row.querySelector('[data-f=online]').checked;
+        if (online && !dur) { toast('Vul eerst een duur in; zonder duur kan een behandeling niet online geboekt worden.', true); return; }
         busy(b, async function () {
-          await db.update('treatments?id=eq.' + enc(id), { price_cents: price, duration_minutes: dur ? +dur : null, active: row.querySelector('[data-f=active]').checked, loyalty_eligible: row.querySelector('[data-f=loyal]').checked });
+          await db.update('treatments?id=eq.' + enc(id), { price_cents: price, duration_minutes: dur ? +dur : null, active: row.querySelector('[data-f=active]').checked, loyalty_eligible: row.querySelector('[data-f=loyal]').checked, bookable_online: online });
           cache.treatments = null; toast('Behandeling opgeslagen');
         });
       });
