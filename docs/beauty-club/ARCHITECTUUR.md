@@ -105,3 +105,12 @@ Instelbaar zonder code: aantal bezoeken, kortingspercentage, geldigheid, geldige
 5. Beheer: overzicht, klanten, afspraken (incl. WhatsApp), loyalty, meldingen, instellingen
 6. Tests (lijst van 18 uit de opdracht) op een **testproject**, daarna pas productie
 7. Documentatie: installatie, beheerdershandleiding, testresultaten
+
+## 9. Uitgevoerd op de database (18-12-2026)
+| Migratie | Status |
+|---|---|
+| `20261218000001_beauty_club_schema.sql` | uitgevoerd via SQL-editor; 25/25 tests geslaagd |
+| `20261218000002_seed_treatments.sql` | uitgevoerd; 13 behandelingen van de site |
+| `20261218000003_fix_encoding.sql` | uitgevoerd; herstelt é/ë die bij het plakken verkeerd overkwamen |
+
+Let op bij handmatig plakken: kopieer bestanden als UTF-8 (`LC_ALL=en_US.UTF-8 pbcopy`), anders worden letters met accenten verminkt.
