@@ -98,7 +98,7 @@ Instelbaar zonder code: aantal bezoeken, kortingspercentage, geldigheid, geldige
 7. Later voor go-live: DNS-records voor Resend, en akkoord op aangepaste privacyverklaring en CSP-wijziging.
 
 ## 8. Nog te bouwen (volgorde)
-1. ✅ Database-schema, RLS en kernfuncties (deze migratie — nog niet uitgevoerd op een database)
+1. ✅ Database-schema, RLS en kernfuncties — uitgevoerd op Supabase-project LiensBrows (EU, Ierland) op 18-12-2026; 25/25 tests geslaagd (`supabase/tests/beauty_club_test.sql`)
 2. Migratie 2: pg_cron-jobs, startdata behandelingen, standaardteksten
 3. Edge Function `send-push` + VAPID
 4. Portaal: inloggen/registreren, dashboard, spaarkaart, afspraken, beloningen, instellingen, PWA (manifest + service worker)
