@@ -227,11 +227,9 @@
   var SPAARKAART_URL = 'https://my.7stamp.com/2038';
   function spaarkaartCard() {
     var old = S.acct.stamps || 0;
-    return '<div class="card"><h2>Je spaarkaart</h2>' +
-      '<p class="small muted">Na elke afgeronde behandeling krijg je een stempel. Bij 7 stempels krijg je 20% korting op je volgende behandeling. Je spaarkaart staat in je Apple Wallet of Google Wallet.</p>' +
-      (old > 0 ? '<p class="small" style="margin-top:.6rem">Je hebt nog <strong>' + old + '</strong> ' + (old === 1 ? 'stempel' : 'stempels') + ' op je oude kaart. Laat het weten bij je volgende afspraak, dan zetten we ze over op je nieuwe kaart.</p>' : '') +
-      '<div class="actions"><a class="btn" href="' + SPAARKAART_URL + '" target="_blank" rel="noopener">Zet de spaarkaart in je Wallet</a></div>' +
-      '<p class="small muted" style="margin-top:.6rem">De spaarkaart loopt via 7Stamp. Zie onze <a href="/privacy#spaarkaart">privacyverklaring</a>.</p></div>';
+    return '<div class="card"><h2>Spaarkaart: 7 stempels = 20% korting</h2>' +
+      '<div class="actions"><a class="btn" href="' + SPAARKAART_URL + '" target="_blank" rel="noopener">Zet in je Wallet</a></div>' +
+      (old > 0 ? '<p class="small muted" style="margin-top:.6rem">Je hebt nog ' + old + ' ' + (old === 1 ? 'stempel' : 'stempels') + ' op je oude kaart: we zetten ze over bij je volgende afspraak.</p>' : '') + '</div>';
   }
 
   /* Eigen Wallet-kaart (Apple/Google) van vóór 7Stamp. Niet meer getoond sinds de spaarkaart
