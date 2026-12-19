@@ -223,11 +223,33 @@
       (ls.active ? '<div class="stamps" style="grid-template-columns:repeat(' + Math.min(n, 7) + ',1fr)" role="img" aria-label="' + have + ' van ' + n + ' stempels">' + dots + '</div>' +
         '<p class="progress">' + (left > 0 ? 'Nog <strong>' + left + '</strong> ' + (left === 1 ? 'bezoek' : 'bezoeken') + ' tot ' + ls.discount_percent + '% korting.' : 'Je kaart is vol!') + '</p>' +
         '<p class="small muted" style="margin-top:.5rem">Na elke afgeronde behandeling krijg je een stempel. Bij ' + n + ' stempels krijg je een kortingscode van ' + ls.discount_percent + '%, ' + ls.validity_days + ' dagen geldig.</p>'
-        : '<p class="muted">Het spaarprogramma staat op dit moment stil.</p>') + '</div>' +
+        : '<p class="muted">Het spaarprogramma staat op dit moment stil.</p>') + walletBlock() + '</div>' +
       '<div class="card"><h2>Volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
       '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
       installCard() + '</div>', true);
     wireInstall();
+    wireWallet();
+  }
+
+  /* Apple Wallet: de server maakt een ondertekende pas; deze werkt zichzelf daarna bij */
+  function isApple() { return /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent); }
+  function walletBlock() {
+    return '<div class="wallet"><p class="small muted">Zet je spaarkaart in Apple Wallet. Je stempels en beloningen worden daar automatisch bijgewerkt.</p>' +
+      (isApple() ? '<button class="btn btn-wallet" id="wallet" type="button">Toevoegen aan Apple Wallet</button>'
+                 : '<p class="small muted">Open deze pagina op je iPhone om de kaart toe te voegen.</p>') + '</div>';
+  }
+  function wireWallet() {
+    var b = $('#wallet');
+    if (!b) return;
+    b.onclick = function () {
+      busy(b, async function () {
+        var code = await db.rpc('wallet_issue_download');
+        if (typeof code !== 'string' || !/^[0-9a-f]{48}$/.test(code)) throw new Error('De kaart kon niet worden gemaakt. Probeer het later opnieuw.');
+        var res = await fetch('/api/wallet/download?t=' + code, { method: 'HEAD' }).catch(function () { return null; });
+        if (res && res.status === 503) throw new Error('Apple Wallet is nog niet beschikbaar. Probeer het later opnieuw.');
+        window.location.href = '/api/wallet/download?t=' + code;
+      });
+    };
   }
 
   function viewAppointments() {

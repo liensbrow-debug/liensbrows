@@ -188,7 +188,7 @@
   async function searchCustomers(q, limit) {
     var path = 'customers?select=id,full_name,phone,email,status,user_id,loyalty_accounts(stamps)&status=neq.deleted&order=full_name&limit=' + (limit || 50);
     q = cleanQ(q || '');
-    if (q) path += '&or=' + enc('(full_name.ilike.*' + q + '*,email.ilike.*' + q + '*,phone.ilike.*' + q + '*)');
+    if (q) path += '&or=' + enc('(full_name.ilike.*' + q + '*,email.ilike.*' + q + '*,phone.ilike.*' + q + '*,member_no.ilike.*' + q + '*)');
     return db.get(path);
   }
 
@@ -340,9 +340,11 @@
       db.get('rewards?select=*&customer_id=eq.' + enc(id) + '&order=issued_at.desc'),
       db.get('loyalty_transactions?select=*,appointments(starts_at,treatments(name))&customer_id=eq.' + enc(id) + '&order=created_at.desc&limit=40'),
       db.get('appointments?select=' + APPT + '&customer_id=eq.' + enc(id) + '&order=starts_at.desc&limit=60'),
-      loyalty()
+      loyalty(),
+      db.rpc('admin_wallet_status', { p_customer: id }).catch(function () { return null; })
     ]);
     var c = r[0][0];
+    var wl = r[5];
     if (!c) { render('<p class="empty">Klant niet gevonden.</p>'); return; }
     var ls = r[4], st = c.loyalty_accounts ? c.loyalty_accounts.stamps : 0, need = ls.visits_required;
     var dots = '';
@@ -351,7 +353,7 @@
     var RW = { available: ['Te gebruiken', 'ok'], redeemed: ['Gebruikt', ''], expired: ['Verlopen', 'warn'], revoked: ['Ingetrokken', 'bad'] };
 
     render('<div class="head"><div><p class="eyebrow"><a href="#/klanten">Klanten</a></p><h1>' + esc(c.full_name) + '</h1>' +
-      '<p class="sub">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'Geen contactgegevens') + ' · ' + (c.user_id ? 'heeft een account' : 'geen account') + (c.status !== 'active' ? ' · <span class="pill bad">' + esc(c.status) + '</span>' : '') + '</p></div>' +
+      '<p class="sub">' + (c.member_no ? 'Klantnr. ' + esc(c.member_no) + ' · ' : '') + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'Geen contactgegevens') + ' · ' + (c.user_id ? 'heeft een account' : 'geen account') + (c.status !== 'active' ? ' · <span class="pill bad">' + esc(c.status) + '</span>' : '') + '</p></div>' +
       '<a class="btn btn-fill" href="#/afspraak/nieuw?klant=' + esc(c.id) + '">+ Afspraak</a></div>' +
       '<div class="grid2">' +
       '<div class="card"><h2>Spaarkaart</h2><div class="stamps" style="grid-template-columns:repeat(' + Math.min(need, 10) + ',1fr)">' + dots + '</div>' +
@@ -364,7 +366,7 @@
         var s = RW[w.status] || [w.status, ''];
         return '<div class="linkrow"><span><span class="code">' + esc(w.code) + '</span><br><span class="small muted">' + w.discount_percent + '% · geldig tot ' + esc(fDate(w.expires_at)) + (w.redeemed_at ? ' · gebruikt ' + esc(fDate(w.redeemed_at)) : '') + '</span></span><span class="pill ' + s[1] + '">' + esc(s[0]) + '</span></div>';
       }).join('') + '</div>' : '<p class="empty">Nog geen beloningen.</p>') + '</div>' +
-      '</div>' +
+      '</div>' + walletCard(wl) +
       '<div class="section"><h2>Afspraken</h2><div class="list">' + (r[3].length ? r[3].map(function (a) { return apptItem(a, true); }).join('') : '<p class="empty">Nog geen afspraken.</p>') + '</div></div>' +
       '<div class="section card"><h2>Spaarhistorie</h2>' + (r[2].length ? '<div class="scroll"><table><thead><tr><th>Datum</th><th>Wat</th><th>Aantal</th><th>Toelichting</th></tr></thead><tbody>' + r[2].map(function (x) {
         return '<tr><td>' + esc(fDT(x.created_at)) + '</td><td>' + esc(TX[x.type] || x.type) + '</td><td>' + (x.delta > 0 ? '+' : '') + x.delta + '</td><td>' + esc(x.reason || (x.appointments ? (x.appointments.treatments ? x.appointments.treatments.name : '') + ' ' + fDate(x.appointments.starts_at) : '')) + '</td></tr>';
@@ -379,6 +381,16 @@
     $('#es').value = c.status === 'blocked' ? 'blocked' : 'active';
 
     bindApptActions(function () { viewCustomer(id); });
+    if ($('#wrf')) $('#wrf').onclick = function () {
+      busy($('#wrf'), async function () { await db.rpc('admin_wallet_refresh', { p_customer: id }); toast('Bijwerking naar Apple Wallet verstuurd'); viewCustomer(id); });
+    };
+    if ($('#wri')) $('#wri').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var why = $('#wrr').value.trim();
+      if (why.length < 3) { toast('Geef een reden op.', true); return; }
+      if (!confirm('De huidige Wallet-kaart van deze klant wordt ongeldig. De klant voegt daarna een nieuwe kaart toe via Mijn account. Doorgaan?')) return;
+      busy($('#wri button'), async function () { await db.rpc('admin_wallet_reissue', { p_customer: id, p_reason: why }); toast('Kaart ingetrokken; klant kan een nieuwe toevoegen'); viewCustomer(id); });
+    });
     $('#adj').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var d = parseInt($('#dl').value, 10), why = $('#rs').value.trim();
@@ -396,6 +408,20 @@
         toast('Gegevens opgeslagen'); viewCustomer(id);
       });
     });
+  }
+
+  /* Apple Wallet-status van een klant. De pas werkt zichzelf bij; deze knoppen zijn alleen voor storingen. */
+  function walletCard(w) {
+    if (!w) return '<div class="section card"><h2>Apple Wallet</h2><p class="small muted">Status kon niet worden geladen.</p></div>';
+    if (!w.has_pass) return '<div class="section card"><h2>Apple Wallet</h2><p class="small muted">Deze klant heeft nog geen Wallet-kaart. De klant voegt die zelf toe via Mijn account.</p></div>';
+    return '<div class="section card"><h2>Apple Wallet</h2>' +
+      '<p class="small">Kaart gemaakt ' + esc(fDate(w.created_at)) + ' · laatst bijgewerkt ' + esc(fDT(w.updated_at)) + ' · op ' + w.devices + ' ' + (w.devices === 1 ? 'toestel' : 'toestellen') + '</p>' +
+      '<p class="small muted">Stempels en beloningen worden automatisch naar de kaart gestuurd.</p>' +
+      '<div class="actions"><button class="btn btn-ghost btn-sm" id="wrf" type="button">Opnieuw naar toestel sturen</button></div>' +
+      '<form id="wri" class="section" novalidate style="margin-top:1rem"><h3>Kaart intrekken en opnieuw uitgeven</h3>' +
+      '<p class="small muted">Bijvoorbeeld bij een verloren telefoon. De oude kaart werkt daarna niet meer.</p>' +
+      '<div class="field"><label for="wrr">Reden (verplicht)</label><input id="wrr" type="text" maxlength="200"></div>' +
+      '<button class="btn btn-bad btn-sm" type="submit">Kaart intrekken</button></form></div>';
   }
 
   /* ---------- Gastafspraak koppelen ---------- */

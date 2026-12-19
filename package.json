@@ -1,0 +1,9 @@
+{
+  "name": "liensbrows-site",
+  "private": true,
+  "description": "Statische site; dependencies alleen voor Netlify Functions (Apple Wallet-pas ondertekenen).",
+  "type": "module",
+  "dependencies": {
+    "node-forge": "^1.3.1"
+  }
+}
