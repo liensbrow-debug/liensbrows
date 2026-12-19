@@ -10,7 +10,7 @@
 //  POST        /api/wallet/v1/log
 //
 // Geheimen (alleen als Netlify-omgevingsvariabelen, nooit in code):
-//  WALLET_PASS_TYPE_ID   bv. pass.nl.liensbrows.beautyclub
+//  WALLET_PASS_TYPE_ID   bv. pass.nl.dlfaesthetics.beautyclub
 //  WALLET_TEAM_ID        Apple Team ID (10 tekens)
 //  WALLET_CERT           Pass Type ID-certificaat (PEM, of alleen de base64-regels)
 //  WALLET_KEY            bijbehorende privésleutel (PEM, of alleen de base64-regels)

@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import forge from 'node-forge';
 import { IMAGES } from './assets.mjs';
 
-export const SITE = 'https://liensbrows.nl';
+export const SITE = 'https://dlfaesthetics.nl';
 
 // Huisstijl (huidige kleuren): ivoor met diep bruin, champagne-accent voor labels.
 const COLORS = {
@@ -76,7 +76,7 @@ export function buildPassJson(d, { passTypeId, teamId, webServiceURL }) {
         { key: 'saved', label: 'Totaal verzamelde stempels', value: String(d.lifetime_stamps | 0) },
         { key: 'terms', label: 'Voorwaarden', value: String(d.terms || '') },
         { key: 'account', label: 'Mijn account', value: `${SITE}/account/`,
-          attributedValue: `<a href="${SITE}/account/">liensbrows.nl/account</a>` },
+          attributedValue: `<a href="${SITE}/account/">dlfaesthetics.nl/account</a>` },
         { key: 'contact', label: 'Afspraak maken', value: 'WhatsApp 06 8563 8763',
           attributedValue: '<a href="https://wa.me/31685638763">WhatsApp 06 8563 8763</a>' },
         { key: 'privacy', label: 'Privacy', value: `${SITE}/privacy` },

@@ -12,7 +12,7 @@ import { googleConfig, upsertObject, saveUrl } from '../lib/wallet/google.mjs';
 
 export const config = { path: '/api/gwallet/*' };
 
-const SITE = 'https://liensbrows.nl';
+const SITE = 'https://dlfaesthetics.nl';
 const SUPA = 'https://amyvbsszrlrvhajemrzd.supabase.co';
 const SUPA_KEY = 'sb_publishable_ieW4DP6mkAwHT8KJUk-B4w_9rwUhMHH'; // publieke sleutel; rechten zitten in de database
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
