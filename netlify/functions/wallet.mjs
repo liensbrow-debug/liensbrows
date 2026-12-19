@@ -135,6 +135,11 @@ export default async (req) => {
   const cfg = walletConfig(host);
 
   try {
+    // ---- beschikbaarheid voor het klantportaal (204 = ingesteld) ----
+    if (parts[0] === 'status' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response(null, { status: cfg ? 204 : 503, headers: { 'Cache-Control': 'no-store' } });
+    }
+
     // ---- pas downloaden vanuit het klantportaal ----
     if (parts[0] === 'download' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!cfg) return json(503, { error: 'wallet_niet_ingesteld' });

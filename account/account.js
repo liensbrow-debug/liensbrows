@@ -234,8 +234,8 @@
   /* Wallet-kaart: Apple Wallet op iPhone, Google Wallet op Android. De server maakt de kaart;
      daarna werkt die zichzelf bij na elke stempel of beloning. */
   var WALLETS = {
-    apple: { label: 'Toevoegen aan Apple Wallet', url: '/api/wallet/download?t=', cls: 'btn-wallet' },
-    google: { label: 'Toevoegen aan Google Wallet', url: '/api/gwallet/save?t=', cls: 'btn-wallet btn-gwallet' }
+    apple: { label: 'Toevoegen aan Apple Wallet', url: '/api/wallet/download?t=', status: '/api/wallet/status', cls: 'btn-wallet' },
+    google: { label: 'Toevoegen aan Google Wallet', url: '/api/gwallet/save?t=', status: '/api/gwallet/status', cls: 'btn-wallet btn-gwallet' }
   };
   function deviceWallet() {
     var ua = navigator.userAgent;
@@ -255,7 +255,8 @@
     var w = b ? WALLETS[b.getAttribute('data-w')] : null;
     if (!w) { box.hidden = false; return; }
     // Alleen tonen als die Wallet op de server is ingesteld
-    fetch(w.url.split('?')[0], { method: 'HEAD' }).then(function (r) { if (r.status === 204) box.hidden = false; }).catch(function () {});
+    // (eigen status-adres: Netlify geeft een HEAD-verzoek als GET door aan de functie)
+    fetch(w.status, { cache: 'no-store' }).then(function (r) { if (r.status === 204) box.hidden = false; }).catch(function () {});
     b.onclick = function () {
       busy(b, async function () {
         var code = await db.rpc('wallet_issue_download');

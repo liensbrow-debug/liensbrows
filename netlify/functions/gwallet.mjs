@@ -32,6 +32,11 @@ export default async (req) => {
   const action = url.pathname.replace(/^\/api\/gwallet\/?/, '').split('/')[0];
   const cfg = googleConfig();
   try {
+    // beschikbaarheid voor het klantportaal (204 = ingesteld)
+    if (action === 'status' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response(null, { status: cfg ? 204 : 503, headers: { 'Cache-Control': 'no-store' } });
+    }
+
     if (action === 'save' && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!cfg) return json(503, { error: 'google_wallet_niet_ingesteld' });
       if (req.method === 'HEAD') return new Response(null, { status: 204 });
