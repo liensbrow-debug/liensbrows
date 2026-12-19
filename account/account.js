@@ -225,13 +225,56 @@
       ? '<a class="btn ' + (cls || 'btn-fill') + '" href="#/boeken">Afspraak maken</a>'
       : '<a class="btn ' + (cls || 'btn-fill') + '" href="' + WA + '" target="_blank" rel="noopener">Afspraak maken via WhatsApp</a>';
   }
-  function apptItem(a, withCancel) {
+  function apptItem(a, withCancel, withHist) {
     var canCancel = withCancel && S.bs.online_booking_enabled && a.status === 'booked' &&
       new Date(a.starts_at).getTime() - Date.now() > (S.bs.cancel_until_hours || 24) * 3600000;
     return '<div class="item"><div class="time">' + esc(fTime(a.starts_at)) + '<small>' + esc(fDate(a.starts_at)) + '</small></div>' +
       '<div><div class="who">' + esc(a.treatments ? a.treatments.name : 'Behandeling') + '</div><div class="what">' + esc(fDay(a.starts_at)) + ' · ' + euro(a.price_cents) + '</div></div>' +
-      '<div>' + pill(a.status) + '</div>' +
+      '<div>' + pill(a.status) + '</div>' + (withHist ? rebookBtn(a) : '') +
       (canCancel ? '<div class="acts"><button class="btn btn-bad btn-sm" data-cancel="' + esc(a.id) + '">Annuleren</button></div>' : '') + '</div>';
+  }
+
+  /* WhatsApp met een bericht dat al is ingevuld */
+  function waText(t) { return WA + '?text=' + encodeURIComponent(t); }
+  function tName(a) { return a.treatments ? a.treatments.name : 'een behandeling'; }
+
+  /* Agenda-bestand (.ics): werkt met de agenda van iPhone, Android en Outlook. Met herinnering een dag vooraf. */
+  function icsHref(a) {
+    function z(iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DLF Aesthetics//Beauty Club//NL', 'BEGIN:VEVENT',
+      'UID:' + a.id + '@dlfaesthetics.nl', 'DTSTAMP:' + z(new Date().toISOString()),
+      'DTSTART:' + z(a.starts_at), 'DTEND:' + z(a.ends_at),
+      'SUMMARY:DLF Aesthetics: ' + tName(a).replace(/[,;\\]/g, ' '),
+      'LOCATION:DLF Aesthetics\\, Den Haag', 'DESCRIPTION:Verzetten of vragen? WhatsApp ' + WA,
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Morgen: afspraak bij DLF Aesthetics', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  }
+
+  /* Knoppen bij een geplande afspraak */
+  function nextActions(a) {
+    var when = fDay(a.starts_at) + ' om ' + fTime(a.starts_at);
+    return '<div class="actions">' +
+      '<a class="btn btn-fill btn-sm" href="' + icsHref(a) + '" download="afspraak-dlf-aesthetics.ics">Zet in agenda</a>' +
+      '<a class="btn btn-ghost btn-sm" href="/toestemming/">Intake invullen</a>' +
+      '<a class="btn btn-ghost btn-sm" href="' + waText('Hoi! Ik wil graag mijn afspraak voor ' + tName(a) + ' op ' + when + ' verzetten.') + '" target="_blank" rel="noopener">Verzetten</a>' +
+      '</div>';
+  }
+
+  /* Geen afspraak gepland: laatste behandeling aanbieden om opnieuw te boeken */
+  function lastRebook() {
+    var last = S.appts.filter(function (a) { return a.status === 'completed' && a.treatments; })[0];
+    if (!last || S.bs.online_booking_enabled) return '';
+    return '<p class="small muted" style="margin-top:.4rem">Laatst: ' + esc(last.treatments.name) + ' op ' + esc(fDate(last.starts_at)) + '.</p>' +
+      '<div class="actions"><a class="btn btn-fill" href="' + waText('Hoi! Ik wil graag opnieuw een afspraak maken voor ' + last.treatments.name + '.') + '" target="_blank" rel="noopener">Opnieuw boeken</a></div>';
+  }
+
+  /* Eerdere behandeling opnieuw boeken: één tik, WhatsApp met de behandeling al ingevuld */
+  function rebookBtn(a) {
+    if (a.status !== 'completed' || !a.treatments) return '';
+    return S.bs.online_booking_enabled
+      ? '<div class="acts"><a class="btn btn-ghost btn-sm" href="#/boeken">Opnieuw boeken</a></div>'
+      : '<div class="acts"><a class="btn btn-ghost btn-sm" href="' + waText('Hoi! Ik wil graag opnieuw een afspraak maken voor ' + a.treatments.name + '.') + '" target="_blank" rel="noopener">Opnieuw boeken</a></div>';
   }
 
   function viewHome() {
@@ -241,8 +284,9 @@
     var up = upcoming();
     render('<p class="eyebrow">Beauty Club</p><p class="hello">Hoi ' + esc(S.me.full_name.split(' ')[0]) + '</p>' +
       '<div class="stack section" style="margin-top:1.2rem">' +
-      '<div class="card next"><h2>Je volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
-      '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
+      '<div class="card next"><h2>Je volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' + nextActions(up[0]) +
+        (up.length > 1 ? '<p class="small" style="margin-top:.8rem"><a href="#/afspraken">Alle afspraken (' + up.length + ')</a></p>' : '')
+        : '<p class="empty">Je hebt nog geen afspraak gepland.</p>' + lastRebook() + '<div class="actions">' + bookBtn(lastRebook() ? 'btn-ghost' : '') + '</div>') + '</div>' +
       (avail.length ? avail.map(function (r) {
         return '<div class="reward"><p class="eyebrow" style="margin:0">Jouw beloning</p><p class="hello" style="font-size:1.5rem">' + r.discount_percent + '% korting</p>' +
           '<p class="code" aria-label="Kortingscode">' + esc(r.code) + '</p><p class="small muted">Laat deze code zien bij je volgende afspraak. Geldig tot ' + esc(fDate(r.expires_at)) + '.</p>' +
@@ -259,7 +303,7 @@
   function spaarkaartCard() {
     var old = S.acct.stamps || 0;
     return '<div class="card"><h2>Spaarkaart: 7 stempels = 20% korting</h2>' +
-      '<div class="actions"><a class="btn" href="' + SPAARKAART_URL + '" target="_blank" rel="noopener">Zet in je Wallet</a></div>' +
+      '<div class="actions"><a class="btn btn-ghost" href="' + SPAARKAART_URL + '" target="_blank" rel="noopener">Zet in je Wallet</a></div>' +
       (old > 0 ? '<p class="small muted" style="margin-top:.6rem">Je hebt nog ' + old + ' ' + (old === 1 ? 'stempel' : 'stempels') + ' op je oude kaart: we zetten ze over bij je volgende afspraak.</p>' : '') + '</div>';
   }
 
@@ -303,9 +347,9 @@
     var up = upcoming(), upIds = up.map(function (a) { return a.id; });
     var past = S.appts.filter(function (a) { return upIds.indexOf(a.id) < 0; });
     render('<div class="head"><div><p class="eyebrow">Beauty Club</p><h1>Afspraken</h1></div>' + bookBtn('btn-fill btn-sm') + '</div>' +
-      '<div class="card"><h2>Gepland</h2>' + (up.length ? '<div class="list">' + up.map(function (a) { return apptItem(a, true); }).join('') + '</div>' : '<p class="empty">Geen geplande afspraken.</p>') +
-      (up.length && !S.bs.online_booking_enabled ? '<p class="small muted" style="margin-top:.8rem">Wil je verzetten of annuleren? <a href="' + WA + '" target="_blank" rel="noopener">Stuur een WhatsApp-bericht</a>.</p>' : '') + '</div>' +
-      '<div class="card section"><h2>Geschiedenis</h2>' + (past.length ? '<div class="list">' + past.map(function (a) { return apptItem(a, false); }).join('') + '</div>' : '<p class="empty">Nog geen eerdere afspraken.</p>') + '</div>' +
+      '<div class="card"><h2>Gepland</h2>' + (up.length ? '<div class="list">' + up.map(function (a) { return apptItem(a, true) + '<div style="margin:-.2rem 0 .6rem">' + nextActions(a) + '</div>'; }).join('') + '</div>' : '<p class="empty">Geen geplande afspraken.</p>') +
+      (up.length && !S.bs.online_booking_enabled ? '<p class="small muted" style="margin-top:.8rem">Annuleren? <a href="' + WA + '" target="_blank" rel="noopener">Stuur een WhatsApp-bericht</a>.</p>' : '') + '</div>' +
+      '<div class="card section"><h2>Geschiedenis</h2>' + (past.length ? '<div class="list">' + past.map(function (a) { return apptItem(a, false, true); }).join('') + '</div>' : '<p class="empty">Nog geen eerdere afspraken.</p>') + '</div>' +
       (S.rewards.length ? '<div class="card section"><h2>Kortingscodes</h2><div class="stack">' + S.rewards.map(function (r) {
         var st = r.status === 'available' && new Date(r.expires_at).getTime() <= Date.now() ? 'expired' : r.status;
         var lbl = { available: 'Te gebruiken tot ' + fDate(r.expires_at), redeemed: 'Gebruikt op ' + (r.redeemed_at ? fDate(r.redeemed_at) : ''), expired: 'Verlopen', revoked: 'Ingetrokken' }[st];
