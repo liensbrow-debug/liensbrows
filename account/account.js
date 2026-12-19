@@ -75,7 +75,7 @@
         '<button class="linkbtn" type="button" data-mode="in">Terug naar inloggen</button></form>'
     };
     render('<div class="auth"><div class="card">' +
-      '<a class="brand" href="/" aria-label="Naar de website"><img src="/images/logo-mark-brown.png?v=3" alt="DLF Aesthetics" width="455" height="330"></a>' +
+      '<a class="brand" href="/" aria-label="Naar de website"><img src="/images/logo-mark-brown.png?v=6" alt="DLF Aesthetics" width="455" height="330"></a>' +
       '<p class="eyebrow">Beauty Club</p><h1>' + (mode === 'up' ? 'Word lid' : mode === 'reset' ? 'Wachtwoord vergeten' : 'Mijn account') + '</h1>' +
       '<p class="sub" style="margin-bottom:1.2rem">Je afspraken, je digitale spaarkaart en je kortingscodes op één plek.</p>' +
       (note ? '<p class="notice" role="status" style="margin-bottom:1rem">' + esc(note) + '</p>' : '') +

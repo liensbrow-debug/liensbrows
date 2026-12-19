@@ -3,7 +3,7 @@
    Supabase-verzoeken worden NOOIT gecachet. */
 var CACHE = 'beauty-club-v1';
 var SHELL = ['/account/', '/account/account.css?v=1', '/account/account.js?v=1', '/js/supa.js?v=2',
-             '/beheer/beheer.css?v=2', '/css/fonts.css', '/images/logo-mark-brown.png?v=3',
+             '/beheer/beheer.css?v=2', '/css/fonts.css', '/images/logo-mark-brown.png?v=6',
              '/fonts/fraunces-opsz-normal.woff2', '/fonts/inter-wght-normal.woff2'];
 
 self.addEventListener('install', function (e) {

@@ -35,7 +35,7 @@
   }
 
   /* ---- Logo vooraf laden voor de PDF ---- */
-  var logoImg = new Image(); logoImg.src = '/images/logo-mark-brown.png?v=3';
+  var logoImg = new Image(); logoImg.src = '/images/logo-mark-brown.png?v=6';
 
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   function vandaag() { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear(); }

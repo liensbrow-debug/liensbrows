@@ -123,7 +123,7 @@
   /* ---------- inloggen ---------- */
   function showLogin(msg) {
     bar.hidden = true;
-    render('<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=3" alt="" width="455" height="330"></a>' +
+    render('<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=6" alt="" width="455" height="330"></a>' +
       '<p class="eyebrow">Beauty Club</p><h1>Beheer</h1><p class="sub">Alleen voor DLF Aesthetics.</p>' +
       '<form id="f" class="section" novalidate>' +
       '<div class="field"><label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required></div>' +
