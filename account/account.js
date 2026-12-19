@@ -223,11 +223,46 @@
       (ls.active ? '<div class="stamps" style="grid-template-columns:repeat(' + Math.min(n, 7) + ',1fr)" role="img" aria-label="' + have + ' van ' + n + ' stempels">' + dots + '</div>' +
         '<p class="progress">' + (left > 0 ? 'Nog <strong>' + left + '</strong> ' + (left === 1 ? 'bezoek' : 'bezoeken') + ' tot ' + ls.discount_percent + '% korting.' : 'Je kaart is vol!') + '</p>' +
         '<p class="small muted" style="margin-top:.5rem">Na elke afgeronde behandeling krijg je een stempel. Bij ' + n + ' stempels krijg je een kortingscode van ' + ls.discount_percent + '%, ' + ls.validity_days + ' dagen geldig.</p>'
-        : '<p class="muted">Het spaarprogramma staat op dit moment stil.</p>') + '</div>' +
+        : '<p class="muted">Het spaarprogramma staat op dit moment stil.</p>') + walletBlock() + '</div>' +
       '<div class="card"><h2>Volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
       '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
       installCard() + '</div>', true);
     wireInstall();
+    wireWallet();
+  }
+
+  /* Wallet-kaart: Apple Wallet op iPhone, Google Wallet op Android. De server maakt de kaart;
+     daarna werkt die zichzelf bij na elke stempel of beloning. */
+  var WALLETS = {
+    apple: { label: 'Toevoegen aan Apple Wallet', url: '/api/wallet/download?t=', cls: 'btn-wallet' },
+    google: { label: 'Toevoegen aan Google Wallet', url: '/api/gwallet/save?t=', cls: 'btn-wallet btn-gwallet' }
+  };
+  function deviceWallet() {
+    var ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return 'google';
+    if (/iPhone|iPad|iPod|Macintosh/.test(ua)) return 'apple';
+    return null;
+  }
+  function walletBlock() {
+    var w = deviceWallet();
+    return '<div class="wallet" id="walletbox" hidden><p class="small muted">Zet je spaarkaart in je telefoon. Je stempels en beloningen worden daar automatisch bijgewerkt.</p>' +
+      (w ? '<button class="btn ' + WALLETS[w].cls + '" id="wallet" type="button" data-w="' + w + '">' + WALLETS[w].label + '</button>'
+         : '<p class="small muted">Open deze pagina op je telefoon om de kaart toe te voegen.</p>') + '</div>';
+  }
+  function wireWallet() {
+    var box = $('#walletbox'), b = $('#wallet');
+    if (!box) return;
+    var w = b ? WALLETS[b.getAttribute('data-w')] : null;
+    if (!w) { box.hidden = false; return; }
+    // Alleen tonen als die Wallet op de server is ingesteld
+    fetch(w.url.split('?')[0], { method: 'HEAD' }).then(function (r) { if (r.status === 204) box.hidden = false; }).catch(function () {});
+    b.onclick = function () {
+      busy(b, async function () {
+        var code = await db.rpc('wallet_issue_download');
+        if (typeof code !== 'string' || !/^[0-9a-f]{48}$/.test(code)) throw new Error('De kaart kon niet worden gemaakt. Probeer het later opnieuw.');
+        window.location.href = w.url + code;
+      });
+    };
   }
 
   function viewAppointments() {
