@@ -49,6 +49,41 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Oude naam / .com / www -> hoofddomein dlfaesthetics.nl (301, behoudt het pad)
+[[redirects]]
+  from = "https://liensbrows.nl/*"
+  to = "https://dlfaesthetics.nl/:splat"
+  status = 301
+  force = true
+
+# Oude naam / .com / www -> hoofddomein dlfaesthetics.nl (301, behoudt het pad)
+[[redirects]]
+  from = "https://www.liensbrows.nl/*"
+  to = "https://dlfaesthetics.nl/:splat"
+  status = 301
+  force = true
+
+# Oude naam / .com / www -> hoofddomein dlfaesthetics.nl (301, behoudt het pad)
+[[redirects]]
+  from = "https://dlfaesthetics.com/*"
+  to = "https://dlfaesthetics.nl/:splat"
+  status = 301
+  force = true
+
+# Oude naam / .com / www -> hoofddomein dlfaesthetics.nl (301, behoudt het pad)
+[[redirects]]
+  from = "https://www.dlfaesthetics.com/*"
+  to = "https://dlfaesthetics.nl/:splat"
+  status = 301
+  force = true
+
+# Oude naam / .com / www -> hoofddomein dlfaesthetics.nl (301, behoudt het pad)
+[[redirects]]
+  from = "https://www.dlfaesthetics.nl/*"
+  to = "https://dlfaesthetics.nl/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/powderbrows-den-haag/*"
   to = "/ombre-powderbrows-den-haag/"
