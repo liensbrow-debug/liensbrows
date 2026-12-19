@@ -785,13 +785,9 @@ a.rvw-card{text-decoration:none}
 .cta .meta{font-size:.84rem;margin:1.6rem auto 0}
 .cta .meta a{text-decoration:underline;text-underline-offset:3px}
 .cta-in{position:relative;display:grid;justify-items:center;gap:1rem}
-.spaar{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px);border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line)}
-.spaar-txt{display:grid;gap:1rem}
-.spaar-note{color:var(--muted);font-size:.95rem;font-weight:300;max-width:52ch}
-.spaar-cta{display:grid;gap:.9rem;justify-items:start}
-.spaar-meta{font-size:.82rem;color:var(--muted)}
-.spaar-meta a{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.spaar{grid-template-columns:1fr}.spaar-cta .btn{width:100%;white-space:normal;text-align:center}}
+.spaar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:clamp(22px,3vw,36px) clamp(22px,4vw,48px);border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line)}
+.spaar .h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+@media (max-width:760px){.spaar .btn{width:100%}}
 
 /* ===== CONTACT ===== */
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px)}
@@ -1451,16 +1447,8 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
 <!-- SPAARKAART (7Stamp, in Apple Wallet en Google Wallet) -->
 <section class="sec" style="padding-top:0" id="spaarkaart">
   <div class="wrap spaar rv">
-    <div class="spaar-txt">
-      <span class="eyebrow">Beauty Club spaarkaart</span>
-      <h2 class="h2">Spaar voor <em>20% korting</em></h2>
-      <p class="lead">Na elke afgeronde behandeling krijg je een stempel. Bij 7 stempels krijg je 20% korting op je volgende behandeling.</p>
-      <p class="spaar-note">Je zet de kaart in een paar seconden in Apple Wallet of Google Wallet. Geen app nodig en gratis.</p>
-    </div>
-    <div class="spaar-cta">
-      <a class="btn btn-fill" href="https://my.7stamp.com/2038" target="_blank" rel="noopener">Zet de spaarkaart in je Wallet</a>
-      <p class="spaar-meta">De spaarkaart loopt via 7Stamp. Lees meer in onze <a href="/privacy#spaarkaart">privacyverklaring</a>.</p>
-    </div>
+    <h2 class="h2">Spaarkaart: 7 stempels = <em>20% korting</em></h2>
+    <a class="btn btn-fill" href="https://my.7stamp.com/2038" target="_blank" rel="noopener">Zet in je Wallet</a>
   </div>
 </section>
 
