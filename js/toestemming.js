@@ -35,7 +35,7 @@
   }
 
   /* ---- Logo vooraf laden voor de PDF ---- */
-  var logoImg = new Image(); logoImg.src = '/images/logo-mark-brown.png?v=3';
+  var logoImg = new Image(); logoImg.src = '/images/logo-mark-brown.png?v=6';
 
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   function vandaag() { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear(); }
@@ -82,7 +82,7 @@
     fill(cream); doc.rect(0, 0, W, 34, 'F');
     if (logoImg && logoImg.complete && logoImg.naturalWidth) { try { doc.addImage(logoImg, 'PNG', M, 10.4, 13, 9.3); } catch (e) {} }
     font('times', 'normal'); color(brown); size(17);
-    doc.text('LIENSBROWS', M + 18, 18, { charSpace: 0.7 });
+    doc.text('DLF AESTHETICS', M + 18, 18, { charSpace: 0.7 });
     font('helvetica', 'normal'); color(gold); size(6.4);
     doc.text('BROW STUDIO  ·  DEN HAAG', M + 18.6, 23, { charSpace: 1.1 });
     color(muted); size(7);
@@ -198,7 +198,7 @@
     /* ---- Footer ---- */
     stroke(line); doc.setLineWidth(0.3); doc.line(M, H - 18, W - M, H - 18);
     font('helvetica', 'normal'); color(muted); size(7.3);
-    doc.text('LiensBrows Brow Studio  ·  Den Haag  ·  liensbrows.nl', W / 2, H - 13, { align: 'center', charSpace: 0.3 });
+    doc.text('DLF Aesthetics Brow Studio  ·  Den Haag  ·  dlfaesthetics.nl', W / 2, H - 13, { align: 'center', charSpace: 0.3 });
     return doc;
   }
 
@@ -229,7 +229,7 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ naam: d.naam, behandeling: d.behandeling, email: d.email, samenvatting: sv, pdfBase64: pdfBase64 })
     }).then(function (res) {
-      if (res.ok) { showOk('Bedankt! Je ondertekende formulier is naar LiensBrows verstuurd.'); f.reset(); if (sig) sig.clear(); return; }
+      if (res.ok) { showOk('Bedankt! Je ondertekende formulier is naar DLF Aesthetics verstuurd.'); f.reset(); if (sig) sig.clear(); return; }
       return res.json().catch(function () { return {}; }).then(function () { fallback(doc, d, sv); });
     }).catch(function () { fallback(doc, d, sv); })
       .then(function () { btn.disabled = false; btn.textContent = orig; });
@@ -237,8 +237,8 @@
 
   function fallback(doc, d, sv) {
     doc.save('Toestemmingsformulier - ' + (d.naam || 'klant') + '.pdf');
-    var body = encodeURIComponent('Hallo LiensBrows,\n\nIn de bijlage mijn ondertekende toestemmingsformulier (zojuist gedownload — voeg het bestand toe als bijlage).\n\n' + sv);
-    window.location.href = 'mailto:liensbrow@gmail.com?subject=' + encodeURIComponent('Toestemmingsformulier ' + d.naam) + '&body=' + body;
+    var body = encodeURIComponent('Hallo DLF Aesthetics,\n\nIn de bijlage mijn ondertekende toestemmingsformulier (zojuist gedownload — voeg het bestand toe als bijlage).\n\n' + sv);
+    window.location.href = 'mailto:dlfaestheticss@gmail.com?subject=' + encodeURIComponent('Toestemmingsformulier ' + d.naam) + '&body=' + body;
     showOk('Je ondertekende PDF is gedownload. Voeg ’m toe als bijlage in de e-mail die opent, en verstuur.');
   }
 })();

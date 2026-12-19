@@ -1,4 +1,4 @@
-/* LiensBrows Beheer — agenda, klanten, spaarkaart, codes en instellingen.
+/* DLF Aesthetics Beheer — agenda, klanten, spaarkaart, codes en instellingen.
    Alle regels (wie mag wat, stempels, dubbele boekingen) worden in de database
    afgedwongen; deze pagina is alleen de bediening. */
 (function () {
@@ -123,8 +123,8 @@
   /* ---------- inloggen ---------- */
   function showLogin(msg) {
     bar.hidden = true;
-    render('<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=3" alt="" width="455" height="330"></a>' +
-      '<p class="eyebrow">Beauty Club</p><h1>Beheer</h1><p class="sub">Alleen voor Liens Brows.</p>' +
+    render('<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=6" alt="" width="455" height="330"></a>' +
+      '<p class="eyebrow">Beauty Club</p><h1>Beheer</h1><p class="sub">Alleen voor DLF Aesthetics.</p>' +
       '<form id="f" class="section" novalidate>' +
       '<div class="field"><label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required></div>' +
       '<div class="field"><label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required></div>' +
@@ -482,7 +482,7 @@
       '<div class="row"><div class="field"><label for="bs">Tijdstappen online (min)</label><input id="bs" type="number" min="5" max="60" value="' + bs.slot_step_minutes + '"></div>' +
       '<div class="field"><label for="bl">Online minimaal vooraf (uur)</label><input id="bl" type="number" min="0" max="168" value="' + bs.min_lead_hours + '"></div>' +
       '<div class="field"><label for="bm">Online max. vooruit (dagen)</label><input id="bm" type="number" min="1" max="365" value="' + bs.max_days_ahead + '"></div></div>' +
-      '<label class="check"><input id="bo" type="checkbox"' + (bs.online_booking_enabled ? ' checked' : '') + '> Klanten mogen online boeken via liensbrows.nl/account</label>' +
+      '<label class="check"><input id="bo" type="checkbox"' + (bs.online_booking_enabled ? ' checked' : '') + '> Klanten mogen online boeken via dlfaesthetics.nl/account</label>' +
       '<p class="hint">Alleen behandelingen met een duur én het vinkje “Online” zijn te boeken, binnen je openingstijden. Uit = klanten boeken via WhatsApp.</p>' +
       '<button class="btn btn-fill btn-sm" type="submit">Opslaan</button></form></div>' +
 

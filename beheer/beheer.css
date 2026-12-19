@@ -1,4 +1,4 @@
-/* LiensBrows Beheer — zelfde huisstijl als de website (kleuren, Fraunces + Inter, glazen menubalk) */
+/* DLF Aesthetics Beheer — zelfde huisstijl als de website (kleuren, Fraunces + Inter, glazen menubalk) */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{--ink:#46301b;--muted:#6a5240;--accent:#7a5436;--accent-2:#a37a58;--blush:#d9bfae;--bg:#eadfd8;--surface:#f4ece6;--ivory:#fbf7f3;--line:rgba(70,48,27,.14);--line2:rgba(122,84,54,.30);--ok:#3f6b4a;--warn:#9a5a1c;--bad:#8f2f2a;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--r:16px}
 html{-webkit-text-size-adjust:100%}
