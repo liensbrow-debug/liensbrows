@@ -412,10 +412,10 @@
 
   /* Apple Wallet-status van een klant. De pas werkt zichzelf bij; deze knoppen zijn alleen voor storingen. */
   function walletCard(w) {
-    if (!w) return '<div class="section card"><h2>Apple Wallet</h2><p class="small muted">Status kon niet worden geladen.</p></div>';
-    if (!w.has_pass) return '<div class="section card"><h2>Apple Wallet</h2><p class="small muted">Deze klant heeft nog geen Wallet-kaart. De klant voegt die zelf toe via Mijn account.</p></div>';
-    return '<div class="section card"><h2>Apple Wallet</h2>' +
-      '<p class="small">Kaart gemaakt ' + esc(fDate(w.created_at)) + ' · laatst bijgewerkt ' + esc(fDT(w.updated_at)) + ' · op ' + w.devices + ' ' + (w.devices === 1 ? 'toestel' : 'toestellen') + '</p>' +
+    if (!w) return '<div class="section card"><h2>Wallet-kaart</h2><p class="small muted">Status kon niet worden geladen.</p></div>';
+    if (!w.has_pass) return '<div class="section card"><h2>Wallet-kaart</h2><p class="small muted">Deze klant heeft nog geen Wallet-kaart. De klant voegt die zelf toe via Mijn account.</p></div>';
+    return '<div class="section card"><h2>Wallet-kaart</h2>' +
+      '<p class="small">Kaart gemaakt ' + esc(fDate(w.created_at)) + ' · laatst bijgewerkt ' + esc(fDT(w.updated_at)) + ' · Apple Wallet: ' + w.devices + ' ' + (w.devices === 1 ? 'toestel' : 'toestellen') + ' · Google Wallet: ' + (w.google ? 'ja' : 'nee') + '</p>' +
       '<p class="small muted">Stempels en beloningen worden automatisch naar de kaart gestuurd.</p>' +
       '<div class="actions"><button class="btn btn-ghost btn-sm" id="wrf" type="button">Opnieuw naar toestel sturen</button></div>' +
       '<form id="wri" class="section" novalidate style="margin-top:1rem"><h3>Kaart intrekken en opnieuw uitgeven</h3>' +

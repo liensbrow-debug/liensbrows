@@ -86,7 +86,7 @@ const empty = (status) => new Response(null, { status, headers: { 'Cache-Control
 function passResponse(buf, cfg, payload) {
   const headers = {
     'Content-Type': 'application/vnd.apple.pkpass',
-    'Content-Disposition': 'attachment; filename="liensbrows-beauty-club.pkpass"',
+    'Content-Disposition': 'attachment; filename="beauty-club.pkpass"',
     'Cache-Control': 'no-store',
     'X-Wallet-Mode': cfg.mode,
   };

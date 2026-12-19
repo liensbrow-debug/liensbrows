@@ -28,3 +28,4 @@ a.out{text-decoration:none;display:inline-flex;align-items:center}
 .btn-wallet{background:#000;color:#fff;border:0;cursor:pointer;text-transform:none;letter-spacing:.02em;font-size:.9rem}
 .btn-wallet:hover{background:#222}
 .btn-wallet:disabled{opacity:.6;cursor:wait}
+.btn-gwallet{background:#1f1f1f}

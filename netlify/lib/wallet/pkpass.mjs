@@ -10,7 +10,7 @@ import { IMAGES } from './assets.mjs';
 
 export const SITE = 'https://liensbrows.nl';
 
-// Huisstijl LiensBrows: ivoor met diep bruin, champagne-accent voor labels.
+// Huisstijl (huidige kleuren): ivoor met diep bruin, champagne-accent voor labels.
 const COLORS = {
   backgroundColor: 'rgb(244, 236, 230)',
   foregroundColor: 'rgb(70, 48, 27)',
@@ -35,7 +35,7 @@ export function buildPassJson(d, { passTypeId, teamId, webServiceURL }) {
     primary = { key: 'progress', label: 'SPAARPROGRAMMA', value: 'Tijdelijk gepauzeerd' };
   } else if (r) {
     primary = { key: 'progress', label: 'BELONING KLAAR', value: `${r.discount_percent}% korting`,
-      changeMessage: 'Je hebt %@ verdiend bij LiensBrows' };
+      changeMessage: 'Je hebt %@ verdiend bij DLF Aesthetics' };
   } else {
     primary = { key: 'progress', label: `NOG TOT ${pct}% KORTING`,
       value: `${left} ${left === 1 ? 'bezoek' : 'bezoeken'}`, changeMessage: 'Nog %@ tot je korting' };
@@ -55,8 +55,8 @@ export function buildPassJson(d, { passTypeId, teamId, webServiceURL }) {
     serialNumber: String(d.serial),
     authenticationToken: d.auth_token,
     webServiceURL,
-    organizationName: 'LiensBrows',
-    description: 'LiensBrows Beauty Club spaarkaart',
+    organizationName: 'DLF Aesthetics',
+    description: 'DLF Aesthetics Beauty Club spaarkaart',
     logoText: 'Beauty Club',
     sharingProhibited: true,
     ...COLORS,
