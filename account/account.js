@@ -150,7 +150,7 @@
 
   /* ---------- gegevens laden ---------- */
   async function load() {
-    var me = (await db.get('customers?select=id,full_name,email,phone,status,created_at'))[0];
+    var me = (await db.get('customers?select=id,full_name,email,phone,status,created_at,email_reminders'))[0];
     if (!me) {
       var adm = await db.get('admin_users?select=role&limit=1').catch(function () { return []; });
       return { admin: adm.length > 0 };
@@ -424,6 +424,8 @@
       '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" value="' + esc(me.email || '') + '" disabled></div>' +
       '<p class="small muted">Wil je je e-mailadres wijzigen? Stuur ons een WhatsApp-bericht.</p>' +
       '<button class="btn btn-fill btn-sm" type="submit">Opslaan</button></form>' +
+      '<div class="card section"><h2>Herinneringen</h2>' +
+      '<label class="check"><input id="rem" type="checkbox"' + (me.email_reminders !== false ? ' checked' : '') + '> <span>Stuur mij een e-mail de dag vóór mijn afspraak, en als het tijd is voor onderhoud of een touch-up.</span></label></div>' +
       '<form id="fw" class="card section" novalidate><h2>Wachtwoord (niet nodig)</h2><p class="small muted">Je logt in met een code per e-mail. Wil je toch een wachtwoord gebruiken? Stel het hier in.</p>' +
       '<div class="field"><label for="w">Nieuw wachtwoord (minimaal 8 tekens)</label><input id="w" type="password" autocomplete="new-password" minlength="8"></div>' +
       '<button class="btn btn-ghost btn-sm" type="submit">Wachtwoord opslaan</button></form>' +
@@ -449,6 +451,15 @@
       var w = $('#w').value;
       if (w.length < 8) { toast('Kies een wachtwoord van minimaal 8 tekens.', true); return; }
       busy($('#fw button'), async function () { await db.setPassword(w); $('#w').value = ''; toast('Je wachtwoord is gewijzigd.'); });
+    });
+    $('#rem').addEventListener('change', function () {
+      var box = $('#rem'), on = box.checked;
+      busy(box, async function () {
+        try {
+          await db.update('customers?id=eq.' + encodeURIComponent(me.id), { email_reminders: on });
+          S.me.email_reminders = on; toast(on ? 'Herinneringen staan aan.' : 'Herinneringen staan uit.');
+        } catch (e) { box.checked = !on; throw e; }
+      });
     });
     $('#lo').onclick = logout;
     $('#dl').addEventListener('click', function () {
