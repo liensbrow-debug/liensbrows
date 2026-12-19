@@ -106,8 +106,8 @@
       var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
       if (['done', 'noshow', 'cancel'].indexOf(act) < 0) return;
       b.addEventListener('click', function () {
-        var q = { done: 'Afspraak afronden? De klant krijgt dan een stempel (als de behandeling meetelt).',
-                  noshow: 'Markeren als niet gekomen? Er wordt geen stempel gegeven.',
+        var q = { done: 'Afspraak afronden? (De stempel geef je in 7Stamp.)',
+                  noshow: 'Markeren als niet gekomen?',
                   cancel: 'Afspraak annuleren?' }[act];
         if (!window.confirm(q)) return;
         var fn = { done: 'complete_appointment', noshow: 'mark_no_show', cancel: 'cancel_appointment' }[act];
@@ -215,7 +215,7 @@
     var html = '<div class="head"><div><p class="eyebrow">Agenda</p><h1>Vandaag en de komende 2 weken</h1></div>' +
       '<a class="btn btn-fill" href="#/afspraak/nieuw">+ Afspraak</a></div>';
     if (r[1].length) {
-      html += '<div class="card" style="border-color:rgba(154,90,28,.4)"><h2>Nog af te ronden</h2><p class="sub small">Deze afspraken zijn voorbij maar nog niet afgerond. Rond ze af (stempel) of markeer ze.</p><div class="list section" style="margin-top:1rem">' +
+      html += '<div class="card" style="border-color:rgba(154,90,28,.4)"><h2>Nog af te ronden</h2><p class="sub small">Deze afspraken zijn voorbij maar nog niet afgerond. Rond ze af of markeer ze.</p><div class="list section" style="margin-top:1rem">' +
         r[1].map(function (a) { return apptItem(a, true); }).join('') + '</div></div>';
     }
     if (!r[0].length) html += '<p class="empty">Geen geplande afspraken de komende 2 weken.</p>';
@@ -263,7 +263,7 @@
       '<div class="row"><div class="field"><label for="nn">Naam</label><input id="nn" type="text" maxlength="120"></div>' +
       '<div class="field"><label for="nt">Telefoon</label><input id="nt" type="tel" maxlength="20"></div>' +
       '<div class="field"><label for="ne">E-mail (optioneel)</label><input id="ne" type="email"></div></div>' +
-      '<label class="check"><input id="save" type="checkbox" checked> Opslaan als klant, zodat ze stempels spaart</label>' +
+      '<label class="check"><input id="save" type="checkbox" checked> Opslaan als klant</label>' +
       '<p class="hint">Met een e-mailadres wordt de klantkaart automatisch gekoppeld als ze later zelf een account maakt.</p></div>' +
       '</fieldset>' +
       '<div class="field"><label for="tr">Behandeling</label><select id="tr" required>' + opts + '</select></div>' +
@@ -351,7 +351,7 @@
         $('#res').innerHTML = rows.length ? rows.map(function (c) {
           var st = c.loyalty_accounts ? c.loyalty_accounts.stamps : 0;
           return '<a class="linkrow" href="#/klant/' + esc(c.id) + '"><span><strong>' + esc(c.full_name) + '</strong><br><span class="muted small">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'geen contactgegevens') + '</span></span>' +
-            '<span class="small">' + st + ' stempel' + (st === 1 ? '' : 's') + (c.user_id ? '' : ' · <span class="muted">geen account</span>') + (c.status === 'blocked' ? ' <span class="pill bad">geblokkeerd</span>' : '') + '</span></a>';
+            '<span class="small">' + (c.user_id ? 'account' : '<span class="muted">geen account</span>') + (c.status === 'blocked' ? ' <span class="pill bad">geblokkeerd</span>' : '') + '</span></a>';
         }).join('') : '<p class="empty">Nog geen klanten gevonden.</p>';
       } catch (e) { fail(e); }
     }
@@ -403,22 +403,21 @@
     render('<div class="head"><div><p class="eyebrow"><a href="#/klanten">Klanten</a></p><h1>' + esc(c.full_name) + '</h1>' +
       '<p class="sub">' + (c.member_no ? 'Klantnr. ' + esc(c.member_no) + ' · ' : '') + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'Geen contactgegevens') + ' · ' + (c.user_id ? 'heeft een account' : 'geen account') + (c.status !== 'active' ? ' · <span class="pill bad">' + esc(c.status) + '</span>' : '') + '</p></div>' +
       '<a class="btn btn-fill" href="#/afspraak/nieuw?klant=' + esc(c.id) + '">+ Afspraak</a></div>' +
-      '<div class="grid2">' +
-      '<div class="card"><h2>Spaarkaart</h2><div class="stamps" style="grid-template-columns:repeat(' + Math.min(need, 10) + ',1fr)">' + dots + '</div>' +
-      '<p class="small">' + st + ' van ' + need + ' · nog ' + Math.max(0, need - st) + ' tot ' + ls.discount_percent + '% korting · totaal ooit: ' + (c.loyalty_accounts ? c.loyalty_accounts.lifetime_stamps : 0) + '</p>' +
-      '<form id="adj" class="section" novalidate style="margin-top:1rem"><h3>Stempels corrigeren</h3>' +
-      '<div class="row"><div class="field"><label for="dl">Aantal (bijv. 1 of -1)</label><input id="dl" type="number" step="1" min="-50" max="50"></div>' +
-      '<div class="field" style="grid-column:span 2"><label for="rs">Reden (verplicht)</label><input id="rs" type="text" maxlength="200"></div></div>' +
-      '<button class="btn btn-ghost btn-sm" type="submit">Correctie opslaan</button></form></div>' +
-      '<div class="card"><h2>Beloningen</h2>' + (r[1].length ? '<div class="list">' + r[1].map(function (w) {
+      '<div class="card"><h2>Spaarkaart</h2><p class="small">De spaarkaart loopt via 7Stamp (Apple en Google Wallet). Stempels geef je in 7Stamp: scan de kaart van de klant via Staff access.</p>' +
+      '<div class="actions"><a class="btn btn-ghost btn-sm" href="https://admin.7stamp.com/en/3537/scanners" target="_blank" rel="noopener">Open 7Stamp Staff access</a></div>' +
+      (st > 0 ? '<p class="small" style="margin-top:.8rem">Deze klant heeft nog <strong>' + st + ' ' + (st === 1 ? 'stempel' : 'stempels') + '</strong> op de oude kaart. Geef ze in 7Stamp en zet ze hier daarna op 0, zodat de klant ze niet meer als oude stempels ziet.</p>' +
+      '<form id="adj" class="section" novalidate style="margin-top:.6rem">' +
+      '<div class="row"><div class="field"><label for="dl">Aantal (bijv. -' + st + ')</label><input id="dl" type="number" step="1" min="-50" max="50" value="-' + st + '"></div>' +
+      '<div class="field" style="grid-column:span 2"><label for="rs">Reden (verplicht)</label><input id="rs" type="text" maxlength="200" value="Overgezet naar 7Stamp"></div></div>' +
+      '<button class="btn btn-ghost btn-sm" type="submit">Oude stempels op 0 zetten</button></form>' : '') + '</div>' +
+      (r[1].length ? '<div class="section card"><h2>Oude kortingscodes</h2><div class="list">' + r[1].map(function (w) {
         var s = RW[w.status] || [w.status, ''];
         return '<div class="linkrow"><span><span class="code">' + esc(w.code) + '</span><br><span class="small muted">' + w.discount_percent + '% · geldig tot ' + esc(fDate(w.expires_at)) + (w.redeemed_at ? ' · gebruikt ' + esc(fDate(w.redeemed_at)) : '') + '</span></span><span class="pill ' + s[1] + '">' + esc(s[0]) + '</span></div>';
-      }).join('') + '</div>' : '<p class="empty">Nog geen beloningen.</p>') + '</div>' +
-      '</div>' + walletCard(wl) +
+      }).join('') + '</div></div>' : '') +
       '<div class="section"><h2>Afspraken</h2><div class="list">' + (r[3].length ? r[3].map(function (a) { return apptItem(a, true); }).join('') : '<p class="empty">Nog geen afspraken.</p>') + '</div></div>' +
-      '<div class="section card"><h2>Spaarhistorie</h2>' + (r[2].length ? '<div class="scroll"><table><thead><tr><th>Datum</th><th>Wat</th><th>Aantal</th><th>Toelichting</th></tr></thead><tbody>' + r[2].map(function (x) {
+      (r[2].length ? '<details class="section card"><summary><strong>Oude spaarhistorie (vóór 7Stamp)</strong></summary><div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Datum</th><th>Wat</th><th>Aantal</th><th>Toelichting</th></tr></thead><tbody>' + r[2].map(function (x) {
         return '<tr><td>' + esc(fDT(x.created_at)) + '</td><td>' + esc(TX[x.type] || x.type) + '</td><td>' + (x.delta > 0 ? '+' : '') + x.delta + '</td><td>' + esc(x.reason || (x.appointments ? (x.appointments.treatments ? x.appointments.treatments.name : '') + ' ' + fDate(x.appointments.starts_at) : '')) + '</td></tr>';
-      }).join('') + '</tbody></table></div>' : '<p class="empty">Nog geen stempels.</p>') + '</div>' +
+      }).join('') + '</tbody></table></div></details>' : '') +
       '<details class="section card"><summary><strong>Gegevens wijzigen</strong></summary>' +
       '<form id="ed" novalidate style="margin-top:1rem">' +
       '<div class="field"><label for="en">Naam</label><input id="en" type="text" maxlength="120" value="' + esc(c.full_name) + '"></div>' +
@@ -439,7 +438,7 @@
       if (!confirm('De huidige Wallet-kaart van deze klant wordt ongeldig. De klant voegt daarna een nieuwe kaart toe via Mijn account. Doorgaan?')) return;
       busy($('#wri button'), async function () { await db.rpc('admin_wallet_reissue', { p_customer: id, p_reason: why }); toast('Kaart ingetrokken; klant kan een nieuwe toevoegen'); viewCustomer(id); });
     });
-    $('#adj').addEventListener('submit', function (ev) {
+    if ($('#adj')) $('#adj').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var d = parseInt($('#dl').value, 10), why = $('#rs').value.trim();
       if (!d) { toast('Vul een aantal in (niet 0).', true); return; }
@@ -542,12 +541,10 @@
     render('<div class="head"><div><p class="eyebrow">Beheer</p><h1>Instellingen</h1></div><a class="btn btn-ghost" href="#/log">Logboek</a></div>' +
 
       '<div class="grid2"><form id="fl" class="card" novalidate><h2>Spaarkaart</h2>' +
-      '<label class="check"><input id="la" type="checkbox"' + (ls.active ? ' checked' : '') + '> Spaarprogramma actief</label>' +
-      '<div class="row"><div class="field"><label for="lv">Bezoeken voor beloning</label><input id="lv" type="number" min="1" max="50" value="' + ls.visits_required + '"></div>' +
-      '<div class="field"><label for="lp">Korting (%)</label><input id="lp" type="number" min="1" max="100" value="' + ls.discount_percent + '"></div>' +
-      '<div class="field"><label for="ld">Geldig (dagen)</label><input id="ld" type="number" min="7" max="730" value="' + ls.validity_days + '"></div></div>' +
-      '<div class="field"><label for="lt">Voorwaarden (ziet de klant)</label><textarea id="lt" maxlength="1000">' + esc(ls.terms) + '</textarea></div>' +
-      '<p class="hint">Wijzigingen gelden voor nieuwe beloningen; al uitgegeven codes houden hun eigen korting en geldigheid.</p>' +
+      '<p class="small">De spaarkaart loopt via 7Stamp. Beloning, korting en berichten stel je daar in.</p>' +
+      '<div class="actions"><a class="btn btn-ghost btn-sm" href="https://admin.7stamp.com/en/3537" target="_blank" rel="noopener">Open 7Stamp</a></div>' +
+      '<label class="check section"><input id="la" type="checkbox"' + (ls.active ? ' checked' : '') + '> Oude spaarkaart (vóór 7Stamp) nog bijhouden</label>' +
+      '<p class="hint">Uit = afgeronde afspraken geven geen oude stempels meer. Aanbevolen: uit.</p>' +
       '<button class="btn btn-fill btn-sm" type="submit">Opslaan</button></form>' +
 
       '<form id="fb" class="card" novalidate><h2>Agenda</h2>' +
@@ -598,7 +595,7 @@
     $('#fl').addEventListener('submit', function (ev) {
       ev.preventDefault();
       busy($('#fl button'), async function () {
-        await db.update('loyalty_settings?id=eq.1', { active: $('#la').checked, visits_required: +$('#lv').value, discount_percent: +$('#lp').value, validity_days: +$('#ld').value, terms: $('#lt').value.trim(), updated_at: new Date().toISOString() });
+        await db.update('loyalty_settings?id=eq.1', { active: $('#la').checked, updated_at: new Date().toISOString() });
         cache.loyalty = null; toast('Spaarkaart opgeslagen');
       });
     });
