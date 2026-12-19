@@ -1,8 +1,8 @@
 /* Beauty Club service worker: maakt de app installeerbaar en laat de schil
    (pagina, stijl, scripts, lettertypen) offline openen. Klantgegevens en
    Supabase-verzoeken worden NOOIT gecachet. */
-var CACHE = 'beauty-club-v4';
-var SHELL = ['/account/', '/account/account.css?v=2', '/account/account.js?v=6', '/js/supa.js?v=3',
+var CACHE = 'beauty-club-v5';
+var SHELL = ['/account/', '/account/account.css?v=2', '/account/account.js?v=7', '/js/supa.js?v=3',
              '/beheer/beheer.css?v=2', '/css/fonts.css', '/images/logo-mark-brown.png?v=6',
              '/fonts/fraunces-opsz-normal.woff2', '/fonts/inter-wght-normal.woff2'];
 
