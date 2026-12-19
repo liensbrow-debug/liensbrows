@@ -238,7 +238,7 @@
   function fallback(doc, d, sv) {
     doc.save('Toestemmingsformulier - ' + (d.naam || 'klant') + '.pdf');
     var body = encodeURIComponent('Hallo DLF Aesthetics,\n\nIn de bijlage mijn ondertekende toestemmingsformulier (zojuist gedownload — voeg het bestand toe als bijlage).\n\n' + sv);
-    window.location.href = 'mailto:liensbrow@gmail.com?subject=' + encodeURIComponent('Toestemmingsformulier ' + d.naam) + '&body=' + body;
+    window.location.href = 'mailto:dlfaestheticss@gmail.com?subject=' + encodeURIComponent('Toestemmingsformulier ' + d.naam) + '&body=' + body;
     showOk('Je ondertekende PDF is gedownload. Voeg ’m toe als bijlage in de e-mail die opent, en verstuur.');
   }
 })();
