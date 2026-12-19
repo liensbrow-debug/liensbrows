@@ -205,10 +205,6 @@
 
   function viewHome() {
     setTab('home');
-    var ls = S.ls || { visits_required: 7, discount_percent: 20, validity_days: 180, active: true };
-    var n = ls.visits_required, have = Math.min(S.acct.stamps, n), left = n - have;
-    var dots = '';
-    for (var i = 1; i <= n; i++) dots += '<div class="stamp' + (i <= have ? ' on' : '') + '" aria-hidden="true">' + (i <= have ? '✓' : i) + '</div>';
     var now = Date.now();
     var avail = S.rewards.filter(function (r) { return r.status === 'available' && new Date(r.expires_at).getTime() > now; });
     var up = upcoming();
@@ -219,20 +215,27 @@
           '<p class="code" aria-label="Kortingscode">' + esc(r.code) + '</p><p class="small muted">Laat deze code zien bij je volgende afspraak. Geldig tot ' + esc(fDate(r.expires_at)) + '.</p>' +
           '<p class="small muted">' + esc(r.terms) + '</p></div>';
       }).join('') : '') +
-      '<div class="card"><h2>Je spaarkaart</h2>' +
-      (ls.active ? '<div class="stamps" style="grid-template-columns:repeat(' + Math.min(n, 7) + ',1fr)" role="img" aria-label="' + have + ' van ' + n + ' stempels">' + dots + '</div>' +
-        '<p class="progress">' + (left > 0 ? 'Nog <strong>' + left + '</strong> ' + (left === 1 ? 'bezoek' : 'bezoeken') + ' tot ' + ls.discount_percent + '% korting.' : 'Je kaart is vol!') + '</p>' +
-        '<p class="small muted" style="margin-top:.5rem">Na elke afgeronde behandeling krijg je een stempel. Bij ' + n + ' stempels krijg je een kortingscode van ' + ls.discount_percent + '%, ' + ls.validity_days + ' dagen geldig.</p>'
-        : '<p class="muted">Het spaarprogramma staat op dit moment stil.</p>') + walletBlock() + '</div>' +
+      spaarkaartCard() +
       '<div class="card"><h2>Volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
       '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
       installCard() + '</div>', true);
     wireInstall();
-    wireWallet();
   }
 
-  /* Wallet-kaart: Apple Wallet op iPhone, Google Wallet op Android. De server maakt de kaart;
-     daarna werkt die zichzelf bij na elke stempel of beloning. */
+  /* Spaarkaart via 7Stamp (Apple Wallet en Google Wallet). De stempels staan daar, niet meer hier.
+     Oude stempels uit dit account worden alleen nog getoond, zodat klanten ze kunnen laten overzetten. */
+  var SPAARKAART_URL = 'https://my.7stamp.com/2038';
+  function spaarkaartCard() {
+    var old = S.acct.stamps || 0;
+    return '<div class="card"><h2>Je spaarkaart</h2>' +
+      '<p class="small muted">Na elke afgeronde behandeling krijg je een stempel. Bij 7 stempels krijg je 20% korting op je volgende behandeling. Je spaarkaart staat in je Apple Wallet of Google Wallet.</p>' +
+      (old > 0 ? '<p class="small" style="margin-top:.6rem">Je hebt nog <strong>' + old + '</strong> ' + (old === 1 ? 'stempel' : 'stempels') + ' op je oude kaart. Laat het weten bij je volgende afspraak, dan zetten we ze over op je nieuwe kaart.</p>' : '') +
+      '<div class="actions"><a class="btn" href="' + SPAARKAART_URL + '" target="_blank" rel="noopener">Zet de spaarkaart in je Wallet</a></div>' +
+      '<p class="small muted" style="margin-top:.6rem">De spaarkaart loopt via 7Stamp. Zie onze <a href="/privacy#spaarkaart">privacyverklaring</a>.</p></div>';
+  }
+
+  /* Eigen Wallet-kaart (Apple/Google) van vóór 7Stamp. Niet meer getoond sinds de spaarkaart
+     via 7Stamp loopt; bewaard zodat we terug kunnen. */
   var WALLETS = {
     apple: { label: 'Toevoegen aan Apple Wallet', url: '/api/wallet/download?t=', status: '/api/wallet/status', cls: 'btn-wallet' },
     google: { label: 'Toevoegen aan Google Wallet', url: '/api/gwallet/save?t=', status: '/api/gwallet/status', cls: 'btn-wallet btn-gwallet' }

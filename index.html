@@ -785,6 +785,13 @@ a.rvw-card{text-decoration:none}
 .cta .meta{font-size:.84rem;margin:1.6rem auto 0}
 .cta .meta a{text-decoration:underline;text-underline-offset:3px}
 .cta-in{position:relative;display:grid;justify-items:center;gap:1rem}
+.spaar{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px);border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line)}
+.spaar-txt{display:grid;gap:1rem}
+.spaar-note{color:var(--muted);font-size:.95rem;font-weight:300;max-width:52ch}
+.spaar-cta{display:grid;gap:.9rem;justify-items:start}
+.spaar-meta{font-size:.82rem;color:var(--muted)}
+.spaar-meta a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.spaar{grid-template-columns:1fr}.spaar-cta .btn{width:100%;white-space:normal;text-align:center}}
 
 /* ===== CONTACT ===== */
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px)}
@@ -1441,6 +1448,22 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
 }
 </script>
 
+<!-- SPAARKAART (7Stamp, in Apple Wallet en Google Wallet) -->
+<section class="sec" style="padding-top:0" id="spaarkaart">
+  <div class="wrap spaar rv">
+    <div class="spaar-txt">
+      <span class="eyebrow">Beauty Club spaarkaart</span>
+      <h2 class="h2">Spaar voor <em>20% korting</em></h2>
+      <p class="lead">Na elke afgeronde behandeling krijg je een stempel. Bij 7 stempels krijg je 20% korting op je volgende behandeling.</p>
+      <p class="spaar-note">Je zet de kaart in een paar seconden in Apple Wallet of Google Wallet. Geen app nodig en gratis.</p>
+    </div>
+    <div class="spaar-cta">
+      <a class="btn btn-fill" href="https://my.7stamp.com/2038" target="_blank" rel="noopener">Zet de spaarkaart in je Wallet</a>
+      <p class="spaar-meta">De spaarkaart loopt via 7Stamp. Lees meer in onze <a href="/privacy#spaarkaart">privacyverklaring</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta">
   <div class="cta-in rv">
@@ -1497,7 +1520,7 @@ if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smo
         <p>Wenkbrauwen op maat in Den Haag. Subtiel, langdurig en volledig afgestemd op wie je bent.</p>
       </div>
       <div><h3>Behandelingen</h3><ul><li><a href="/behandelingen/">Alle behandelingen en prijzen</a></li><li><a href="/ombre-powderbrows-den-haag/">Powder Brows</a></li><li><a href="/microblading-den-haag/">Microblading</a></li><li><a href="/nano-brows-den-haag/">Nano Brows</a></li><li><a href="/brow-lamination-den-haag/">Brow Lamination</a></li><li><a href="/halal-brows-den-haag/">Halal Brows</a></li><li><a href="/airbrush-spray-tan-den-haag/">Spray Tan</a></li><li><a href="/brow-shape-den-haag/">Brow Shape</a></li><li><a href="/shape-tint-den-haag/">Shape + Tint</a></li></ul></div>
-      <div><h3>Ontdek</h3><ul><li><a href="#brow-match">Brow Match</a></li><li><a href="/toestemming/">Intake</a></li><li><a href="/academy/">Academy</a></li><li><a href="/resultaten/">Resultaten</a></li><li><a href="/account/">Mijn account (Beauty Club)</a></li></ul></div>
+      <div><h3>Ontdek</h3><ul><li><a href="#brow-match">Brow Match</a></li><li><a href="/toestemming/">Intake</a></li><li><a href="/academy/">Academy</a></li><li><a href="/resultaten/">Resultaten</a></li><li><a href="#spaarkaart">Spaarkaart</a></li><li><a href="/account/">Mijn account (Beauty Club)</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="mailto:dlfaestheticss@gmail.com">dlfaestheticss@gmail.com</a></li><li><a href="https://wa.me/31685638763" target="_blank" rel="noopener">06 8563 8763</a></li><li><a href="https://www.instagram.com/liensbrow/" target="_blank" rel="noopener">Instagram @liensbrow</a></li></ul></div>
     </div>
     <div class="f-bot">
