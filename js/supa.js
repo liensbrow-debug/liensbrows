@@ -25,6 +25,8 @@
     var msg = data && (data.message || data.msg || data.error_description || data.error);
     var code = data && (data.error_code || data.code);
     if (status === 400 && /invalid login|invalid_credentials/i.test(msg || '')) return 'E-mailadres of wachtwoord klopt niet.';
+    if (code === 'otp_expired' || /token has expired|otp.*(invalid|expired)/i.test(msg || '')) return 'Deze code klopt niet of is verlopen. Vraag een nieuwe code aan.';
+    if (code === 'over_request_rate_limit' || /only request this after/i.test(msg || '')) return 'Je hebt net een code gekregen. Wacht een minuut en probeer het opnieuw.';
     if (/email not confirmed/i.test(msg || '')) return 'Dit e-mailadres is nog niet bevestigd.';
     if (code === 'email_address_not_authorized' || /not authorized/i.test(msg || '')) return 'Aanmelden lukt op dit moment nog niet. Boek gerust via WhatsApp; je spaarkaart wordt ook dan bijgehouden.';
     if (code === 'over_email_send_rate_limit') return 'Er zijn net veel e-mails verstuurd. Probeer het over een uur opnieuw.';
@@ -89,6 +91,19 @@
   Supa.prototype.signUp = async function (email, password, fullName, redirectTo) {
     return this._fetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirectTo),
       { method: 'POST', auth: false, body: { email: email, password: password, data: { full_name: fullName } } });
+  };
+
+  /* Inloggen met een code per e-mail (zonder wachtwoord). Bestaat het account nog niet,
+     dan maakt Supabase het aan; de klantkaart wordt na het bevestigen gekoppeld. */
+  Supa.prototype.sendCode = function (email, redirectTo) {
+    return this._fetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(redirectTo),
+      { method: 'POST', auth: false, body: { email: email, create_user: true } });
+  };
+  Supa.prototype.verifyCode = async function (email, code) {
+    var d = await this._fetch('/auth/v1/verify',
+      { method: 'POST', auth: false, body: { type: 'email', email: email, token: code } });
+    this._save(d);
+    return d.user;
   };
 
   /* Wachtwoord vergeten: mail met herstellink */

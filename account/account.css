@@ -29,3 +29,6 @@ a.out{text-decoration:none;display:inline-flex;align-items:center}
 .btn-wallet:hover{background:#222}
 .btn-wallet:disabled{opacity:.6;cursor:wait}
 .btn-gwallet{background:#1f1f1f}
+.otp{font-size:1.6rem;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}
+.row-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1rem}
+.card.next{border-color:rgba(70,48,27,.3)}

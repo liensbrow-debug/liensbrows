@@ -1,5 +1,5 @@
 /* DLF Aesthetics Beauty Club — klantenportaal.
-   Inloggen, spaarkaart, kortingscodes, afspraken, (optioneel) online boeken,
+   Inloggen (code per e-mail), afspraken, kortingscodes, (optioneel) online boeken,
    profiel en privacy. Alle regels worden in de database afgedwongen
    (Row Level Security + functies); deze pagina is alleen de bediening. */
 (function () {
@@ -53,61 +53,85 @@
     });
   }
 
-  /* ---------- inloggen / account maken / wachtwoord ---------- */
+  /* ---------- inloggen: code per e-mail (standaard) of wachtwoord ---------- */
+  var codeEmail = '', resendAt = 0;
   function viewAuth(mode, note) {
     bar.hidden = true;
+    mode = mode || 'in';
+    var emailField = '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required value="' + esc(codeEmail) + '"></div>';
     var forms = {
-      in: '<form id="f" novalidate>' +
-        '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" autocomplete="email" required></div>' +
+      in: '<form id="f" novalidate>' + emailField +
+        '<button class="btn btn-fill" type="submit">Stuur mij een inlogcode</button>' +
+        '<p class="small muted">Nieuw? Dan maken we meteen je account aan. Geen wachtwoord nodig.</p>' +
+        '<button class="linkbtn" type="button" data-mode="pw">Liever inloggen met wachtwoord</button></form>',
+      code: '<form id="f" novalidate>' +
+        '<div class="field"><label for="k">Inlogcode</label><input id="k" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required></div>' +
+        '<button class="btn btn-fill" type="submit">Inloggen</button>' +
+        '<div class="row-links"><button class="linkbtn" type="button" id="again">Nieuwe code sturen</button><button class="linkbtn" type="button" data-mode="in">Ander e-mailadres</button></div></form>',
+      pw: '<form id="f" novalidate>' + emailField +
         '<div class="field"><label for="p">Wachtwoord</label><input id="p" type="password" autocomplete="current-password" required></div>' +
         '<button class="btn btn-fill" type="submit">Inloggen</button>' +
-        '<button class="linkbtn" type="button" data-mode="reset">Wachtwoord vergeten?</button></form>',
-      up: '<form id="f" novalidate>' +
-        '<div class="field"><label for="n">Je naam</label><input id="n" type="text" autocomplete="name" maxlength="120" required></div>' +
-        '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" autocomplete="email" required></div>' +
-        '<div class="field"><label for="p">Kies een wachtwoord (minimaal 8 tekens)</label><input id="p" type="password" autocomplete="new-password" minlength="8" required></div>' +
-        '<label class="check"><input id="c" type="checkbox"> <span>Ik ga akkoord met de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a> en de voorwaarden van de spaarkaart.</span></label>' +
-        '<button class="btn btn-fill" type="submit">Account maken</button>' +
-        '<p class="small muted">Je krijgt een e-mail om je adres te bevestigen. Kwam je al eens via WhatsApp? Gebruik dan hetzelfde e-mailadres, dan koppelen we je spaarkaart.</p></form>',
-      reset: '<form id="f" novalidate>' +
-        '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" autocomplete="email" required></div>' +
+        '<div class="row-links"><button class="linkbtn" type="button" data-mode="in">Inloggen met een code</button><button class="linkbtn" type="button" data-mode="reset">Wachtwoord vergeten?</button></div></form>',
+      reset: '<form id="f" novalidate>' + emailField +
         '<button class="btn btn-fill" type="submit">Stuur herstellink</button>' +
-        '<button class="linkbtn" type="button" data-mode="in">Terug naar inloggen</button></form>'
+        '<button class="linkbtn" type="button" data-mode="in">Inloggen met een code</button></form>'
     };
+    var title = { in: 'Mijn account', code: 'Check je e-mail', pw: 'Inloggen', reset: 'Wachtwoord vergeten' }[mode];
+    var sub = mode === 'code'
+      ? 'We hebben een code gestuurd naar <strong>' + esc(codeEmail) + '</strong>. Vul die hieronder in. Niets ontvangen? Kijk ook in je spam.'
+      : 'Al je afspraken op één plek.';
     render('<div class="auth"><div class="card">' +
       '<a class="brand" href="/" aria-label="Naar de website"><img src="/images/logo-mark-brown.png?v=6" alt="DLF Aesthetics" width="455" height="330"></a>' +
-      '<p class="eyebrow">Beauty Club</p><h1>' + (mode === 'up' ? 'Word lid' : mode === 'reset' ? 'Wachtwoord vergeten' : 'Mijn account') + '</h1>' +
-      '<p class="sub" style="margin-bottom:1.2rem">Je afspraken, je digitale spaarkaart en je kortingscodes op één plek.</p>' +
+      '<p class="eyebrow">Beauty Club</p><h1>' + title + '</h1>' +
+      '<p class="sub" style="margin-bottom:1.2rem">' + sub + '</p>' +
       (note ? '<p class="notice" role="status" style="margin-bottom:1rem">' + esc(note) + '</p>' : '') +
-      (mode === 'reset' ? '' : '<div class="seg" role="group" aria-label="Kies"><button type="button" data-mode="in" aria-pressed="' + (mode === 'in') + '">Inloggen</button><button type="button" data-mode="up" aria-pressed="' + (mode === 'up') + '">Account maken</button></div>') +
       forms[mode] + '</div></div>', true);
 
-    $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { viewAuth(b.getAttribute('data-mode')); }); });
+    $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { if ($('#e')) codeEmail = $('#e').value.trim().toLowerCase(); viewAuth(b.getAttribute('data-mode')); }); });
+
+    async function send(email) {
+      await db.sendCode(email, HERE);
+      codeEmail = email; resendAt = Date.now() + 60000;
+      viewAuth('code');
+    }
+    if (mode === 'code') {
+      var k = $('#k');
+      k.addEventListener('input', function () { k.value = k.value.replace(/\D/g, ''); });
+      $('#again').addEventListener('click', function () {
+        var wait = Math.ceil((resendAt - Date.now()) / 1000);
+        if (wait > 0) { toast('Je kunt over ' + wait + ' seconden een nieuwe code aanvragen.'); return; }
+        busy($('#again'), function () { return send(codeEmail).then(function () { toast('Nieuwe code verstuurd.'); }); });
+      });
+      $('#f').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var code = k.value.trim();
+        if (code.length < 6) { toast('Vul de code uit de e-mail in.', true); return; }
+        busy($('#f button[type=submit]'), async function () { await db.verifyCode(codeEmail, code); await start(); });
+      });
+      k.focus();
+      return;
+    }
+
     $('#f').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var email = $('#e').value.trim().toLowerCase();
       if (!validEmail(email)) { toast('Vul een geldig e-mailadres in.', true); return; }
+      codeEmail = email;
       busy($('#f button[type=submit]'), async function () {
         if (mode === 'in') {
+          await send(email);
+        } else if (mode === 'pw') {
           var pw = $('#p').value;
           if (!pw) { toast('Vul je wachtwoord in.', true); return; }
           await db.signIn(email, pw);
           await start();
-        } else if (mode === 'up') {
-          var name = $('#n').value.trim(), pw2 = $('#p').value;
-          if (!name) { toast('Vul je naam in.', true); return; }
-          if (pw2.length < 8) { toast('Kies een wachtwoord van minimaal 8 tekens.', true); return; }
-          if (!$('#c').checked) { toast('Ga akkoord met de privacyverklaring om verder te gaan.', true); return; }
-          var r = await db.signUp(email, pw2, name, HERE);
-          if (r && r.access_token) { db._save(r); await start(); return; }
-          viewAuth('in', 'Bijna klaar! We hebben een e-mail gestuurd naar ' + email + '. Klik op de link in die mail om je account te bevestigen en log daarna hier in. Geen mail? Kijk ook in je spam.');
         } else {
           await db.recover(email, HERE);
           viewAuth('in', 'Als er een account is met ' + email + ', staat er nu een e-mail met een herstellink in je inbox.');
         }
       });
     });
-    var first = $('#n') || $('#e'); if (first) first.focus();
+    var first = $('#e'); if (first && !first.value) first.focus();
   }
 
   function viewNewPassword() {
@@ -166,18 +190,25 @@
 
   async function logout() { await db.signOut(); S = null; viewAuth('in', 'Je bent uitgelogd.'); }
 
-  /* Eerste keer: toestemming vastleggen (bewijs voor de AVG) */
+  /* Eerste keer: naam en toestemming vastleggen (bewijs voor de AVG) */
   function viewConsent() {
     bar.hidden = true;
-    render('<div class="auth"><div class="card"><p class="eyebrow">Welkom</p><h1>Nog één stap</h1>' +
-      '<p class="sub">Om je spaarkaart en afspraken bij te houden, bewaren we je naam, e-mailadres, telefoonnummer (als je dat invult) en je afspraken. Lees hoe we daarmee omgaan in de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a>.</p>' +
-      '<form id="f" novalidate style="margin-top:1rem"><label class="check"><input id="c" type="checkbox"> <span>Ik ga akkoord met de privacyverklaring en de voorwaarden van de spaarkaart.</span></label>' +
-      '<button class="btn btn-fill" type="submit">Verder</button><button class="linkbtn" type="button" id="lo">Uitloggen</button></form></div></div>', true);
+    var me = S.me, guess = (me.email || '').split('@')[0];
+    var name = me.full_name && me.full_name !== guess && me.full_name !== 'Klant' ? me.full_name : '';
+    render('<div class="auth"><div class="card"><p class="eyebrow">Welkom bij de Beauty Club</p><h1>Nog één stap</h1>' +
+      '<form id="f" novalidate style="margin-top:1rem">' +
+      '<div class="field"><label for="n">Je naam</label><input id="n" type="text" autocomplete="name" maxlength="120" required value="' + esc(name) + '"></div>' +
+      '<label class="check"><input id="c" type="checkbox"> <span>Ik ga akkoord met de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a>.</span></label>' +
+      '<button class="btn btn-fill" type="submit">Naar mijn account</button><button class="linkbtn" type="button" id="lo">Uitloggen</button></form></div></div>', true);
     $('#lo').onclick = logout;
+    if (!name) $('#n').focus();
     $('#f').addEventListener('submit', function (ev) {
       ev.preventDefault();
+      var n = $('#n').value.trim();
+      if (!n) { toast('Vul je naam in.', true); return; }
       if (!$('#c').checked) { toast('Vink het vakje aan om verder te gaan.', true); return; }
       busy($('#f button'), async function () {
+        if (n !== me.full_name) await db.update('customers?id=eq.' + encodeURIComponent(me.id), { full_name: n });
         await db.rpc('set_consent', { p_kind: 'privacy', p_granted: true, p_version: CONSENT_VERSION });
         await db.rpc('set_consent', { p_kind: 'terms', p_granted: true, p_version: CONSENT_VERSION });
         await start();
@@ -210,14 +241,14 @@
     var up = upcoming();
     render('<p class="eyebrow">Beauty Club</p><p class="hello">Hoi ' + esc(S.me.full_name.split(' ')[0]) + '</p>' +
       '<div class="stack section" style="margin-top:1.2rem">' +
+      '<div class="card next"><h2>Je volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
+      '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
       (avail.length ? avail.map(function (r) {
         return '<div class="reward"><p class="eyebrow" style="margin:0">Jouw beloning</p><p class="hello" style="font-size:1.5rem">' + r.discount_percent + '% korting</p>' +
           '<p class="code" aria-label="Kortingscode">' + esc(r.code) + '</p><p class="small muted">Laat deze code zien bij je volgende afspraak. Geldig tot ' + esc(fDate(r.expires_at)) + '.</p>' +
           '<p class="small muted">' + esc(r.terms) + '</p></div>';
       }).join('') : '') +
       spaarkaartCard() +
-      '<div class="card"><h2>Volgende afspraak</h2>' + (up.length ? '<div class="list">' + apptItem(up[0], false) + '</div>' : '<p class="empty">Je hebt nog geen afspraak gepland.</p>') +
-      '<div class="actions">' + bookBtn() + (up.length > 1 ? '<a class="btn btn-ghost" href="#/afspraken">Alle afspraken</a>' : '') + '</div></div>' +
       installCard() + '</div>', true);
     wireInstall();
   }
@@ -271,20 +302,15 @@
     setTab('afspraken');
     var up = upcoming(), upIds = up.map(function (a) { return a.id; });
     var past = S.appts.filter(function (a) { return upIds.indexOf(a.id) < 0; });
-    var TX = { stamp: 'Stempel', correction: 'Correctie', reward_conversion: 'Omgezet in beloning' };
     render('<div class="head"><div><p class="eyebrow">Beauty Club</p><h1>Afspraken</h1></div>' + bookBtn('btn-fill btn-sm') + '</div>' +
       '<div class="card"><h2>Gepland</h2>' + (up.length ? '<div class="list">' + up.map(function (a) { return apptItem(a, true); }).join('') + '</div>' : '<p class="empty">Geen geplande afspraken.</p>') +
       (up.length && !S.bs.online_booking_enabled ? '<p class="small muted" style="margin-top:.8rem">Wil je verzetten of annuleren? <a href="' + WA + '" target="_blank" rel="noopener">Stuur een WhatsApp-bericht</a>.</p>' : '') + '</div>' +
       '<div class="card section"><h2>Geschiedenis</h2>' + (past.length ? '<div class="list">' + past.map(function (a) { return apptItem(a, false); }).join('') + '</div>' : '<p class="empty">Nog geen eerdere afspraken.</p>') + '</div>' +
-      '<div class="card section"><h2>Stempels en beloningen</h2>' +
-      (S.tx.length ? '<div class="scroll"><table><thead><tr><th>Datum</th><th>Wat</th><th>Stempels</th></tr></thead><tbody>' + S.tx.map(function (t) {
-        return '<tr><td>' + esc(fDate(t.created_at)) + '</td><td>' + esc(TX[t.type] || t.type) + (t.type === 'correction' && t.reason ? '<br><span class="small muted">' + esc(t.reason) + '</span>' : '') + '</td><td>' + (t.delta > 0 ? '+' : '') + t.delta + '</td></tr>';
-      }).join('') + '</tbody></table></div>' : '<p class="empty">Nog geen stempels.</p>') +
-      (S.rewards.length ? '<h3 style="margin-top:1.2rem">Kortingscodes</h3><div class="stack">' + S.rewards.map(function (r) {
+      (S.rewards.length ? '<div class="card section"><h2>Kortingscodes</h2><div class="stack">' + S.rewards.map(function (r) {
         var st = r.status === 'available' && new Date(r.expires_at).getTime() <= Date.now() ? 'expired' : r.status;
         var lbl = { available: 'Te gebruiken tot ' + fDate(r.expires_at), redeemed: 'Gebruikt op ' + (r.redeemed_at ? fDate(r.redeemed_at) : ''), expired: 'Verlopen', revoked: 'Ingetrokken' }[st];
         return '<div class="reward' + (st === 'available' ? '' : ' used') + '"><span class="code">' + esc(r.code) + '</span><span class="small muted">' + r.discount_percent + '% · ' + esc(lbl) + '</span></div>';
-      }).join('') + '</div>' : '') + '</div>', true);
+      }).join('') + '</div></div>' : ''), true);
 
     $$('[data-cancel]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -354,12 +380,12 @@
       '<div class="field"><label for="e">E-mailadres</label><input id="e" type="email" value="' + esc(me.email || '') + '" disabled></div>' +
       '<p class="small muted">Wil je je e-mailadres wijzigen? Stuur ons een WhatsApp-bericht.</p>' +
       '<button class="btn btn-fill btn-sm" type="submit">Opslaan</button></form>' +
-      '<form id="fw" class="card section" novalidate><h2>Wachtwoord wijzigen</h2>' +
+      '<form id="fw" class="card section" novalidate><h2>Wachtwoord (niet nodig)</h2><p class="small muted">Je logt in met een code per e-mail. Wil je toch een wachtwoord gebruiken? Stel het hier in.</p>' +
       '<div class="field"><label for="w">Nieuw wachtwoord (minimaal 8 tekens)</label><input id="w" type="password" autocomplete="new-password" minlength="8"></div>' +
       '<button class="btn btn-ghost btn-sm" type="submit">Wachtwoord opslaan</button></form>' +
       '<div class="card section"><h2>Privacy</h2><p class="small muted">Je gegevens worden opgeslagen in de EU. Lees de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a>.</p>' +
       '<div class="actions"><button class="btn btn-ghost btn-sm" id="dl">Mijn gegevens downloaden</button><button class="btn btn-ghost btn-sm" id="lo">Uitloggen</button></div></div>' +
-      '<div class="card section danger"><h2>Account verwijderen</h2><p class="small muted">Je account, spaarkaart en openstaande kortingscodes worden verwijderd en geplande afspraken geannuleerd. Afgeronde afspraken blijven zonder naam bewaard voor de administratie. Dit kan niet ongedaan worden gemaakt.</p>' +
+      '<div class="card section danger"><h2>Account verwijderen</h2><p class="small muted">Je account en openstaande kortingscodes worden verwijderd en geplande afspraken geannuleerd. Afgeronde afspraken blijven zonder naam bewaard voor de administratie. Dit kan niet ongedaan worden gemaakt.</p>' +
       '<form id="fd" novalidate style="margin-top:.8rem"><div class="field"><label for="dv">Typ VERWIJDER om te bevestigen</label><input id="dv" type="text" autocomplete="off"></div>' +
       '<button class="btn btn-bad btn-sm" type="submit">Account definitief verwijderen</button></form></div>', true);
 
@@ -382,7 +408,7 @@
     });
     $('#lo').onclick = logout;
     $('#dl').addEventListener('click', function () {
-      var data = { geexporteerd_op: new Date().toISOString(), profiel: S.me, toestemmingen: S.consent, spaarkaart: S.acct,
+      var data = { geexporteerd_op: new Date().toISOString(), profiel: S.me, toestemmingen: S.consent, oude_spaarkaart: S.acct,
                    stempelhistorie: S.tx, kortingscodes: S.rewards, afspraken: S.appts };
       var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       var a = document.createElement('a'); a.href = url; a.download = 'dlf-aesthetics-mijn-gegevens.json';
@@ -407,7 +433,7 @@
     if (standalone()) return '';
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     return '<div class="card install"><div><h3>Zet de Beauty Club op je telefoon</h3><p class="small muted">' +
-      (ios ? 'Tik in Safari op het deel-icoon en kies “Zet op beginscherm”.' : 'Dan heb je je spaarkaart altijd bij de hand.') + '</p></div>' +
+      (ios ? 'Tik in Safari op het deel-icoon en kies “Zet op beginscherm”.' : 'Dan heb je je afspraken altijd bij de hand.') + '</p></div>' +
       (ios ? '' : '<button class="btn btn-ghost btn-sm" id="inst"' + (deferredPrompt ? '' : ' hidden') + '>Installeren</button>') + '</div>';
   }
   function wireInstall() {
