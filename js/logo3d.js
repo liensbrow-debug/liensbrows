@@ -1,4 +1,4 @@
-/* LiensBrows — draaiend 3D L-monogram in het logo linksboven en linksonder (footer).
+/* DLF Aesthetics — draaiend 3D L-monogram in het logo linksboven en linksonder (footer).
    Geen externe bibliotheek: een klein WebGL-programma tekent het 3D-model
    (/images/logo-3d.bin). Lukt WebGL niet, dan blijft het gewone logo staan.
    Respecteert "minder beweging" (dan staat het 3D-logo stil). */
