@@ -43,8 +43,8 @@ def page(slug,title,desc,crumb,h1,lead,price,cta_msg,hero_img,sections,faq,more,
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#46301b">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="nl_NL">
@@ -52,7 +52,7 @@ def page(slug,title,desc,crumb,h1,lead,price,cta_msg,hero_img,sections,faq,more,
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/images/og-liensbrows.jpg">
+<meta property="og:image" content="{BASE}/images/og-dlf-aesthetics.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
