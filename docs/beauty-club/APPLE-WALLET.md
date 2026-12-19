@@ -49,7 +49,9 @@ Beveiliging:
 | Pas bouwen, manifest-hashes, PKCS#7-handtekening (testcertificaat) | ✅ geverifieerd met OpenSSL op deploy-preview 23 |
 | Zonder geldig token geen toegang tot een pas | ✅ geeft 401 |
 | Broncode en `package.json` niet publiek | ✅ geeft 404 |
-| Database-migratie 000006 | ⏳ nog niet toegepast |
+| Database-migratie 000006 | ✅ toegepast op 19-12-2026 (pg_net, 5 tabellen, 4 triggers, klantnummers) |
+| Registreren, bijwerk-tags, pas ophalen, afmelden, push in wachtrij | ✅ getest in de database (transactie met testklant, teruggedraaid) |
+| Web service op deploy-preview met fout token | ✅ 401 / 204 / 404 zoals Apple verwacht |
 | Kaart toevoegen op een echte iPhone | ⏳ wacht op het Apple-certificaat |
 | Stempel geven, push en bijgewerkte kaart op de iPhone | ⏳ wacht op certificaat en migratie |
 | Beloning inwisselen, kaart toont geen code meer | ⏳ wacht op certificaat en migratie |
