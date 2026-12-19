@@ -120,24 +120,72 @@
     });
   }
 
-  /* ---------- inloggen ---------- */
-  function showLogin(msg) {
+  /* ---------- inloggen ----------
+     Standaard met een code per e-mail. Hier worden geen nieuwe accounts aangemaakt
+     (create_user: false); alleen wie op de beheerderslijst staat, komt verder. */
+  var loginEmail = '';
+  function showLogin(msg, mode) {
     bar.hidden = true;
-    render('<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=6" alt="" width="455" height="330"></a>' +
-      '<p class="eyebrow">Beauty Club</p><h1>Beheer</h1><p class="sub">Alleen voor DLF Aesthetics.</p>' +
-      '<form id="f" class="section" novalidate>' +
-      '<div class="field"><label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required></div>' +
-      '<div class="field"><label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required></div>' +
-      '<p class="err" id="er" role="alert">' + esc(msg || '') + '</p>' +
-      '<button class="btn btn-fill" type="submit">Inloggen</button></form></div>');
+    mode = mode || 'code';
+    var head = '<div class="login card"><a class="brand" href="/"><img src="/images/logo-mark-brown.png?v=6" alt="" width="455" height="330"></a>' +
+      '<p class="eyebrow">Beauty Club</p><h1>Beheer</h1>';
+    var html;
+    if (mode === 'verify') {
+      html = head + '<p class="sub">Als ' + esc(loginEmail) + ' een beheeraccount is, staat er nu een code in je inbox. Kijk ook bij spam.</p>' +
+        '<form id="f" class="section" novalidate>' +
+        '<div class="field"><label for="cd">Code uit de e-mail</label><input id="cd" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></div>' +
+        '<p class="err" id="er" role="alert">' + esc(msg || '') + '</p>' +
+        '<button class="btn btn-fill" type="submit">Inloggen</button></form>' +
+        '<p class="section hint"><button type="button" class="linkbtn" data-m="code">Ander e-mailadres of nieuwe code</button></p></div>';
+    } else if (mode === 'pw') {
+      html = head + '<p class="sub">Alleen voor DLF Aesthetics.</p><form id="f" class="section" novalidate>' +
+        '<div class="field"><label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required value="' + esc(loginEmail) + '"></div>' +
+        '<div class="field"><label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required></div>' +
+        '<p class="err" id="er" role="alert">' + esc(msg || '') + '</p>' +
+        '<button class="btn btn-fill" type="submit">Inloggen</button></form>' +
+        '<p class="section hint"><button type="button" class="linkbtn" data-m="code">Inloggen met een code per e-mail</button></p></div>';
+    } else {
+      html = head + '<p class="sub">Alleen voor DLF Aesthetics.</p><form id="f" class="section" novalidate>' +
+        '<div class="field"><label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required value="' + esc(loginEmail) + '"></div>' +
+        '<p class="err" id="er" role="alert">' + esc(msg || '') + '</p>' +
+        '<button class="btn btn-fill" type="submit">Stuur mij een inlogcode</button></form>' +
+        '<p class="section hint"><button type="button" class="linkbtn" data-m="pw">Inloggen met wachtwoord</button></p></div>';
+    }
+    render(html);
+    $$('[data-m]').forEach(function (btnM) {
+      btnM.addEventListener('click', function () {
+        if ($('#em')) loginEmail = $('#em').value.trim().toLowerCase();
+        showLogin('', btnM.getAttribute('data-m'));
+      });
+    });
+    var btn = $('#f button[type=submit]'), er = $('#er');
+    if (mode === 'verify') $('#cd').focus(); else $('#em').focus();
     $('#f').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var btn = $('button[type=submit]');
-      $('#er').textContent = '';
-      var em = $('#em').value.trim(), pw = $('#pw').value;
-      if (!em || !pw) { $('#er').textContent = 'Vul je e-mailadres en wachtwoord in.'; return; }
+      er.textContent = '';
+      if (mode === 'verify') {
+        var code = $('#cd').value.replace(/\s+/g, '');
+        if (!/^\d{6,10}$/.test(code)) { er.textContent = 'Vul de code uit de e-mail in.'; return; }
+        btn.disabled = true;
+        db.verifyCode(loginEmail, code).then(checkAdmin).catch(function (e) { er.textContent = e.message; btn.disabled = false; });
+        return;
+      }
+      var em = $('#em').value.trim().toLowerCase();
+      if (!em) { er.textContent = 'Vul je e-mailadres in.'; return; }
+      loginEmail = em;
+      if (mode === 'pw') {
+        var pw = $('#pw').value;
+        if (!pw) { er.textContent = 'Vul je wachtwoord in.'; return; }
+        btn.disabled = true;
+        db.signIn(em, pw).then(checkAdmin).catch(function (e) { er.textContent = e.message; btn.disabled = false; });
+        return;
+      }
       btn.disabled = true;
-      db.signIn(em, pw).then(checkAdmin).catch(function (e) { $('#er').textContent = e.message; btn.disabled = false; });
+      db.sendCode(em, location.origin + '/beheer/', false).then(function () { showLogin('', 'verify'); }).catch(function (e) {
+        /* Onbekend adres (422): toch hetzelfde scherm, zodat niet te zien is welke adressen beheerder zijn. */
+        if (e.status === 422) { showLogin('', 'verify'); return; }
+        er.textContent = e.message; btn.disabled = false;
+      });
     });
   }
 

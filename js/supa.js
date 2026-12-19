@@ -95,9 +95,9 @@
 
   /* Inloggen met een code per e-mail (zonder wachtwoord). Bestaat het account nog niet,
      dan maakt Supabase het aan; de klantkaart wordt na het bevestigen gekoppeld. */
-  Supa.prototype.sendCode = function (email, redirectTo) {
+  Supa.prototype.sendCode = function (email, redirectTo, createUser) {
     return this._fetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(redirectTo),
-      { method: 'POST', auth: false, body: { email: email, create_user: true } });
+      { method: 'POST', auth: false, body: { email: email, create_user: createUser !== false } });
   };
   Supa.prototype.verifyCode = async function (email, code) {
     var d = await this._fetch('/auth/v1/verify',
