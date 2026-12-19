@@ -1,4 +1,4 @@
-/* LiensBrows — draaiend 3D L-monogram in het logo linksboven en linksonder (footer).
+/* DLF Aesthetics — draaiend 3D DLF-logo in het logo linksboven en linksonder (footer).
    Geen externe bibliotheek: een klein WebGL-programma tekent het 3D-model
    (/images/logo-3d.bin). Lukt WebGL niet, dan blijft het gewone logo staan.
    Respecteert "minder beweging" (dan staat het 3D-logo stil). */
@@ -19,7 +19,7 @@
 
   /* Load the 3D mesh only after the page itself is done, so it never slows the first paint. */
   function load3d() {
-    fetch('/images/logo-3d.bin?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    fetch('/images/logo-3d.bin?v=2').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
       .then(function (buf) { targets.forEach(function (imgs) { try { mount(imgs, buf); } catch (e) {} }); })
       .catch(function () { /* keep the normal logo */ });
   }

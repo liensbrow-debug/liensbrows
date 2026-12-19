@@ -1,4 +1,4 @@
-/* LiensBrows: kleine, afhankelijkheidsvrije koppeling met Supabase (Auth + REST).
+/* DLF Aesthetics: kleine, afhankelijkheidsvrije koppeling met Supabase (Auth + REST).
    De sleutel hieronder is de PUBLIEKE (publishable) sleutel: die is bedoeld om in
    de browser te staan. Alle beveiliging zit in de database (Row Level Security en
    functies die zelf rechten controleren). Geheime sleutels staan hier nooit. */

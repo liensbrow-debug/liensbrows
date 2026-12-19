@@ -2,8 +2,8 @@
 // als e-mail met PDF-bijlage naar de eigenaar via Resend.
 // Vereist env var RESEND_API_KEY (in Netlify ingesteld). Geen sleutels in deze code.
 
-const OWNER_EMAIL = 'liensbrow@gmail.com';
-const FROM = 'LiensBrows <onboarding@resend.dev>'; // werkt direct; later te vervangen door een geverifieerd domein
+const OWNER_EMAIL = 'dlfaestheticss@gmail.com';
+const FROM = 'DLF Aesthetics <onboarding@resend.dev>'; // werkt direct; later te vervangen door een geverifieerd domein
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {

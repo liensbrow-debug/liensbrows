@@ -1,4 +1,4 @@
-/* Cookiemelding + Google Analytics voor LiensBrows.
+/* Cookiemelding + Google Analytics voor DLF Aesthetics.
    Opt-in volgens de AVG: Analytics start pas nadat de bezoeker op Accepteren klikt.
    De keuze wordt onthouden; via 'Cookievoorkeuren' in de voettekst kun je hem wijzigen. */
 (function () {

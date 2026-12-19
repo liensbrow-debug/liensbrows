@@ -4,7 +4,7 @@
   if (document.querySelector('.p-wa')) return;
   var a = document.createElement('a');
   a.className = 'p-wa';
-  a.href = 'https://wa.me/31685638763?text=Hallo%20LiensBrows%2C%20ik%20wil%20graag%20een%20afspraak%20maken';
+  a.href = 'https://wa.me/31685638763?text=Hallo%20DLF Aesthetics%2C%20ik%20wil%20graag%20een%20afspraak%20maken';
   a.target = '_blank';
   a.rel = 'noopener';
   a.setAttribute('aria-label', 'Boek via WhatsApp');

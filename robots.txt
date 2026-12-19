@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://liensbrows.nl/sitemap.xml
+Sitemap: https://dlfaesthetics.nl/sitemap.xml
